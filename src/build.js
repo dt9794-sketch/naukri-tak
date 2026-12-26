@@ -14,6 +14,8 @@ fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recur
 // हर भर्ती सही हिस्से में है या नहीं
 {const B={sarkari:['नियमित','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
 {const seen={};for(const j of JOBS){if((adm.jobs||{})[j.id])continue;if(!j.josh)throw Error('josh की पंक्ति नहीं है: '+j.id);if(seen[j.josh])throw Error('josh की पंक्ति दोहराई गई: '+j.id+', '+seen[j.josh]);seen[j.josh]=j.id}}
+for(const j of JOBS)for(const k of['result','admit'])if(j[k]&&!(Array.isArray(j[k])&&/^https:\/\/[^/]+\/./.test(j[k][1])&&!/naukritak\.online/.test(j[k][1])))throw Error(k+' का लिंक गलत: '+j.id);
+for(const k of['result','admit'])for(const[a,,u]of UPDATES[k]||[]){const m=/^#job-(.+)/.exec(u),j=m&&JOBS.find(x=>x.id===m[1]);if(j&&!j[k])throw Error(k+' भर्ती में नहीं भरा: '+j.id)}
 for(const j of JOBS){if(j.cat&&j.cat.p&&!(adm.jobs||{})[j.id]&&Object.values(j.cat.p).reduce((a,b)=>a+b,0)!==j.posts)throw Error('वर्गवार पदों का जोड़ गलत: '+j.id)}
 for(const j of JOBS){const own=(adm.jobs||{})[j.id];if(own&&!j.basis)continue;const t=[j.title,j.note,j.sel].join(' ');
 if(!(B[j.type]||[]).includes(j.basis)||(j.type==='sarkari'&&/संविदा|तय अवधि|आउटसोर्स/.test(t))||(j.type==='private'&&gov.test(j.url+' '+(j.apply||''))))throw Error('गलत हिस्सा (type/basis): '+j.id)}}
