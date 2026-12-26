@@ -20,13 +20,14 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 .btn.o{background:none;color:var(--ink)}
 input,select,textarea{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg)}
 .mast{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--mast);color:#fff;text-decoration:none;padding:5px 12px 3px}.mast img{width:58px;height:auto;flex:none}.mast b{display:block;font-size:32px;font-weight:800;line-height:1.1}.mast span{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.mast sup{font-size:.45em;vertical-align:super;line-height:0}.mast div{text-align:center}.mast div span{font-size:16px}.sn{display:flex!important;flex-wrap:nowrap;width:auto;padding:0!important;overflow-x:auto;white-space:nowrap}.sn a{border:0!important;flex:none}
 .live{display:flex;align-items:stretch;background:var(--tint);border-bottom:1px solid var(--line);font-size:16px;overflow:hidden}.live button{flex:none;display:flex;align-items:center;gap:7px;border:0;background:#d00000;color:#fff;font-weight:800;padding:3px 12px 0;min-height:40px}.live button i{width:9px;height:9px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}.live div{overflow:hidden;flex:1}.live p{display:flex;width:max-content;animation:tk var(--t,60s) linear infinite}.live span{display:flex}.live a{line-height:42px;padding:0 18px;white-space:nowrap;color:var(--link);font-weight:600;text-decoration:none;border-right:2px solid var(--bar)}.live a:hover{text-decoration:underline}
 .live div:hover p,.live div:focus-within p,.live.off p,.live.off i{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}@keyframes bl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live p,.live i{animation:none}.live div{overflow-x:auto}.live span+span{display:none}}
 .bar{background:var(--bar);color:#16130c}.bar .in{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;gap:0 22px}
 .bar button{background:none;border:0;min-height:44px;min-width:44px;font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;padding:0}
 .bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .bar :focus-visible{outline-color:#0b2a6f;outline-offset:-3px}.mast:focus-visible{outline-color:#fff;outline-offset:-3px}
-#mb{display:none}#find{margin-left:auto;justify-content:center}nav{display:flex;flex-wrap:wrap;gap:0 24px}nav a{line-height:44px;text-decoration:none;font-weight:600;font-size:18px}nav a:hover{text-decoration:underline}
+#mb{display:none}#find{margin-left:auto;justify-content:center}nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{line-height:44px;text-decoration:none;font-weight:600;font-size:18px}nav a:hover{text-decoration:underline}
 .bar #add{background:#0b2a6f;color:#fff;border-radius:6px;padding:0 16px;font-size:17px;min-height:42px}
 .intro{text-align:center;padding-block:10px 0}.intro h1{font-size:clamp(16px,2.4vw,24px);margin:auto}
 .join{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block:4px 20px}.join a{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px 0;border-radius:8px;background:#087a3a;color:#fff;font-weight:600;font-size:16px;text-decoration:none}.join .tg{background:#0a6fae}.join .ap{background:var(--navy)}
@@ -80,9 +81,9 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:92vh;border:0;border-radiu
 #list li{grid-template-columns:62px minmax(0,1fr) 46px;gap:10px;align-items:start}.n{grid-column:2;grid-row:2;text-align:left}.n b{display:inline;font-size:18px}.d b{font-size:36px}.d.w b{font-size:18px}.sv{grid-column:3;grid-row:1}
 dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><a class="mast" href="#home"><img src="flag.svg" width="330" height="270" alt="लहराता तिरंगा"><div><b>नौकरी तक</b><span>सरकारी, संविदा और प्राइवेट नौकरी</span></div></a>
+<header><a class="mast" href="#home"><img src="flag.svg" width="330" height="270" alt="लहराता तिरंगा"><div><b>SARKARI NAUKRI<sup>™</sup></b><span>NaukriTak.online</span></div></a>
 <div class="bar"><div class="in"><button id="mb" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Menu</button>
-<nav id="nav"><a href="#home">होम</a><a href="#sarkari">सरकारी</a><a href="#samvida">संविदा</a><a href="#private">प्राइवेट</a><a href="#updates">एडमिट कार्ड और रिजल्ट</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#jobs">Latest Jobs</a><a href="#updates">Admit Card</a><a href="#result">Result</a><a href="#soon">Next Vacancy</a><a href="#sarkari">Sarkari</a><a href="#samvida">Samvida</a><a href="#private">Private</a></nav>
 <button id="find" aria-label="नौकरी खोजें"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L22 22"/></svg></button><button id="add" hidden>नौकरी जोड़ें</button></div></div></header>
 <div class="live" id="live"><button id="lp" aria-pressed="false" aria-label="चलती पट्टी रोकें"><i></i>LIVE</button><div><p id="tk"></p></div></div>
 <main id="jobs" class="jobs in" hidden><div class="top"><h2 id="jh">चालू भर्तियाँ</h2><p class="m" id="cnt" aria-live="polite"></p></div>
@@ -99,8 +100,8 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 <section class="box b2"><h2>संविदा नौकरी</h2><ul id="b-samvida"></ul><a class="more" href="#samvida">सभी संविदा देखें</a></section>
 <section class="box b3"><h2>प्राइवेट नौकरी</h2><ul id="b-private"></ul><a class="more" href="#private">सभी प्राइवेट देखें</a></section>
 <section class="box b4" id="updates"><h2>एडमिट कार्ड</h2><ul id="u-admit"></ul></section>
-<section class="box b5"><h2>रिजल्ट</h2><ul id="u-result"></ul></section>
-<section class="box b6"><h2>अगली भर्ती</h2><ul id="u-soon"></ul></section></div>
+<section class="box b5" id="result"><h2>रिजल्ट</h2><ul id="u-result"></ul></section>
+<section class="box b6" id="soon"><h2>अगली भर्ती</h2><ul id="u-soon"></ul></section></div>
 <div class="join in"><a id="wa" target="_blank" rel="noopener" hidden>WhatsApp चैनल से जुड़ें</a><a class="tg" id="tg" target="_blank" rel="noopener" hidden>Telegram चैनल से जुड़ें</a><a href="https://wa.me/?text=https%3A%2F%2Fnaukritak.online" target="_blank" rel="noopener">WhatsApp पर भेजें</a><a class="tg" href="https://t.me/share/url?url=https%3A%2F%2Fnaukritak.online" target="_blank" rel="noopener">Telegram पर भेजें</a><a class="ap" id="getapp" href="https://naukritak.online/app.html">मोबाइल ऐप</a></div><p class="join in" id="wp" hidden><button class="btn o" id="ws">WhatsApp और Telegram लिंक जोड़ें</button></p>
 <section class="safe in"><h2>फ़ॉर्म भरने से पहले</h2><div class="g3">
 <div><h3>मूल विज्ञापन पढ़ें</h3><p>योग्यता, उम्र और शुल्क विभाग की आधिकारिक वेबसाइट पर मिलाएँ। गलती होने पर वही मान्य होगा।</p></div>
@@ -172,7 +173,7 @@ function route(){
  const h=location.hash.slice(1),job=h.startsWith('job-'),list=h==='jobs'||!!T[h];
  $('home').hidden=job||list;$('detail').hidden=!job;$('jobs').hidden=!list;menu(false);
  if(list)tab=T[h]?h:'all';draw();if(job)detail(h.slice(4));
- if(h==='updates')$('updates').scrollIntoView();else if(h==='home')scrollTo(0,0);else if((job||list)&&shown!==h)scrollTo(0,0);
+ if(['updates','result','soon'].includes(h))$(h).scrollIntoView();else if(h==='home')scrollTo(0,0);else if((job||list)&&shown!==h)scrollTo(0,0);
  shown=h}
 function menu(on){$('nav').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on)}
 $('mb').onclick=()=>menu(!$('nav').classList.contains('on'));
