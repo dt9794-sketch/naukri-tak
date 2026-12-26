@@ -9,7 +9,7 @@ fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recur
 let h=fs.readFileSync(__dirname+'/index.html','utf8');
 const swap=(a,b)=>{if(!h.includes(a))throw Error('index.html में नहीं मिला: '+a);h=h.split(a).join(b)};
 const css=h.match(/<style>([\s\S]*?)<\/style>/)[1];
-const icon='<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23c80a0a%27/%3E%3Cpath d=%27M7 12h18v13H7zM12 12V8h8v4%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27/%3E%3C/svg%3E">';
+const icon='<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b2a6f%27/%3E%3Cpath d=%27M7 12h18v13H7zM12 12V8h8v4%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27/%3E%3C/svg%3E">';
 const links=p=>`<p><a href="${p}about.html">हमारे बारे में</a> &nbsp; <a href="${p}disclaimer.html">अस्वीकरण</a> &nbsp; <a href="${p}privacy.html">गोपनीयता नीति</a></p>`;
 const meta=(t,d,u)=>`<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website">${SITE?`<link rel="canonical" href="${SITE}/${u}"><meta property="og:url" content="${SITE}/${u}">`:''}${icon}`;
 // होम पेज
@@ -19,12 +19,12 @@ swap('href="#job-${esc(j.id)}"','href="job/${esc(j.id)}.html"');swap("'#job-'+j.
 for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
 for(const k in UPDATES)swap(`<ul id="u-${k}"></ul>`,`<ul id="u-${k}">${UPDATES[k].map(([a,b,u])=>`<li><a href="${esc(u)}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>`);
 swap('<p id="chk"></p>',links('')+'<p id="chk"></p>');
-fs.writeFileSync(out+'/index.html',h);fs.copyFileSync(__dirname+'/jobs.js',out+'/jobs.js');fs.writeFileSync(out+'/style.css',css);
+fs.writeFileSync(out+'/index.html',h);fs.copyFileSync(__dirname+'/jobs.js',out+'/jobs.js');fs.copyFileSync(__dirname+'/flag.svg',out+'/flag.svg');fs.writeFileSync(out+'/style.css',css);
 // बाकी पेज
 const page=(p,u,t,d,body)=>fs.writeFileSync(`${out}/${u}`,`<!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8"><title>${esc(t)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(d)}">${meta(t,d,u)}
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="${p}style.css"></head><body>
-<header><a class="mast" href="${p}index.html"><b>नौकरी तक</b><span>सरकारी, संविदा और प्राइवेट नौकरी</span></a><div class="bar"><div class="in"><nav style="display:flex;width:auto;padding:0"><a style="border:0" href="${p}index.html">होम</a>${Object.entries(T).map(([k,v])=>`<a style="border:0" href="${p}index.html#${k}">${v}</a>`).join('')}</nav></div></div></header>
+<header><a class="mast" href="${p}index.html"><img src="${p}flag.svg" width="330" height="270" alt="लहराता तिरंगा"><div><b>नौकरी तक</b><span>सरकारी, संविदा और प्राइवेट नौकरी</span></div></a><div class="bar"><div class="in"><nav style="display:flex;width:auto;padding:0"><a style="border:0" href="${p}index.html">होम</a>${Object.entries(T).map(([k,v])=>`<a style="border:0" href="${p}index.html#${k}">${v}</a>`).join('')}</nav></div></div></header>
 <main id="detail" class="in">${body}</main>
 <footer><div class="in"><a class="logo" href="${p}index.html">नौकरी तक</a><p>यह एक स्वतंत्र सूचना वेबसाइट है। इसका किसी सरकारी विभाग या कंपनी से संबंध नहीं है।</p>${links(p)}<p>सूची आखिरी बार ${dt(CHECKED)} को जाँची गई।</p></div></footer></body></html>`);
 for(const j of JOBS){
