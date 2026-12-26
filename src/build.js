@@ -1,6 +1,6 @@
 // सार्वजनिक वेबसाइट बनाता है:  node src/build.js   अपना डोमेन हो तो: SITE=https://aapka-domain.in node src/build.js
 const fs=require('fs'),path=require('path');global.window={};require('./jobs.js');
-const{JOBS,UPDATES,CHECKED,WHATSAPP}=window,SITE=(process.env.SITE||'https://dt9794-sketch.github.io/naukri-tak').replace(/\/$/,''),out=path.join(__dirname,'..');
+const{JOBS,UPDATES,CHECKED,WHATSAPP}=window,SITE=(process.env.SITE||'https://naukritak.online').replace(/\/$/,''),out=path.join(__dirname,'..');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>Number(n).toLocaleString('en-IN');
 const M='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(','),dt=s=>{const[y,m,d]=s.split('-');return +d+' '+M[m-1]+' '+y};
 const T={sarkari:'सरकारी',samvida:'संविदा',private:'प्राइवेट'},today=new Date(Date.now()+198e5).toISOString().slice(0,10);
