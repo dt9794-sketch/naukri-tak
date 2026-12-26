@@ -16,30 +16,34 @@ fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recur
 for(const j of JOBS){if(j.cat&&j.cat.p&&!(adm.jobs||{})[j.id]&&Object.values(j.cat.p).reduce((a,b)=>a+b,0)!==j.posts)throw Error('वर्गवार पदों का जोड़ गलत: '+j.id)}
 for(const j of JOBS){const own=(adm.jobs||{})[j.id];if(own&&!j.basis)continue;const t=[j.title,j.note,j.sel].join(' ');
 if(!(B[j.type]||[]).includes(j.basis)||(j.type==='sarkari'&&/संविदा|तय अवधि|आउटसोर्स/.test(t))||(j.type==='private'&&gov.test(j.url+' '+(j.apply||''))))throw Error('गलत हिस्सा (type/basis): '+j.id)}}
+for(const f of fs.readdirSync(out))if(/-naukri\.html$/.test(f))fs.rmSync(out+'/'+f); // सूची वाले पुराने पेज, नीचे फिर बनते हैं
+const seo=require('./seo.js')({JOBS,UPDATES,CHECKED,SITE,esc,num,dt,T,today});
 let h=fs.readFileSync(__dirname+'/index.html','utf8');
 const swap=(a,b)=>{if(!h.includes(a))throw Error('index.html में नहीं मिला: '+a);h=h.split(a).join(b)};
 const css=h.match(/<style>([\s\S]*?)<\/style>/)[1];
 const icon='<link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b2a6f"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="नौकरी तक"><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(()=>{}))</script>';
-const meta=(t,d,u)=>`<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website">${SITE?`<link rel="canonical" href="${SITE}/${u}"><meta property="og:url" content="${SITE}/${u}">`:''}${icon}`;
+const meta=(t,d,u)=>`<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website"><meta property="og:site_name" content="नौकरी तक"><meta property="og:locale" content="hi_IN"><meta property="og:image" content="${SITE}/icon-512.png">${SITE?`<link rel="canonical" href="${SITE}/${u}"><meta property="og:url" content="${SITE}/${u}">`:''}${icon}`;
 // होम पेज
-const HT='नौकरी तक: सरकारी, संविदा और प्राइवेट नौकरी',HD='सरकारी, संविदा और प्राइवेट नौकरी के ऑनलाइन फ़ॉर्म, अंतिम तिथि, एडमिट कार्ड और रिजल्ट की जानकारी हिंदी में।';
-h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी तक</title>',`<title>${HT}</title>`).replace(/<meta name="description".*\n/,`<meta name="description" content="${HD}">${meta(HT,HD,'')}\n`);
+const HT=`सरकारी नौकरी ${seo.Y}, संविदा और प्राइवेट नौकरी | Naukri Tak`,HD=`नौकरी तक: सरकारी नौकरी (Sarkari Naukri), संविदा और प्राइवेट नौकरी ${seo.Y} के चालू फ़ॉर्म, अंतिम तिथि, एडमिट कार्ड और रिजल्ट हिंदी में।`;
+h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी तक</title>',`<title>${HT}</title>`).replace(/<meta name="description".*\n/,`<meta name="description" content="${HD}">${meta(HT,HD,'')}${seo.homeLd}\n`);
 swap('href="https://naukritak.online/yojana/','href="yojana/');swap("'#job-'+id","'job/'+id+'.html'");
 for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
 for(const k in UPDATES)swap(`<ul id="u-${k}"></ul>`,`<ul id="u-${k}">${UPDATES[k].map(([a,b,u])=>`<li><a href="${esc(u.replace(/^#job-(.+)/,'job/$1.html'))}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>`);
+swap('<section class="ab in">',seo.home+'<section class="ab in">');
 swap('<footer id="ft"></footer>',`<footer id="ft">${window.FOOTER('')}</footer>`);swap('https://naukritak.online/contact.html','contact.html');
 fs.writeFileSync(out+'/index.html',h);fs.writeFileSync(out+'/jobs.js','// src/build.js से बनी फ़ाइल, सीधे न बदलें\n'+['CHECKED','JOBS','WHATSAPP','TELEGRAM','SOCIAL','SCHEMES','TILES','UPDATES'].map(k=>`window.${k} = ${JSON.stringify(window[k]??'',null,1)};\n`).join(''));for(const f of['logo.svg','view.js'])fs.copyFileSync(__dirname+'/'+f,out+'/'+f);fs.writeFileSync(out+'/style.css',css);
 // बाकी पेज
-const page=(p,u,t,d,body)=>fs.writeFileSync(`${out}/${u}`,`<!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8"><title>${esc(t)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(d)}">${meta(t,d,u)}
+const page=(p,u,t,d,body,x='')=>fs.writeFileSync(`${out}/${u}`,`<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>${esc(t)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(d)}">${meta(t,d,u)}${/^(404|offline)/.test(u)?'<meta name="robots" content="noindex">':''}${x}
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="${p}style.css"></head><body>
 <header><a class="mast" href="${p}index.html"><img src="${p}logo.svg" width="96" height="96" alt=""><div><b>NAUKRITAK</b><span>NaukriTak.online</span></div></a><div class="bar"><div class="in"><nav class="sn">${[['home','Home'],['jobs','Latest Jobs'],['updates','Admit Card'],['result','Result'],['soon','Next Vacancy'],['sarkari','Sarkari'],['samvida','Samvida'],['private','Private']].map(([k,v])=>`<a href="${p}index.html#${k}">${v}</a>`).join('')}<a href="${p}yojana/cm-kamal.html">Yojana</a></nav></div></div></header>
 <main id="detail" class="in">${body}</main>
 <footer>${window.FOOTER(p)}</footer></body></html>`);
 for(const j of JOBS){
  const name=(j.type==='private'?j.org+' ':'')+j.title,t=`${name}${j.posts?` ${num(j.posts)} पद`:''}: योग्यता, अंतिम तिथि | नौकरी तक`,d=`${name}, ${j.org}। ${j.posts?num(j.posts)+' पद। ':''}योग्यता: ${j.qual}।${j.last?' अंतिम तिथि '+dt(j.last)+'।':''}`;
- page('../',`job/${j.id}.html`,t,d,`<a class="back" href="../index.html#jobs">सभी नौकरियाँ</a><div class="top"><div><span class="k ${j.type}">${T[j.type]}</span><h1>${esc(j.title)}</h1><p>${esc(j.org)}</p></div><div class="d" id="left"></div></div>${window.JOBVIEW(j)}
-<script>{const l="${j.last||''}",e=document.getElementById('left');if(l){const n=Math.round((Date.parse(l)-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5);e.className='d '+(n>0?'':'w ')+(n<6?'hot':'');e.innerHTML=n>0?'<b>'+n+'</b>दिन बाकी':n===0?'<b>आज आखिरी दिन</b>':'<b>आवेदन बंद</b>'}}</script>`)}
+ page('../',`job/${j.id}.html`,t,d,`<a class="back" href="../${seo.top(j)?seo.top(j).u:'index.html#jobs'}">सभी ${T[j.type]} नौकरियाँ</a><div class="top"><div><span class="k ${j.type}">${T[j.type]}</span><h1>${esc(j.title)}</h1><p>${esc(j.org)}</p></div><div class="d" id="left"></div></div>${window.JOBVIEW(j)}
+<script>{const l="${j.last||''}",e=document.getElementById('left');if(l){const n=Math.round((Date.parse(l)-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5);e.className='d '+(n>0?'':'w ')+(n<6?'hot':'');e.innerHTML=n>0?'<b>'+n+'</b>दिन बाकी':n===0?'<b>आज आखिरी दिन</b>':'<b>आवेदन बंद</b>'}}</script>`,seo.jobLd(j))}
+for(const p of seo.pages)page('',p.u,p.t,p.d,p.b,p.ld);
 fs.mkdirSync(out+'/yojana',{recursive:true});
 for(const s of window.SCHEMES||[])page('../',`yojana/${s.id}.html`,`${s.title}: आवेदन, पात्रता, दस्तावेज़ | नौकरी तक`,`${s.full}: कौन आवेदन कर सकता है, कितना पैसा मिलेगा, ज़रूरी दस्तावेज़ और आवेदन का सीधा सरकारी लिंक।`,`<a class="back" href="../index.html">होम पेज</a><span class="k" style="margin-left:14px">सरकारी योजना</span><h1>${esc(s.title)}</h1><p>${esc(s.full)}</p><p class="m">${esc(s.org)}</p>${window.SCHEMEVIEW(s)}`);
 const text=(u,t,ps)=>page('',u,t+' | नौकरी तक',ps[0],`<h1>${t}</h1>${ps.map(p=>`<p style="max-width:70ch;margin-top:14px">${p}</p>`).join('')}`);
@@ -60,5 +64,5 @@ const root=new URL(SITE+'/').pathname;page(root,'404.html','पेज नही�
 // अपना डोमेन हो तो GitHub Pages के लिए CNAME फ़ाइल
 const host=new URL(SITE).hostname;if(!host.endsWith('.github.io'))fs.writeFileSync(out+'/CNAME',host+'\n');
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\n'+(SITE?`Sitemap: ${SITE}/sitemap.xml\n`:''));
-if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['','app.html','about.html','disclaimer.html','privacy.html','contact.html',...(window.SCHEMES||[]).map(s=>`yojana/${s.id}.html`),...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc></url>`).join('')+'</urlset>\n');
+if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...seo.pages.map(p=>p.u),'app.html','about.html','disclaimer.html','privacy.html','contact.html',...(window.SCHEMES||[]).map(s=>`yojana/${s.id}.html`),...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc>${!u||seo.pages.some(p=>p.u===u)?`<lastmod>${CHECKED}</lastmod>`:''}</url>`).join('')+'</urlset>\n');
 console.log('वेबसाइट तैयार:',JOBS.length,'भर्ती पेज');
