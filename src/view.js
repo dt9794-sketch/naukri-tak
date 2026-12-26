@@ -4,12 +4,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n
 const M='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(','),isD=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),dt=s=>{const[y,m,d]=s.split('-');return +d+' '+M[m-1]+' '+y};
 const T={sarkari:'सरकारी',samvida:'संविदा',private:'प्राइवेट'},safe=u=>/^https:\/\//.test(u||'')?u:'';
 const HOW={
-online:['नीचे "ऑनलाइन आवेदन करें" वाला लिंक खोलें।','नया पंजीकरण (Registration) करें या अपने खाते से login करें।','नाम, पता और योग्यता वही भरें जो प्रमाणपत्र में लिखी है।','माँगे गए दस्तावेज़, फ़ोटो और हस्ताक्षर अपलोड करें।','शुल्क लगता हो तो केवल इसी आधिकारिक पोर्टल पर जमा करें।','फ़ॉर्म जमा करके उसका प्रिंट या PDF सँभालकर रखें।'],
+online:['नीचे "Apply Online Link" के सामने Click Here दबाएँ।','नया पंजीकरण (Registration) करें या अपने खाते से login करें।','नाम, पता और योग्यता वही भरें जो प्रमाणपत्र में लिखी है।','माँगे गए दस्तावेज़, फ़ोटो और हस्ताक्षर अपलोड करें।','शुल्क लगता हो तो केवल इसी आधिकारिक पोर्टल पर जमा करें।','फ़ॉर्म जमा करके उसका प्रिंट या PDF सँभालकर रखें।'],
 offline:['नीचे के लिंक से विज्ञापन और आवेदन फ़ॉर्म डाउनलोड करें।','फ़ॉर्म साफ़ अक्षरों में भरें और फ़ोटो लगाएँ।','प्रमाणपत्रों की स्व-सत्यापित कॉपी साथ लगाएँ।','विज्ञापन में लिखे पते पर अंतिम तिथि से पहले पहुँचाएँ।','डाक की रसीद या प्राप्ति सँभालकर रखें।'],
 walkin:['नीचे के लिंक से विज्ञापन खोलकर जगह और समय देखें।','पहले से पंजीकरण या फ़ॉर्म माँगा हो तो उसे भर लें।','सभी मूल प्रमाणपत्र और उनकी कॉपी साथ रखें।','तय तारीख को समय से पहले पहुँचें।'],
 email:['नीचे के लिंक से विज्ञापन और आवेदन फ़ॉर्म खोलें।','नीचे ऑनलाइन फ़ॉर्म का लिंक दिया हो तो उसे भी भरें।','फ़ॉर्म या Resume और प्रमाणपत्र एक PDF में बनाएँ।','विज्ञापन में दिए ईमेल पते पर पद का नाम लिखकर भेजें।','भेजे गए ईमेल की कॉपी सँभालकर रखें।'],
 check:['नीचे के लिंक से विभाग की वेबसाइट खोलें।','भर्ती (Recruitment) वाले हिस्से में यह विज्ञापन खोजें।','आवेदन ऑनलाइन है या डाक से, यह विज्ञापन में देखें।','विज्ञापन में बताए तरीके से अंतिम तिथि से पहले आवेदन करें।'],
-private:['नीचे "ऑनलाइन आवेदन करें" वाला लिंक खोलें।','कंपनी के पेज पर Apply दबाकर खाता बनाएँ।','अपना नया Resume (PDF) अपलोड करें।','सही ईमेल और मोबाइल नंबर भरें, बुलावा उसी पर आएगा।','नौकरी के लिए किसी को पैसे न दें।']};
+private:['नीचे "Apply Online Link" के सामने Click Here दबाएँ।','कंपनी के पेज पर Apply दबाकर खाता बनाएँ।','अपना नया Resume (PDF) अपलोड करें।','सही ईमेल और मोबाइल नंबर भरें, बुलावा उसी पर आएगा।','नौकरी के लिए किसी को पैसे न दें।']};
 const DOC={gov:['आधार कार्ड या दूसरा पहचान पत्र','10वीं और 12वीं की मार्कशीट','पद के लिए माँगी गई डिग्री या प्रमाणपत्र','जाति, आय या निवास प्रमाणपत्र (लागू हो तो)','पासपोर्ट साइज़ फ़ोटो और हस्ताक्षर','चालू मोबाइल नंबर और ईमेल'],private:['Resume (PDF)','पहचान पत्र','डिग्री और मार्कशीट','चालू मोबाइल नंबर और ईमेल']};
 const box=(c,t,b,w)=>b?`<section class="vb ${c}${w?' w':''}"><h2>${t}</h2><div>${b}</div></section>`:'';
 const ul=a=>{a=a.filter(Boolean);return a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:''},kv=(k,v)=>v?`${k}: <b>${esc(v)}</b>`:'',parts=s=>String(s).split(/।\s*|;\s*/).filter(Boolean).map(esc);
@@ -28,13 +28,14 @@ ${box('c3','चयन कैसे होगा',j.sel&&ul(parts(j.sel)),1)}
 ${box('c1','ज़रूरी बात',j.note&&ul(parts(j.note)),1)}
 ${box('c6',walk?'इंटरव्यू में कैसे जाएँ':'फ़ॉर्म कैसे भरें',`<ol>${(p?HOW.private:HOW[mode]).map(x=>`<li>${x}</li>`).join('')}</ol>`)}
 ${box('c4','ये दस्तावेज़ तैयार रखें',ul(DOC[p?'private':'gov'])+'<p class="m">यह सामान्य सूची है। पूरी सूची विज्ञापन में देखें।</p>')}
-</div><table class="lk"><caption>सीधे लिंक</caption><tbody>
-${mode==='online'?link('ऑनलाइन आवेदन करें',j.apply||j.url,'यहाँ दबाएँ'):link(mode==='email'?'ऑनलाइन फ़ॉर्म':walk?'पंजीकरण या फ़ॉर्म':'आवेदन फ़ॉर्म',j.apply,'यहाँ दबाएँ')}
-${link('पूरा विज्ञापन (Notification)',j.pdf,'PDF खोलें')}
-${link('आधिकारिक वेबसाइट',j.url,'वेबसाइट खोलें')}
-${link(/chat\.whatsapp/.test(window.WHATSAPP)?'हमारा WhatsApp ग्रुप':'हमारा WhatsApp चैनल',window.WHATSAPP,'जुड़ें')}
-${link('हमारा Telegram चैनल',window.TELEGRAM,'जुड़ें')}
-${link('WhatsApp पर भेजें','https://wa.me/?text='+encodeURIComponent(nm+(last?'\nअंतिम तिथि: '+last:'')+'\nhttps://naukritak.online/job/'+j.id+'.html'),'दोस्तों को भेजें')}
-${link('मोबाइल ऐप','https://naukritak.online/app.html','इंस्टॉल करें')}
-</tbody></table>${safe(j.src)?`<p class="m">जानकारी का स्रोत: <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(new URL(j.src).hostname)}</a></p>`:''}`}
+</div>${safe(j.src)?`<p class="m">जानकारी का स्रोत: <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(new URL(j.src).hostname)}</a></p>`:''}<table class="lk"><caption>SOME USEFUL IMPORTANT LINKS</caption><tbody>
+${link(p||mode==='online'?'Apply Online Link':walk?'Walk-in Details':'Apply Link',j.apply||(mode==='online'||mode==='check'||p?j.url:j.pdf||j.url),j.apply||p||mode==='online'?'Click Here':{offline:'Offline: फ़ॉर्म देखें',email:'Email से: तरीका देखें',walkin:'जगह और समय देखें',check:'वेबसाइट पर देखें'}[mode])}
+${p?'':link('Check Official Notification',j.pdf||j.url,j.pdf?'Click Here':'वेबसाइट पर देखें')}
+${link('Check Result','https://naukritak.online/#result','Click Here')}
+${link((p?esc(j.org)+' ':'')+'Official Website',j.url,'Click Here')}
+${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}
+${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}
+${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(nm+(last?'\nअंतिम तिथि: '+last:'')+'\nhttps://naukritak.online/job/'+j.id+'.html'),'Click Here')}
+${link('Mobile App','https://naukritak.online/app.html','Click Here')}
+</tbody></table>`}
 }
