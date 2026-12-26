@@ -3,6 +3,7 @@ window.CHECKED = "2026-12-26";
 window.JOBS = [
  {
   "id": "uksssc-constable",
+  "short": "UKSSSC कांस्टेबल व अन्य",
   "type": "sarkari",
   "title": "UKSSSC कांस्टेबल, फायरमैन, वन रक्षक व अन्य",
   "org": "उत्तराखंड अधीनस्थ सेवा चयन आयोग",
@@ -32,6 +33,7 @@ window.JOBS = [
  },
  {
   "id": "bpsc-aedo",
+  "short": "BPSC AEDO",
   "type": "sarkari",
   "title": "BPSC सहायक शिक्षा विकास पदाधिकारी (AEDO)",
   "org": "बिहार लोक सेवा आयोग",
@@ -130,6 +132,7 @@ window.JOBS = [
  },
  {
   "id": "upsrtc-conductor",
+  "short": "UP रोडवेज कंडक्टर",
   "type": "samvida",
   "title": "UP रोडवेज परिचालक (कंडक्टर)",
   "org": "उत्तर प्रदेश राज्य सड़क परिवहन निगम (UPSRTC)",
@@ -176,6 +179,7 @@ window.JOBS = [
  },
  {
   "id": "up-police-si",
+  "short": "UP पुलिस SI",
   "type": "sarkari",
   "title": "UP पुलिस सब इंस्पेक्टर (SI)",
   "org": "उत्तर प्रदेश पुलिस भर्ती एवं प्रोन्नति बोर्ड",
@@ -580,6 +584,7 @@ window.JOBS = [
   "type": "sarkari",
   "state": "पूरे भारत में",
   "id": "oicl-ao",
+  "short": "OICL AO",
   "title": "OICL प्रशासनिक अधिकारी (AO)",
   "org": "ओरिएंटल इंश्योरेंस कंपनी",
   "posts": 596,
@@ -1216,44 +1221,9 @@ window.SCHEMES = [
 ];
 window.TILES = [
  [
-  "CM कमल योजना Online Form 2026",
-  "",
-  "yojana/cm-kamal.html"
- ],
- [
   "रेलवे RRB ग्रुप D (35,600 पद) जल्द",
   "",
   "https://rrb.indianrailways.gov.in/"
- ],
- [
-  "पश्चिम रेलवे अप्रेंटिस Form (6,473 पद)",
-  "",
-  "#job-western-railway-apprentice"
- ],
- [
-  "UP पॉलिटेक्निक JEECUP Form 2027",
-  "",
-  "https://jeecup.admissions.nic.in/"
- ],
- [
-  "UP पुलिस कांस्टेबल Form (2,954 पद)",
-  "",
-  "#job-up-police-constable"
- ],
- [
-  "UP पुलिस SI Online Form (1,668 पद)",
-  "",
-  "#job-up-police-si"
- ],
- [
-  "SSC CHSL 10+2 टियर 1 Admit Card",
-  "",
-  "https://ssc.gov.in"
- ],
- [
-  "UPTET फ़रवरी 2027 Form (30 दिसंबर तक)",
-  "",
-  "https://upessc.up.gov.in"
  ]
 ];
 window.UPDATES = {
