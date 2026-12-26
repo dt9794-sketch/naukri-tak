@@ -14,6 +14,8 @@ fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recur
 // हर भर्ती सही हिस्से में है या नहीं
 {const B={sarkari:['नियमित','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
 {const seen={};for(const j of JOBS){if((adm.jobs||{})[j.id])continue;if(!j.josh)throw Error('josh की पंक्ति नहीं है: '+j.id);if(seen[j.josh])throw Error('josh की पंक्ति दोहराई गई: '+j.id+', '+seen[j.josh]);seen[j.josh]=j.id}}
+for(const[a,,u]of[...(UPDATES.soon||[]),...(window.TILES||[])])if(!(/^#job-/.test(u)&&JOBS.some(j=>'#job-'+j.id===u))&&!(window.EXAMS||[]).some(x=>`exam/${x.id}.html`===u))throw Error('अगली भर्ती का अपना पेज नहीं है: '+a);
+for(const x of window.EXAMS||[])if(!/^[a-z0-9-]+$/.test(x.id)||!x.josh||!x.kind||x.links.some(l=>l[1]?!/^https:\/\//.test(l[1]):!l[2]))throw Error('गलत EXAMS: '+x.id);
 for(const j of JOBS)for(const k of['result','admit'])if(j[k]&&!(Array.isArray(j[k])&&/^https:\/\/[^/]+\/./.test(j[k][1])&&!/naukritak\.online/.test(j[k][1])))throw Error(k+' का लिंक गलत: '+j.id);
 for(const k of['result','admit'])for(const[a,,u]of UPDATES[k]||[]){const m=/^#job-(.+)/.exec(u),j=m&&JOBS.find(x=>x.id===m[1]);if(j&&!j[k])throw Error(k+' भर्ती में नहीं भरा: '+j.id)}
 for(const j of JOBS){if(j.cat&&j.cat.p&&!(adm.jobs||{})[j.id]&&Object.values(j.cat.p).reduce((a,b)=>a+b,0)!==j.posts)throw Error('वर्गवार पदों का जोड़ गलत: '+j.id)}
@@ -48,6 +50,8 @@ for(const j of JOBS){
 <script>{const l="${j.last||''}",e=document.getElementById('left');if(l){const n=Math.round((Date.parse(l)-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5);e.className='d '+(n>0?'':'w ')+(n<6?'hot':'');e.innerHTML=n>0?'<b>'+n+'</b>दिन बाकी':n===0?'<b>आज आखिरी दिन</b>':'<b>आवेदन बंद</b>'}}</script>`,seo.jobLd(j))}
 for(const p of seo.pages)page('',p.u,p.t,p.d,p.b,p.ld);
 fs.mkdirSync(out+'/yojana',{recursive:true});
+const EX=window.EXAMS||[];fs.rmSync(out+'/exam',{recursive:true,force:true});fs.mkdirSync(out+'/exam',{recursive:true});
+for(const s of EX)page('../',`exam/${s.id}.html`,`${s.title}: तारीख, पैटर्न, पूरी जानकारी | नौकरी तक`,s.desc,`<a class="back" href="../index.html#soon">अगली भर्ती</a><span class="k" style="margin-left:14px">${esc(s.kind)}</span><h1>${esc(s.title)}</h1><p class="m">${esc(s.org)}</p>${window.SCHEMEVIEW(s)}`);
 for(const s of window.SCHEMES||[])page('../',`yojana/${s.id}.html`,`${s.title}: आवेदन, पात्रता, दस्तावेज़ | नौकरी तक`,`${s.full}: कौन आवेदन कर सकता है, कितना पैसा मिलेगा, ज़रूरी दस्तावेज़ और आवेदन का सीधा सरकारी लिंक।`,`<a class="back" href="../index.html">होम पेज</a><span class="k" style="margin-left:14px">सरकारी योजना</span><h1>${esc(s.title)}</h1><p>${esc(s.full)}</p><p class="m">${esc(s.org)}</p>${window.SCHEMEVIEW(s)}`);
 const text=(u,t,ps)=>page('',u,t+' | नौकरी तक',ps[0],`<h1>${t}</h1>${ps.map(p=>`<p style="max-width:70ch;margin-top:14px">${p}</p>`).join('')}`);
 text('about.html','हमारे बारे में',['मौका निकले और आप तक ख़बर न पहुँचे, नौकरी तक इसी कमी को दूर करने के लिए बनी है। यहाँ सरकारी, संविदा और प्राइवेट नौकरियों की जानकारी साफ़ हिंदी में मिलती है।','हर भर्ती के साथ विभाग या कंपनी की आधिकारिक वेबसाइट का लिंक दिया जाता है। हम आवेदन नहीं भरवाते और किसी नौकरी के लिए पैसे नहीं लेते।']);
@@ -67,5 +71,5 @@ const root=new URL(SITE+'/').pathname;page(root,'404.html','पेज नही�
 // अपना डोमेन हो तो GitHub Pages के लिए CNAME फ़ाइल
 const host=new URL(SITE).hostname;if(!host.endsWith('.github.io'))fs.writeFileSync(out+'/CNAME',host+'\n');
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\n'+(SITE?`Sitemap: ${SITE}/sitemap.xml\n`:''));
-if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...seo.pages.map(p=>p.u),'app.html','about.html','disclaimer.html','privacy.html','contact.html',...(window.SCHEMES||[]).map(s=>`yojana/${s.id}.html`),...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc>${!u||seo.pages.some(p=>p.u===u)?`<lastmod>${CHECKED}</lastmod>`:''}</url>`).join('')+'</urlset>\n');
+if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...seo.pages.map(p=>p.u),'app.html','about.html','disclaimer.html','privacy.html','contact.html',...(window.SCHEMES||[]).map(s=>`yojana/${s.id}.html`),...(window.EXAMS||[]).map(s=>`exam/${s.id}.html`),...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc>${!u||seo.pages.some(p=>p.u===u)?`<lastmod>${CHECKED}</lastmod>`:''}</url>`).join('')+'</urlset>\n');
 console.log('वेबसाइट तैयार:',JOBS.length,'भर्ती पेज');

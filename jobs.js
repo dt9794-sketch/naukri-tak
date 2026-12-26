@@ -1709,7 +1709,7 @@ window.TILES = [
  [
   "रेलवे RRB ग्रुप D (35,600 पद) जल्द",
   "",
-  "https://rrb.indianrailways.gov.in/"
+  "exam/railway-group-d.html"
  ]
 ];
 window.UPDATES = {
@@ -1821,12 +1821,12 @@ window.UPDATES = {
   [
    "रेलवे ग्रुप D: 35,600 पद मंज़ूर",
    "आवेदन की तारीख अभी नहीं आई",
-   "https://rrb.indianrailways.gov.in/"
+   "exam/railway-group-d.html"
   ],
   [
    "UPTET: फ़ॉर्म 30 दिसंबर तक",
    "परीक्षा 26 और 27 फ़रवरी 2027",
-   "https://upessc.up.gov.in"
+   "exam/uptet.html"
   ],
   [
    "OICL AO 596 पद",
@@ -1846,27 +1846,27 @@ window.UPDATES = {
   [
    "RSSB CET स्नातक स्तर",
    "परीक्षा 16 से 18 जनवरी 2027",
-   "https://rssb.rajasthan.gov.in"
+   "exam/rssb-cet-graduate.html"
   ],
   [
    "BPSC 72वीं प्रारंभिक परीक्षा",
    "17 जनवरी 2027",
-   "https://bpsc.bihar.gov.in"
+   "exam/bpsc-72.html"
   ],
   [
    "RRB JE CBT 2",
    "19 जनवरी 2027, संभावित",
-   "https://rrb.indianrailways.gov.in/"
+   "exam/rrb-je-cbt-2.html"
   ],
   [
    "UPSC ESE प्रारंभिक परीक्षा",
    "31 जनवरी 2027",
-   "https://upsc.gov.in/"
+   "exam/upsc-ese-2027.html"
   ],
   [
    "MPPSC प्रारंभिक परीक्षा",
    "7 फ़रवरी 2027",
-   "https://mppsc.mp.gov.in"
+   "#job-mppsc-sse-2027"
   ]
  ]
 };
