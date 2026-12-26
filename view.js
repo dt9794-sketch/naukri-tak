@@ -27,9 +27,13 @@ const cats=j=>{const c=j.cat,d='<i>विज्ञापन देखें</i>'
 const sum=Object.values(c.p||{}).reduce((a,b)=>a+b,0),q=c.p&&sum===Number(j.posts),A=c.a||c.m,K=Object.keys(CN).filter(k=>[q&&c.p,c.f,A].some(o=>o&&k in o)),has=(o,k)=>o&&k in o;
 const cell=(o,k,f)=>`<td>${has(o,k)?f(o[k]):d}</td>`;
 return `<table class="ct"><thead><tr><th scope="col">वर्ग</th>${q?'<th scope="col">पद</th>':''}${c.f?'<th scope="col">शुल्क</th>':''}${A?`<th scope="col">${c.m?'अधिकतम उम्र':'उम्र में छूट'}</th>`:''}</tr></thead><tbody>${K.map(k=>`<tr><th scope="row">${CN[k]}</th>${q?(/^(W|PH|EX)$/.test(k)?'<td>-</td>':cell(c.p,k,v=>'<b>'+num(v)+'</b>')):''}${c.f?cell(c.f,k,v=>v===0?'शुल्क नहीं':typeof v==='number'?'₹'+num(v):esc(v)):''}${A?cell(A,k,v=>v===0?'छूट नहीं':typeof v==='number'?v+' वर्ष':esc(v)):''}</tr>`).join('')}${q&&K.length>1?`<tr class="tt"><th scope="row">कुल</th><td><b>${num(sum)}</b></td>${c.f?'<td></td>':''}${A?'<td></td>':''}</tr>`:''}</tbody></table>${c.n?`<p class="m">${esc(c.n)}।</p>`:''}`};
+// हौसले की पंक्तियाँ: होम पेज पर रोज़ एक नई। सब हमारी अपनी लिखी हुई हैं, किसी और की पंक्ति यहाँ न डालें
+window.JOSH=['आज भरा एक फ़ॉर्म, कल की पहली तनख़्वाह बन सकता है।','भीड़ बड़ी है तो क्या, आपकी मेहनत भी छोटी नहीं।','पिछली बार दो नंबर से रुके थे? इस बार तैयारी उन्हीं दो नंबरों की है।','नौकरी की ख़बर सबसे पहले माँ को सुनानी है। चलिए, तैयारी शुरू करते हैं।','घर की उम्मीद आप हैं, और आपकी उम्मीद आपकी तैयारी।','किताब खुली रखिए, मौका रास्ते में है।','रात की पढ़ाई का हिसाब, रिजल्ट वाली सुबह देती है।','एक रिजल्ट आपको नहीं तौल सकता। अगला फ़ॉर्म भरिए।','गाँव हो या शहर, प्रश्नपत्र सबके लिए एक ही आता है।','आपके नाम के आगे पद जुड़ना बाकी है। कलम उठाइए।'];
+const cheer=j=>{const t=new Date(Date.now()+198e5).toISOString().slice(0,10);if(isD(j.last)&&j.last<t)return '';const n=+j.posts||0;
+return isD(j.start)&&j.start>t?`फ़ॉर्म ${dt(j.start)} से खुलेगा। तब तक कागज़ और तैयारी, दोनों पक्के कर लीजिए।`:j.mode==='walkin'?'कागज़ पूरे रखिए, नज़र सीधी रखिए और समय से पहले पहुँचिए।':j.basis==='प्रतिनियुक्ति'?'अनुभव आपके पास है, अब उसे नई ज़िम्मेदारी दीजिए।':n===1?'पद एक ही है। तैयारी ऐसी कीजिए कि नाम आपका आए।':n?`पद ${num(n)} हैं, आपको बस एक चाहिए। फ़ॉर्म भरिए और तैयारी में जुट जाइए।`:j.type==='private'?'आपसे पहले आपका Resume कंपनी पहुँचता है। उसे दमदार बनाकर भेजिए।':'योग्यता मिलती है तो सोच में मत पड़िए, फ़ॉर्म भर दीजिए।'};
 window.JOBVIEW=(j,app)=>{
  const p=j.type==='private',mode=HOW[j.mode]?j.mode:'online',walk=mode==='walkin',last=isD(j.last)?dt(j.last)+(j.time?', '+j.time:''):'',nm=(p?j.org+' ':'')+j.title;
- const say=`${esc(j.org)} ने ${esc(j.title)} के ${j.posts?`<b>${num(j.posts)} पदों</b> पर`:'पद पर'} भर्ती निकाली है। योग्यता: <b>${esc(j.qual)}</b>। ${last?`${walk?'इंटरव्यू की तारीख':'आवेदन की अंतिम तिथि'} <b>${last}</b> है।`:'अंतिम तिथि नहीं दी गई है, इसलिए जल्दी आवेदन करें।'}`;
+ const say=`${esc(j.org)} ने ${esc(j.title)} के ${j.posts?`<b>${num(j.posts)} पदों</b> पर`:'पद पर'} भर्ती निकाली है। योग्यता: <b>${esc(j.qual)}</b>। ${last?`${walk?'इंटरव्यू की तारीख':'आवेदन की अंतिम तिथि'} <b>${last}</b> है।`:'अंतिम तिथि नहीं दी गई है, यानी पद कभी भी भर सकते हैं। देर मत कीजिए।'}`;
  return `<p class="say">${say}</p><div class="vg">
 ${box('c1','महत्वपूर्ण तिथियाँ',ul([isD(j.start)&&kv(p?'नौकरी निकली':'आवेदन शुरू',dt(j.start)),kv(walk?'इंटरव्यू की तारीख':'अंतिम तिथि',last||'नहीं दी गई'),...(j.dates||[]).map(([a,b])=>kv(esc(a),b))]))}
 ${box('c2','आवेदन शुल्क',ul(j.fee?parts(j.fee):[p?'कोई शुल्क नहीं। पैसे माँगे जाएँ तो न दें।':'विज्ञापन में देखें']))}
@@ -42,7 +46,7 @@ ${box('c3','चयन कैसे होगा',j.sel&&ul(parts(j.sel)),1)}
 ${box('c1','ज़रूरी बात',j.note&&ul(parts(j.note)),1)}
 ${box('c6',walk?'इंटरव्यू में कैसे जाएँ':'फ़ॉर्म कैसे भरें',`<ol>${(p?HOW.private:HOW[mode]).map(x=>`<li>${x}</li>`).join('')}</ol>`)}
 ${box('c4','ये दस्तावेज़ तैयार रखें',ul(DOC[p?'private':'gov'])+'<p class="m">यह सामान्य सूची है। पूरी सूची विज्ञापन में देखें।</p>')}
-</div><table class="lk"><caption>ज़रूरी लिंक (Important Links)</caption><tbody>
+</div>${(c=>c?`<div class="josh"><p>${c}</p></div>`:'')(cheer(j))}<table class="lk"><caption>ज़रूरी लिंक (Important Links)</caption><tbody>
 ${link(p||mode==='online'?'Apply Online Link':walk?'Walk-in Details':'Apply Link',j.apply||(mode==='online'||mode==='check'||p?j.url:j.pdf||j.url),j.apply||p||mode==='online'?'Click Here':{offline:'Offline: फ़ॉर्म देखें',email:'Email से: तरीका देखें',walkin:'जगह और समय देखें',check:'वेबसाइट पर देखें'}[mode])}
 ${p?'':link('Check Official Notification',j.pdf||j.url,j.pdf?'Click Here':'वेबसाइट पर देखें')}
 ${link('Check Result','https://naukritak.online/#result','Click Here')}
