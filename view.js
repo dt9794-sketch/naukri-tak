@@ -14,6 +14,9 @@ const DOC={gov:['आधार कार्ड या दूसरा पहच�
 const box=(c,t,b,w)=>b?`<section class="vb ${c}${w?' w':''}"><h2>${t}</h2><div>${b}</div></section>`:'';
 const ul=a=>{a=a.filter(Boolean);return a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:''},kv=(k,v)=>v?`${k}: <b>${esc(v)}</b>`:'',parts=s=>String(s).split(/।\s*|;\s*/).filter(Boolean).map(esc);
 const link=(t,u,l)=>safe(u)?`<tr><th scope="row">${t}</th><td><a href="${esc(u)}" target="_blank" rel="noopener">${l}</a></td></tr>`:'';
+const comm=(t,u)=>`${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'Click Here')}`;
+// योजना का पेज: steps का पाठ हमारा अपना है, उसमें <b> चलता है
+window.SCHEMEVIEW=s=>`<p class="say">${s.say}</p><div class="vg">${s.steps.map(([t,a,o],i)=>box('c'+(i%6+1),t,`<${o?'ol':'ul'}>${a.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`)).join('')}</div><p class="m">जानकारी का स्रोत: ${s.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`).join(', ')}</p><table class="lk"><caption>SOME USEFUL IMPORTANT LINKS</caption><tbody>${s.links.map(([t,u])=>link(t,u,'Click Here')).join('')}${comm(s.title,'https://naukritak.online/yojana/'+s.id+'.html')}</tbody></table>`;
 window.JOBVIEW=(j,app)=>{
  const p=j.type==='private',mode=HOW[j.mode]?j.mode:'online',walk=mode==='walkin',last=isD(j.last)?dt(j.last)+(j.time?', '+j.time:''):'',nm=(p?j.org+' ':'')+j.title;
  const say=`${esc(j.org)} ने ${esc(j.title)} के ${j.posts?`<b>${num(j.posts)} पदों</b> पर`:'पद पर'} भर्ती निकाली है। योग्यता: <b>${esc(j.qual)}</b>। ${last?`${walk?'इंटरव्यू की तारीख':'आवेदन की अंतिम तिथि'} <b>${last}</b> है।`:'अंतिम तिथि नहीं दी गई है, इसलिए जल्दी आवेदन करें।'}`;
@@ -23,7 +26,7 @@ ${box('c2','आवेदन शुल्क',ul(j.fee?parts(j.fee):[p?'कोई
 ${box('c3','उम्र सीमा',ul(j.age?parts(j.age):['विज्ञापन में देखें']))}
 ${box('c4','कुल पद',`<p class="big">${j.posts?num(j.posts)+' पद':'संख्या नहीं दी गई'}</p>`)}
 ${box('c5','कौन आवेदन कर सकता है',ul(parts(j.qual)))}
-${box('c6','वेतन और जगह',ul([kv('वेतन',j.pay||'विज्ञापन में देखें'),kv('राज्य',j.state)]))}
+${box('c6','वेतन और जगह',ul([kv('नौकरी का प्रकार',j.basis),kv('वेतन',j.pay||'विज्ञापन में देखें'),kv('राज्य',j.state)]))}
 ${box('c3','चयन कैसे होगा',j.sel&&ul(parts(j.sel)),1)}
 ${box('c1','ज़रूरी बात',j.note&&ul(parts(j.note)),1)}
 ${box('c6',walk?'इंटरव्यू में कैसे जाएँ':'फ़ॉर्म कैसे भरें',`<ol>${(p?HOW.private:HOW[mode]).map(x=>`<li>${x}</li>`).join('')}</ol>`)}
