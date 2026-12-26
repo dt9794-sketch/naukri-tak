@@ -1216,19 +1216,44 @@ window.SCHEMES = [
 ];
 window.TILES = [
  [
-  "CM कमल योजना: महिलाओं को ₹20,000",
+  "CM कमल योजना Online Form 2026",
   "",
   "yojana/cm-kamal.html"
  ],
  [
-  "रेलवे ग्रुप D (35,600 पद) जल्द",
+  "रेलवे RRB ग्रुप D (35,600 पद) जल्द",
   "",
   "https://rrb.indianrailways.gov.in/"
  ],
  [
-  "RRB NTPC परीक्षा शहर देखें",
+  "पश्चिम रेलवे अप्रेंटिस Form (6,473 पद)",
   "",
-  "https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html"
+  "#job-western-railway-apprentice"
+ ],
+ [
+  "UP पॉलिटेक्निक JEECUP Form 2027",
+  "",
+  "https://jeecup.admissions.nic.in/"
+ ],
+ [
+  "UP पुलिस कांस्टेबल Form (2,954 पद)",
+  "",
+  "#job-up-police-constable"
+ ],
+ [
+  "UP पुलिस SI Online Form (1,668 पद)",
+  "",
+  "#job-up-police-si"
+ ],
+ [
+  "SSC CHSL 10+2 टियर 1 Admit Card",
+  "",
+  "https://ssc.gov.in"
+ ],
+ [
+  "UPTET फ़रवरी 2027 Form (30 दिसंबर तक)",
+  "",
+  "https://upessc.up.gov.in"
  ]
 ];
 window.UPDATES = {

@@ -60,8 +60,18 @@ window.JOBS = [
 // चैनल के लिंक, खाली हों तो बटन नहीं दिखता
 window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
-// रंगीन बटन: [नाम, "", लिंक या #job-id]
-window.TILES = [["CM कमल योजना: महिलाओं को ₹20,000","","yojana/cm-kamal.html"],["रेलवे ग्रुप D (35,600 पद) जल्द","","https://rrb.indianrailways.gov.in/"],["RRB NTPC परीक्षा शहर देखें","","https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html"]];
+// ऊपर के 8 रंगीन बटन (4-4 की दो लाइन): [नाम, "", लिंक या #job-id]
+// बंद हो चुकी #job भर्ती अपने आप हटती है और ज़्यादा पद वाली भर्ती उसकी जगह आती है। JEECUP 20 अप्रैल 2027, UPTET 30 दिसंबर 2026, SSC CHSL 31 दिसंबर 2026 के बाद बदलें
+window.TILES = [
+["CM कमल योजना Online Form 2026","","yojana/cm-kamal.html"],
+["रेलवे RRB ग्रुप D (35,600 पद) जल्द","","https://rrb.indianrailways.gov.in/"],
+["पश्चिम रेलवे अप्रेंटिस Form (6,473 पद)","","#job-western-railway-apprentice"],
+["UP पॉलिटेक्निक JEECUP Form 2027","","https://jeecup.admissions.nic.in/"],
+["UP पुलिस कांस्टेबल Form (2,954 पद)","","#job-up-police-constable"],
+["UP पुलिस SI Online Form (1,668 पद)","","#job-up-police-si"],
+["SSC CHSL 10+2 टियर 1 Admit Card","","https://ssc.gov.in"],
+["UPTET फ़रवरी 2027 Form (30 दिसंबर तक)","","https://upessc.up.gov.in"]
+];
 // [नाम, जानकारी, लिंक या #job-id]  हर कॉलम में 10
 window.UPDATES = {
 admit:[
