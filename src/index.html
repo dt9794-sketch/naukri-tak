@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8">
-<title>सरकारी नौकरी तक</title>
-<meta name="claude:search" content="Sarkari Naukri Tak, a Hindi job-alert website in the style of Indian sarkari result portals. A red masthead, navy menu bar and coloured tiles lead to boxes of open government, contract (samvida) and private jobs, admit cards and results. Visitors search and filter by type, state and education, see days left, posts, qualification and official links, and save jobs. The owner adds or edits jobs and sets a WhatsApp channel link.">
+<title>नौकरी तक</title>
+<meta name="claude:search" content="Naukri Tak, a Hindi job-alert website in the style of Indian sarkari result portals. A red masthead, navy menu bar and coloured tiles lead to boxes of open government, contract (samvida) and private jobs, admit cards and results. Visitors search and filter by type, state and education, see days left, posts, qualification and official links, and save jobs. The owner adds or edits jobs and sets a WhatsApp channel link.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="सरकारी, संविदा और प्राइवेट नौकरियों की ताज़ा जानकारी हिंदी में">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 .btn.o{background:none;color:var(--ink)}
 input,select,textarea{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg)}
 .mast{display:block;background:var(--mast);color:#fff;text-align:center;text-decoration:none;padding:38px 16px 18px}
-.mast b{display:block;font-size:clamp(38px,10vw,80px);font-weight:800;line-height:1.1}.mast span{font-size:clamp(19px,3vw,24px);font-weight:600}
+.mast b{display:block;font-size:clamp(52px,11vw,84px);font-weight:800;line-height:1.1}.mast span{font-size:clamp(19px,3vw,24px);font-weight:600}
 .bar{background:var(--navy);color:#fff}.bar .in{display:flex;flex-wrap:wrap;align-items:center;min-height:58px;gap:0 22px}
 .bar button{background:none;border:0;min-height:48px;min-width:48px;font-weight:600;font-size:19px;display:flex;align-items:center;gap:10px;padding:0}
 .bar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -73,7 +73,7 @@ dialog{width:min(720px,calc(100vw - 24px));max-height:92vh;border:0;border-radiu
 #list li{grid-template-columns:62px minmax(0,1fr) 46px;gap:10px;align-items:start}.n{grid-column:2;grid-row:2;text-align:left}.n b{display:inline;font-size:18px}.d b{font-size:36px}.d.w b{font-size:18px}.sv{grid-column:3;grid-row:1}
 dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><a class="mast" href="#home"><b>सरकारी नौकरी तक</b><span>सरकारी, संविदा और प्राइवेट नौकरी</span></a>
+<header><a class="mast" href="#home"><b>नौकरी तक</b><span>सरकारी, संविदा और प्राइवेट नौकरी</span></a>
 <div class="bar"><div class="in"><button id="mb" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Menu</button>
 <nav id="nav"><a href="#home">होम</a><a href="#sarkari">सरकारी</a><a href="#samvida">संविदा</a><a href="#private">प्राइवेट</a><a href="#updates">एडमिट कार्ड और रिजल्ट</a></nav>
 <button id="find" aria-label="नौकरी खोजें"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L22 22"/></svg></button><button id="add" hidden>नौकरी जोड़ें</button></div></div></header>
@@ -99,7 +99,7 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 <div><h3>आखिरी दिन का इंतज़ार न करें</h3><p>अंतिम दिन वेबसाइट धीमी हो सकती है। फ़ोटो, हस्ताक्षर और प्रमाणपत्र पहले से तैयार रखें।</p></div></div></section>
 </main>
 <main id="detail" class="in" hidden></main>
-<footer><div class="in"><a class="logo" href="#home">सरकारी नौकरी तक</a><p>यह एक स्वतंत्र सूचना वेबसाइट है। इसका किसी सरकारी विभाग या कंपनी से संबंध नहीं है।</p><p id="chk"></p></div></footer>
+<footer><div class="in"><a class="logo" href="#home">नौकरी तक</a><p>यह एक स्वतंत्र सूचना वेबसाइट है। इसका किसी सरकारी विभाग या कंपनी से संबंध नहीं है।</p><p id="chk"></p></div></footer>
 <dialog id="dlg" aria-labelledby="dh"><form id="jf"><h2 id="dh"></h2><div class="fg">
 <label>प्रकार<select id="f-type"><option value="sarkari">सरकारी</option><option value="samvida">संविदा</option><option value="private">प्राइवेट</option></select></label>
 <label>राज्य<input id="f-state" required></label>
