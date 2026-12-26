@@ -16,11 +16,17 @@ const ul=a=>{a=a.filter(Boolean);return a.length?`<ul>${a.map(x=>`<li>${x}</li>`
 const link=(t,u,l)=>safe(u)?`<tr><th scope="row">${t}</th><td><a href="${esc(u)}" target="_blank" rel="noopener">${l}</a></td></tr>`:'';
 const comm=(t,u)=>`${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'Click Here')}`;
 // योजना का पेज: steps का पाठ हमारा अपना है, उसमें <b> चलता है
-window.SCHEMEVIEW=s=>`<p class="say">${s.say}</p><div class="vg">${s.steps.map(([t,a,o],i)=>box('c'+(i%6+1),t,`<${o?'ol':'ul'}>${a.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`)).join('')}</div><p class="m">जानकारी का स्रोत: ${s.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`).join(', ')}</p><table class="lk"><caption>SOME USEFUL IMPORTANT LINKS</caption><tbody>${s.links.map(([t,u])=>link(t,u,'Click Here')).join('')}${comm(s.title,'https://naukritak.online/yojana/'+s.id+'.html')}</tbody></table>`;
+window.SCHEMEVIEW=s=>`<p class="say">${s.say}</p><div class="vg">${s.steps.map(([t,a,o],i)=>box('c'+(i%6+1),t,`<${o?'ol':'ul'}>${a.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`)).join('')}</div><p class="m">जानकारी का स्रोत: ${s.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`).join(', ')}</p><table class="lk"><caption>ज़रूरी लिंक (Important Links)</caption><tbody>${s.links.map(([t,u])=>link(t,u,'Click Here')).join('')}${comm(s.title,'https://naukritak.online/yojana/'+s.id+'.html')}</tbody></table>`;
 // सबसे नीचे का हिस्सा। p = होम पेज तक का रास्ता। जिस चैनल का लिंक न हो, वह नहीं दिखता
 window.FOOTER=p=>{const o=(t,u,q)=>safe(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">NaukriTak @${t}</a>`:'',S=window.SOCIAL||{},site='https%3A%2F%2Fnaukritak.online',C=window.CHECKED||'';
 return `<div class="cn"><h2>Connect With Us</h2><div>${o(/chat\.whatsapp/.test(window.WHATSAPP)?'WhatsApp Group':'WhatsApp',window.WHATSAPP)}${o('Telegram',window.TELEGRAM)}${o('X',S.x)}${o('Instagram',S.instagram)}${o('Facebook',S.facebook)}${o('YouTube',S.youtube)}<a href="${p}app.html">NaukriTak @Mobile App</a><a href="https://wa.me/?text=${site}" target="_blank" rel="noopener">Share on WhatsApp</a><a href="https://t.me/share/url?url=${site}" target="_blank" rel="noopener">Share on Telegram</a></div></div>
 <div class="fb"><div class="in"><p>Copyright © ${C.slice(0,4)} | <b>NaukriTak.online</b><br>NaukriTak™${isD(C)?` | सूची ${dt(C)} को जाँची गई`:''}</p><p class="fl"><a href="${p}index.html">Home</a><a href="${p}about.html">About</a><a href="${p}contact.html">Contact</a><a href="${p}privacy.html">Privacy Policy</a><a href="${p}disclaimer.html">Disclaimer</a></p></div></div>`};
+// वर्गवार टेबल। पदों का जोड़ कुल पदों से न मिले तो पद वाला खाना नहीं दिखता
+const CN={UR:'सामान्य (UR)',EWS:'EWS',OBC:'OBC',EBC:'अति पिछड़ा (EBC)',BC:'पिछड़ा (BC)',BCW:'पिछड़ा वर्ग महिला',SC:'SC',ST:'ST',W:'महिला (सभी वर्ग)',PH:'दिव्यांग',EX:'पूर्व सैनिक'};
+const cats=j=>{const c=j.cat,d='<i>विज्ञापन देखें</i>';if(!c)return '<p class="m">इस भर्ती का वर्गवार ब्योरा अभी नहीं मिला। इसे विभाग के विज्ञापन में देखें।</p>';
+const sum=Object.values(c.p||{}).reduce((a,b)=>a+b,0),q=c.p&&sum===Number(j.posts),A=c.a||c.m,K=Object.keys(CN).filter(k=>[q&&c.p,c.f,A].some(o=>o&&k in o)),has=(o,k)=>o&&k in o;
+const cell=(o,k,f)=>`<td>${has(o,k)?f(o[k]):d}</td>`;
+return `<table class="ct"><thead><tr><th scope="col">वर्ग</th>${q?'<th scope="col">पद</th>':''}${c.f?'<th scope="col">शुल्क</th>':''}${A?`<th scope="col">${c.m?'अधिकतम उम्र':'उम्र में छूट'}</th>`:''}</tr></thead><tbody>${K.map(k=>`<tr><th scope="row">${CN[k]}</th>${q?(/^(W|PH|EX)$/.test(k)?'<td>-</td>':cell(c.p,k,v=>'<b>'+num(v)+'</b>')):''}${c.f?cell(c.f,k,v=>v===0?'शुल्क नहीं':typeof v==='number'?'₹'+num(v):esc(v)):''}${A?cell(A,k,v=>v===0?'छूट नहीं':typeof v==='number'?v+' वर्ष':esc(v)):''}</tr>`).join('')}${q&&K.length>1?`<tr class="tt"><th scope="row">कुल</th><td><b>${num(sum)}</b></td>${c.f?'<td></td>':''}${A?'<td></td>':''}</tr>`:''}</tbody></table>${c.n?`<p class="m">${esc(c.n)}।</p>`:''}`};
 window.JOBVIEW=(j,app)=>{
  const p=j.type==='private',mode=HOW[j.mode]?j.mode:'online',walk=mode==='walkin',last=isD(j.last)?dt(j.last)+(j.time?', '+j.time:''):'',nm=(p?j.org+' ':'')+j.title;
  const say=`${esc(j.org)} ने ${esc(j.title)} के ${j.posts?`<b>${num(j.posts)} पदों</b> पर`:'पद पर'} भर्ती निकाली है। योग्यता: <b>${esc(j.qual)}</b>। ${last?`${walk?'इंटरव्यू की तारीख':'आवेदन की अंतिम तिथि'} <b>${last}</b> है।`:'अंतिम तिथि नहीं दी गई है, इसलिए जल्दी आवेदन करें।'}`;
@@ -29,13 +35,14 @@ ${box('c1','महत्वपूर्ण तिथियाँ',ul([isD(j.star
 ${box('c2','आवेदन शुल्क',ul(j.fee?parts(j.fee):[p?'कोई शुल्क नहीं। पैसे माँगे जाएँ तो न दें।':'विज्ञापन में देखें']))}
 ${box('c3','उम्र सीमा',ul(j.age?parts(j.age):['विज्ञापन में देखें']))}
 ${box('c4','कुल पद',`<p class="big">${j.posts?num(j.posts)+' पद':'संख्या नहीं दी गई'}</p>`)}
+${p?'':box('c1','वर्गवार जानकारी (Category Wise)',cats(j),1)}
 ${box('c5','कौन आवेदन कर सकता है',ul(parts(j.qual)))}
 ${box('c6','वेतन और जगह',ul([kv('नौकरी का प्रकार',j.basis),kv('वेतन',j.pay||'विज्ञापन में देखें'),kv('राज्य',j.state)]))}
 ${box('c3','चयन कैसे होगा',j.sel&&ul(parts(j.sel)),1)}
 ${box('c1','ज़रूरी बात',j.note&&ul(parts(j.note)),1)}
 ${box('c6',walk?'इंटरव्यू में कैसे जाएँ':'फ़ॉर्म कैसे भरें',`<ol>${(p?HOW.private:HOW[mode]).map(x=>`<li>${x}</li>`).join('')}</ol>`)}
 ${box('c4','ये दस्तावेज़ तैयार रखें',ul(DOC[p?'private':'gov'])+'<p class="m">यह सामान्य सूची है। पूरी सूची विज्ञापन में देखें।</p>')}
-</div>${safe(j.src)?`<p class="m">जानकारी का स्रोत: <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(new URL(j.src).hostname)}</a></p>`:''}<table class="lk"><caption>SOME USEFUL IMPORTANT LINKS</caption><tbody>
+</div>${safe(j.src)?`<p class="m">जानकारी का स्रोत: <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(new URL(j.src).hostname)}</a></p>`:''}<table class="lk"><caption>ज़रूरी लिंक (Important Links)</caption><tbody>
 ${link(p||mode==='online'?'Apply Online Link':walk?'Walk-in Details':'Apply Link',j.apply||(mode==='online'||mode==='check'||p?j.url:j.pdf||j.url),j.apply||p||mode==='online'?'Click Here':{offline:'Offline: फ़ॉर्म देखें',email:'Email से: तरीका देखें',walkin:'जगह और समय देखें',check:'वेबसाइट पर देखें'}[mode])}
 ${p?'':link('Check Official Notification',j.pdf||j.url,j.pdf?'Click Here':'वेबसाइट पर देखें')}
 ${link('Check Result','https://naukritak.online/#result','Click Here')}

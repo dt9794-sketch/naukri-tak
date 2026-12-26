@@ -13,6 +13,7 @@ for(const j of JOBS)if(!/^[a-z0-9-]+$/.test(j.id)||!T[j.type]||[j.url,j.apply||j
 fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recursive:true});
 // हर भर्ती सही हिस्से में है या नहीं
 {const B={sarkari:['नियमित','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
+for(const j of JOBS){if(j.cat&&j.cat.p&&!(adm.jobs||{})[j.id]&&Object.values(j.cat.p).reduce((a,b)=>a+b,0)!==j.posts)throw Error('वर्गवार पदों का जोड़ गलत: '+j.id)}
 for(const j of JOBS){const own=(adm.jobs||{})[j.id];if(own&&!j.basis)continue;const t=[j.title,j.note,j.sel].join(' ');
 if(!(B[j.type]||[]).includes(j.basis)||(j.type==='sarkari'&&/संविदा|तय अवधि|आउटसोर्स/.test(t))||(j.type==='private'&&gov.test(j.url+' '+(j.apply||''))))throw Error('गलत हिस्सा (type/basis): '+j.id)}}
 let h=fs.readFileSync(__dirname+'/index.html','utf8');

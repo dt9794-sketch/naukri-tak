@@ -16,7 +16,7 @@ window.JOBS = [
   "start": "2026-12-08",
   "last": "2026-12-30",
   "age": "पद के अनुसार 18 से 35 वर्ष (1 जुलाई 2026 को), वन रक्षक 18 से 28 वर्ष",
-  "fee": "सामान्य/OBC ₹300",
+  "fee": "सामान्य/OBC ₹300, EWS/SC/ST/दिव्यांग ₹150",
   "sel": "लिखित परीक्षा 4 अप्रैल 2027 को संभावित",
   "note": "विज्ञापन 84/2026। 16 दिसंबर के शुद्धि-पत्र से सचिवालय रक्षक के पद 54 से घटकर 44 हुए, इसलिए कुल पद 1,694 से 1,684 रह गए। फ़ॉर्म में सुधार 31 दिसंबर से 2 जनवरी 2027 तक।",
   "url": "https://sssc.uk.gov.in",
@@ -29,7 +29,17 @@ window.JOBS = [
     "31 दिसंबर 2026 से 2 जनवरी 2027"
    ]
   ],
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "f": {
+    "UR": 300,
+    "EWS": 150,
+    "OBC": 300,
+    "SC": 150,
+    "ST": 150,
+    "PH": 150
+   }
+  }
  },
  {
   "id": "bpsc-aedo",
@@ -52,7 +62,35 @@ window.JOBS = [
   "url": "https://bpsc.bihar.gov.in",
   "src": "https://www.adda247.com/exams/bihar/bpsc-aedo-recruitment-2026/",
   "apply": "https://bpsconline.bihar.gov.in/candidate/login",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 374,
+    "EWS": 93,
+    "EBC": 168,
+    "BC": 112,
+    "BCW": 28,
+    "SC": 150,
+    "ST": 10
+   },
+   "f": {
+    "UR": 100,
+    "EWS": 100,
+    "EBC": 100,
+    "BC": 100,
+    "BCW": 100,
+    "SC": 100,
+    "ST": 100
+   },
+   "m": {
+    "UR": "पुरुष 37, महिला 40 वर्ष",
+    "EBC": "40 वर्ष",
+    "BC": "40 वर्ष",
+    "SC": "42 वर्ष",
+    "ST": "42 वर्ष",
+    "BCW": "40 वर्ष"
+   }
+  }
  },
  {
   "id": "uksssc-si",
@@ -74,7 +112,23 @@ window.JOBS = [
   "url": "https://sssc.uk.gov.in",
   "src": "https://formsarthi.com/blog/uksssc-sub-inspector-recruitment-2026-200-posts-advt-85-platoon-commander",
   "apply": "https://ukssscrecruitment.in/",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "f": {
+    "UR": 300,
+    "EWS": 150,
+    "OBC": 300,
+    "SC": 150,
+    "ST": 150
+   },
+   "a": {
+    "UR": 0,
+    "OBC": 5,
+    "SC": 5,
+    "ST": 5
+   },
+   "n": "छूट केवल उत्तराखंड के मूल निवासियों को"
+  }
  },
  {
   "id": "nabard-grade-a",
@@ -108,7 +162,33 @@ window.JOBS = [
     "26 जनवरी 2027 तक"
    ]
   ],
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 65,
+    "EWS": 14,
+    "OBC": 39,
+    "SC": 24,
+    "ST": 16
+   },
+   "f": {
+    "UR": "₹850 + GST",
+    "EWS": "₹850 + GST",
+    "OBC": "₹850 + GST",
+    "SC": "₹150 + GST",
+    "ST": "₹150 + GST",
+    "PH": "₹150 + GST"
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   },
+   "n": "प्रोटोकॉल और सुरक्षा के 4 पदों में किसी वर्ग को उम्र की छूट नहीं है"
+  }
  },
  {
   "id": "ippb-deputation",
@@ -128,7 +208,18 @@ window.JOBS = [
   "url": "https://ippbonline.bank.in/en/web/ippb/current-openings",
   "src": "https://www.bankersadda.com/ippb-recruitment-2026-27/",
   "apply": "https://ibpsreg.ibps.in/ippblmay26/",
-  "basis": "प्रतिनियुक्ति"
+  "basis": "प्रतिनियुक्ति",
+  "fee": "सभी वर्ग ₹750",
+  "age": "जूनियर एसोसिएट 20 से 32 वर्ष। असिस्टेंट मैनेजर 20 से 35 वर्ष",
+  "cat": {
+   "f": {
+    "UR": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 750,
+    "ST": 750
+   }
+  }
  },
  {
   "id": "upsrtc-conductor",
@@ -152,7 +243,22 @@ window.JOBS = [
   "url": "https://upsrtc.up.gov.in",
   "src": "https://www.prabhatkhabar.com/state/uttar-pradesh/up-roadways-upsrtc-conductor-recruitment-latest-update-4087-vacancies-apply-last-date-8-january-2027",
   "pdf": "https://sugamyatra.up.in/assets/img/advertisement_notification.pdf",
-  "basis": "संविदा"
+  "basis": "संविदा",
+  "cat": {
+   "p": {
+    "UR": 1635,
+    "EWS": 409,
+    "OBC": 1103,
+    "SC": 858,
+    "ST": 82
+   },
+   "f": {
+    "UR": 200,
+    "OBC": 200,
+    "SC": 100,
+    "ST": 100
+   }
+  }
  },
  {
   "id": "up-police-constable",
@@ -175,7 +281,31 @@ window.JOBS = [
   "src": "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/",
   "apply": "https://www.upprpb.in/#/auth/landing",
   "pdf": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 1185,
+    "EWS": 295,
+    "OBC": 797,
+    "SC": 619,
+    "ST": 58
+   },
+   "f": {
+    "UR": 500,
+    "EWS": 500,
+    "OBC": 500,
+    "SC": 400,
+    "ST": 400
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 5,
+    "SC": 5,
+    "ST": 5
+   },
+   "n": "उम्र में छूट और आरक्षण केवल UP के मूल निवासियों को"
+  }
  },
  {
   "id": "up-police-si",
@@ -204,7 +334,31 @@ window.JOBS = [
     "7 जनवरी 2027 तक"
    ]
   ],
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 672,
+    "EWS": 166,
+    "OBC": 449,
+    "SC": 349,
+    "ST": 32
+   },
+   "f": {
+    "UR": 500,
+    "EWS": 500,
+    "OBC": 500,
+    "SC": 400,
+    "ST": 400
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 5,
+    "SC": 5,
+    "ST": 5
+   },
+   "n": "उम्र में छूट और आरक्षण केवल UP के मूल निवासियों को"
+  }
  },
  {
   "id": "mppsc-sse-2027",
@@ -219,7 +373,7 @@ window.JOBS = [
   "qual": "स्नातक",
   "start": "2026-12-26",
   "last": "2027-01-08",
-  "age": "21 से 40 वर्ष (बिना वर्दी वाले पद)",
+  "age": "21 से 40 वर्ष (बिना वर्दी वाले पद)। 21 से 33 वर्ष (वर्दी वाले पद)",
   "sel": "प्रारंभिक परीक्षा 7 फ़रवरी 2027, मुख्य परीक्षा 10 से 15 मई 2027",
   "note": "विज्ञापन 15/2026। डिप्टी कलेक्टर, DSP, नायब तहसीलदार आदि पद। फ़ॉर्म में सुधार 28 दिसंबर से 13 जनवरी तक।",
   "url": "https://mppsc.mp.gov.in",
@@ -234,7 +388,26 @@ window.JOBS = [
     "28 दिसंबर से 13 जनवरी तक"
    ]
   ],
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "fee": "सामान्य और दूसरे राज्य ₹500, MP के आरक्षित वर्ग ₹250, पोर्टल शुल्क ₹40 अलग",
+  "cat": {
+   "p": {
+    "UR": 144,
+    "EWS": 38,
+    "OBC": 47,
+    "SC": 55,
+    "ST": 77
+   },
+   "f": {
+    "UR": 500,
+    "EWS": 250,
+    "OBC": 250,
+    "SC": 250,
+    "ST": 250,
+    "PH": 250
+   },
+   "n": "₹250 शुल्क केवल MP के मूल निवासियों के लिए है, दूसरे राज्य वालों को ₹500 देना है। ₹40 पोर्टल शुल्क अलग"
+  }
  },
  {
   "id": "tgpsc-technical",
@@ -280,7 +453,25 @@ window.JOBS = [
   "url": "https://mazagondock.in",
   "src": "https://education.sakshi.com/en/jobs/education-news/mazagon-dock-recruitment-2026-200-apprentice-vacancies-apply-online-complete-details-204121",
   "apply": "https://mazagondock.in/English/career/Career-Apprentice",
-  "basis": "अप्रेंटिस ट्रेनिंग"
+  "basis": "अप्रेंटिस ट्रेनिंग",
+  "age": "18 से 27 वर्ष (1 मार्च 2027 को)",
+  "cat": {
+   "f": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 0,
+    "SC": 0,
+    "ST": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
  },
  {
   "id": "uksssc-draftsman",
@@ -301,7 +492,25 @@ window.JOBS = [
   "url": "https://sssc.uk.gov.in",
   "src": "https://www.karmasandhan.com/uksssc-recruitment-2026/",
   "apply": "https://ukssscrecruitment.in/",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "age": "पद के अनुसार 18 या 21 से 42 वर्ष",
+  "cat": {
+   "p": {
+    "UR": 121,
+    "EWS": 22,
+    "OBC": 15,
+    "SC": 25,
+    "ST": 3
+   },
+   "f": {
+    "UR": 300,
+    "EWS": 150,
+    "OBC": 300,
+    "SC": 150,
+    "ST": 150,
+    "PH": 150
+   }
+  }
  },
  {
   "id": "murshidabad-nhm",
@@ -342,7 +551,25 @@ window.JOBS = [
   "url": "https://bpsc.bihar.gov.in",
   "src": "https://testbook.com/news/bpsc-assistant-director-recruitment-2026/",
   "apply": "https://bpsconline.bihar.gov.in/candidate/login",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "fee": "₹100, आधार नंबर न देने पर ₹200 अलग से। शुल्क 11 जनवरी 2027 तक ही जमा होगा",
+  "cat": {
+   "f": {
+    "UR": 100,
+    "EWS": 100,
+    "EBC": 100,
+    "BC": 100,
+    "SC": 100,
+    "ST": 100
+   },
+   "m": {
+    "UR": "पुरुष 37, महिला 40 वर्ष",
+    "EBC": "40 वर्ष",
+    "BC": "40 वर्ष",
+    "SC": "42 वर्ष",
+    "ST": "42 वर्ष"
+   }
+  }
  },
  {
   "id": "howrah-nhm",
@@ -424,7 +651,27 @@ window.JOBS = [
   "pdf": "https://bel-india.in/wp-content/uploads/2026/12/Advertisement-for-Website.pdf",
   "pay": "₹50,000 से ₹65,000 प्रति माह",
   "age": "अधिकतम 32 वर्ष",
-  "basis": "संविदा"
+  "basis": "संविदा",
+  "fee": "₹400 + GST। SC, ST, दिव्यांग और पूर्व सैनिक: कोई शुल्क नहीं",
+  "cat": {
+   "p": {
+    "UR": 2,
+    "EWS": 2,
+    "ST": 4
+   },
+   "f": {
+    "UR": "₹400 + GST",
+    "EWS": "₹400 + GST",
+    "ST": 0,
+    "PH": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "ST": 5,
+    "PH": 10
+   }
+  }
  },
  {
   "id": "nalanda-art",
@@ -465,7 +712,27 @@ window.JOBS = [
   "age": "अधिकतम 35 वर्ष",
   "pay": "₹90,000 प्रति माह, आवास या HRA अलग",
   "note": "तय अवधि की नौकरी: 3 साल, 2 साल तक बढ़ सकती है।",
-  "basis": "तय अवधि"
+  "basis": "तय अवधि",
+  "fee": "सामान्य/OBC/EWS ₹500। महिला, SC, ST और दिव्यांग: कोई शुल्क नहीं",
+  "cat": {
+   "f": {
+    "UR": 500,
+    "EWS": 500,
+    "OBC": 500,
+    "SC": 0,
+    "ST": 0,
+    "W": 0,
+    "PH": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
  },
  {
   "id": "nit-andhra",
@@ -486,7 +753,26 @@ window.JOBS = [
   "start": "2026-12-23",
   "pay": "पे लेवल 14 (₹1,44,200 से शुरू)",
   "note": "रजिस्ट्रार का पद प्रतिनियुक्ति से भरेगा। बाकी पद सीधी भर्ती से, न मिलने पर प्रतिनियुक्ति से। फ़ॉर्म की कॉपी 5 फ़रवरी 2027 तक संस्थान पहुँचनी चाहिए।",
-  "basis": "सीधी भर्ती या प्रतिनियुक्ति"
+  "basis": "सीधी भर्ती या प्रतिनियुक्ति",
+  "fee": "सामान्य/OBC/EWS ₹1,000। SC, ST और दिव्यांग: कोई शुल्क नहीं",
+  "age": "अधिकतम 56 वर्ष",
+  "cat": {
+   "p": {
+    "UR": 3,
+    "EWS": 0,
+    "OBC": 0,
+    "SC": 0,
+    "ST": 0
+   },
+   "f": {
+    "UR": 1000,
+    "EWS": 1000,
+    "OBC": 1000,
+    "SC": 0,
+    "ST": 0,
+    "PH": 0
+   }
+  }
  },
  {
   "id": "virudhunagar-ayush",
@@ -527,7 +813,33 @@ window.JOBS = [
   "apply": "https://www.rrc-wr.com/tradeapp/Login/index",
   "pdf": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
   "src": "https://www.freejobalert.com/articles/rrc-western-railway-apprentice-recruitment-2026-3093774",
-  "basis": "अप्रेंटिस ट्रेनिंग"
+  "basis": "अप्रेंटिस ट्रेनिंग",
+  "cat": {
+   "p": {
+    "UR": 2631,
+    "EWS": 672,
+    "OBC": 1721,
+    "SC": 984,
+    "ST": 465
+   },
+   "f": {
+    "UR": 100,
+    "EWS": 100,
+    "OBC": 100,
+    "SC": 0,
+    "ST": 0,
+    "W": 0,
+    "PH": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
  },
  {
   "type": "sarkari",
@@ -550,7 +862,35 @@ window.JOBS = [
   "apply": "https://www.rrcer.org",
   "pdf": "https://rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
   "src": "https://www.freejobalert.com/articles/rrc-er-recruitment-2026-fitter-electrician-carpenter-3090654",
-  "basis": "अप्रेंटिस ट्रेनिंग"
+  "basis": "अप्रेंटिस ट्रेनिंग",
+  "fee": "₹100। महिला, SC, ST और दिव्यांग: कोई शुल्क नहीं",
+  "cat": {
+   "p": {
+    "UR": 1361,
+    "EWS": 325,
+    "OBC": 887,
+    "SC": 491,
+    "ST": 240
+   },
+   "f": {
+    "UR": 100,
+    "EWS": 100,
+    "OBC": 100,
+    "SC": 0,
+    "ST": 0,
+    "W": 0,
+    "PH": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   },
+   "n": "अनारक्षित सीट पर आवेदन करने वालों को उम्र में छूट नहीं मिलेगी"
+  }
  },
  {
   "type": "sarkari",
@@ -578,7 +918,33 @@ window.JOBS = [
   "apply": "https://ibpsreg.ibps.in/uiiclajul26/",
   "pdf": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf",
   "src": "https://www.freejobalert.com/articles/uiic-assistant-recruitment-2026-3093749",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "fee": "सामान्य/OBC/EWS ₹1,000, SC/ST/दिव्यांग ₹250, GST अलग",
+  "cat": {
+   "p": {
+    "UR": 188,
+    "EWS": 40,
+    "OBC": 101,
+    "SC": 49,
+    "ST": 22
+   },
+   "f": {
+    "UR": "₹1,000 + GST",
+    "EWS": "₹1,000 + GST",
+    "OBC": "₹1,000 + GST",
+    "SC": "₹250 + GST",
+    "ST": "₹250 + GST",
+    "PH": "₹250 + GST"
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
  },
  {
   "type": "sarkari",
@@ -622,7 +988,33 @@ window.JOBS = [
   "url": "https://rect.crpf.gov.in/",
   "pdf": "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf",
   "src": "https://www.freejobalert.com/articles/crpf-paramedical-staff-recruitment-2027-3093224",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "fee": "सामान्य/OBC/EWS पुरुष: ग्रुप B ₹200, ग्रुप C ₹100। महिला, SC और ST: कोई शुल्क नहीं",
+  "cat": {
+   "p": {
+    "UR": 208,
+    "EWS": 37,
+    "OBC": 140,
+    "SC": 79,
+    "ST": 38
+   },
+   "f": {
+    "UR": "ग्रुप B ₹200, ग्रुप C ₹100",
+    "EWS": "ग्रुप B ₹200, ग्रुप C ₹100",
+    "OBC": "ग्रुप B ₹200, ग्रुप C ₹100",
+    "SC": 0,
+    "ST": 0,
+    "W": 0,
+    "EX": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5
+   }
+  }
  },
  {
   "type": "samvida",
@@ -644,7 +1036,32 @@ window.JOBS = [
   "url": "https://www.nmdc.co.in/careers",
   "src": "https://www.freejobalert.com/articles/nmdc-maintenance-assistant-recruitment-2026-3093947",
   "sel": "कंप्यूटर या टैब पर परीक्षा और ट्रेड टेस्ट",
-  "basis": "तय अवधि"
+  "basis": "तय अवधि",
+  "cat": {
+   "p": {
+    "UR": 80,
+    "EWS": 22,
+    "OBC": 12,
+    "SC": 23,
+    "ST": 63
+   },
+   "f": {
+    "UR": 500,
+    "EWS": 500,
+    "OBC": 500,
+    "SC": 0,
+    "ST": 0,
+    "PH": 0,
+    "EX": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5
+   }
+  }
  },
  {
   "type": "sarkari",
@@ -672,7 +1089,31 @@ window.JOBS = [
   "apply": "https://www.upprpb.in/#/auth/landing",
   "pdf": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
   "src": "https://www.freejobalert.com/articles/upprpb-recruitment-2026-police-sub-inspector-3091516",
-  "basis": "नियमित"
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 67,
+    "EWS": 13,
+    "OBC": 39,
+    "SC": 30,
+    "ST": 2
+   },
+   "f": {
+    "UR": 500,
+    "EWS": 500,
+    "OBC": 500,
+    "SC": 400,
+    "ST": 400
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 5,
+    "SC": 5,
+    "ST": 5
+   },
+   "n": "उम्र में छूट और आरक्षण केवल UP के मूल निवासियों को"
+  }
  },
  {
   "type": "sarkari",
@@ -757,7 +1198,33 @@ window.JOBS = [
   "apply": "https://www.bel-india.in/careers/",
   "pdf": "https://bel-india.in/wp-content/uploads/2026/12/WEB_Advt_CBIC_25Posts_Final1.pdf",
   "src": "https://www.freejobalert.com/articles/bel-trainee-engineer-i-recruitment-2026-3093378",
-  "basis": "संविदा"
+  "basis": "संविदा",
+  "fee": "सामान्य/OBC/EWS ₹150 + GST। SC, ST और दिव्यांग: कोई शुल्क नहीं",
+  "cat": {
+   "p": {
+    "UR": 10,
+    "EWS": 3,
+    "OBC": 7,
+    "SC": 4,
+    "ST": 1
+   },
+   "f": {
+    "UR": "₹150 + GST",
+    "EWS": "₹150 + GST",
+    "OBC": "₹150 + GST",
+    "SC": 0,
+    "ST": 0,
+    "PH": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
  },
  {
   "type": "samvida",
@@ -810,7 +1277,15 @@ window.JOBS = [
   "url": "https://www.aiimsbhopal.edu.in",
   "pdf": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/IRDL%20Project%20Staff%20Advertisement.pdf",
   "src": "https://www.freejobalert.com/articles/aiims-bhopal-recruitment-2026-deo-research-assistant-staff-nurse-3093633",
-  "basis": "संविदा"
+  "basis": "संविदा",
+  "cat": {
+   "p": {
+    "UR": 8
+   },
+   "f": {
+    "UR": 0
+   }
+  }
  },
  {
   "type": "samvida",
@@ -834,7 +1309,16 @@ window.JOBS = [
   "url": "https://www.aiims.edu",
   "pdf": "https://www.aiims.edu/images/pdf/recruitment/advertisement/pulmed-26-12-26.pdf",
   "src": "https://www.freejobalert.com/articles/aiims-new-delhi-project-technical-support-iii-recruitment-2026-3094265",
-  "basis": "संविदा"
+  "basis": "संविदा",
+  "cat": {
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5
+   }
+  }
  },
  {
   "type": "samvida",
