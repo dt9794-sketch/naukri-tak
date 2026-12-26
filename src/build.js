@@ -1,5 +1,9 @@
 // सार्वजनिक वेबसाइट बनाता है:  node src/build.js   अपना डोमेन हो तो: SITE=https://aapka-domain.in node src/build.js
 const fs=require('fs'),path=require('path');global.window={};require('./jobs.js');
+// admin panel (Claude वाला पेज) में किए बदलाव: src/admin.json = {"jobs":{id:{...}|{"hidden":true}},"wa":"https://..."}
+const adminFile=path.join(__dirname,'admin.json'),adm=fs.existsSync(adminFile)?JSON.parse(fs.readFileSync(adminFile,'utf8')):{};
+{const m=new Map(window.JOBS.map(j=>[j.id,j]));for(const[id,j]of Object.entries(adm.jobs||{}))j.hidden?m.delete(id):m.set(id,{...j,id});window.JOBS=[...m.values()];if(adm.wa!==undefined)window.WHATSAPP=adm.wa}
+if(window.WHATSAPP&&!/^https:\/\/([\w-]+\.)*(whatsapp\.com|wa\.me)\//.test(window.WHATSAPP))throw Error('गलत WhatsApp लिंक');
 const{JOBS,UPDATES,CHECKED,WHATSAPP}=window,SITE=(process.env.SITE||'https://naukritak.online').replace(/\/$/,''),out=path.join(__dirname,'..');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>Number(n).toLocaleString('en-IN');
 const M='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(','),dt=s=>{const[y,m,d]=s.split('-');return +d+' '+M[m-1]+' '+y};
@@ -19,7 +23,7 @@ swap('href="#job-${esc(j.id)}"','href="job/${esc(j.id)}.html"');swap("'#job-'+j.
 for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
 for(const k in UPDATES)swap(`<ul id="u-${k}"></ul>`,`<ul id="u-${k}">${UPDATES[k].map(([a,b,u])=>`<li><a href="${esc(u)}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>`);
 swap('<p id="chk"></p>',links('')+'<p id="chk"></p>');
-fs.writeFileSync(out+'/index.html',h);fs.copyFileSync(__dirname+'/jobs.js',out+'/jobs.js');fs.copyFileSync(__dirname+'/flag.svg',out+'/flag.svg');fs.writeFileSync(out+'/style.css',css);
+fs.writeFileSync(out+'/index.html',h);fs.writeFileSync(out+'/jobs.js','// src/build.js से बनी फ़ाइल, सीधे न बदलें\n'+['CHECKED','JOBS','WHATSAPP','TILES','UPDATES'].map(k=>`window.${k} = ${JSON.stringify(window[k],null,1)};\n`).join(''));fs.copyFileSync(__dirname+'/flag.svg',out+'/flag.svg');fs.writeFileSync(out+'/style.css',css);
 // बाकी पेज
 const page=(p,u,t,d,body)=>fs.writeFileSync(`${out}/${u}`,`<!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8"><title>${esc(t)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(d)}">${meta(t,d,u)}

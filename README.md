@@ -9,3 +9,5 @@
 3. बदलाव `main` branch पर push करें।
 
 बाहर की HTML फ़ाइलें `src/` से बनती हैं, इसलिए उन्हें सीधे न बदलें।
+
+admin panel (Claude वाला पेज) में किए बदलाव `src/admin.json` में आते हैं और `src/jobs.js` के ऊपर लागू होते हैं।
