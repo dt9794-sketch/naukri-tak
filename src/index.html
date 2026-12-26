@@ -61,7 +61,8 @@ h3{font-size:21px;font-weight:600;line-height:1.3}h3 a{text-decoration:none}h3 a
 .none{padding:32px 0;color:var(--dim)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.safe h2{font-size:22px}.safe p{font-size:16px;line-height:1.4}.safe h3{font-size:18px}
 .safe{padding-block:4px 24px}.safe .g3{margin-top:16px}.safe h3{margin-bottom:4px}
-footer{background:var(--navy);color:#fff;padding-block:18px;font-size:15px}footer .in{display:grid;gap:5px}footer p{max-width:70ch}
+.ab{padding-bottom:22px}.ab>div{border:2px solid var(--navy);border-radius:8px;overflow:hidden}.ab h2{background:var(--navy);color:#fff;text-align:center;font-size:clamp(19px,2.6vw,27px);padding:11px 8px 5px}.ab p,.ab ul{padding:10px 16px 0;margin:0;font-size:16px;line-height:1.5}.ab p{text-align:center}.ab ul{padding:8px 16px 12px 36px}
+footer{background:#16181d;color:#fff;font-size:16px}footer a{text-decoration:none}footer a:hover{text-decoration:underline}footer :focus-visible{outline-color:#fff}.cn{max-width:760px;margin:auto;padding:20px 12px 12px;text-align:center}.cn h2{font-size:23px;font-weight:600;margin-bottom:6px}.cn>div{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;gap:0 10px}.cn a{line-height:44px;white-space:nowrap;font-size:clamp(13px,3.9vw,16px)}.fb{border-top:1.5px solid #8d8d95;padding-block:14px 12px}.fb .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}.fl{display:flex;flex-wrap:wrap;gap:0 clamp(11px,3vw,20px);font-size:clamp(13px,3.7vw,16px)}.fl a{line-height:44px}
 #detail{padding-block:6px 32px}#detail h1{font-size:clamp(24px,4vw,36px);margin:4px 0 2px}
 .say{margin:10px 0;padding:10px 12px 7px;background:var(--tint);border:1px solid var(--bar);border-radius:6px;line-height:1.45}
 .vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vb{--c:#0b2a8f;border:2px solid var(--c);border-radius:7px;overflow:hidden}.vb.w{grid-column:1/-1}.vb h2{background:var(--c);color:#fff;font-size:19px;text-align:center;padding:7px 8px 4px}.vb>div{padding:8px 12px}.vb ul,.vb ol{margin:0;padding-left:22px}.vb li{padding:2px 0;line-height:1.4}.vb li::marker{color:var(--c);font-weight:800}.vb .m{font-size:15px;margin-top:4px}.big{font-size:32px;font-weight:800;text-align:center;line-height:1.3}
@@ -111,9 +112,10 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 <div><h3>मूल विज्ञापन पढ़ें</h3><p>योग्यता, उम्र और शुल्क विभाग की आधिकारिक वेबसाइट पर मिलाएँ। गलती होने पर वही मान्य होगा।</p></div>
 <div><h3>नौकरी के बदले पैसे न दें</h3><p>आवेदन शुल्क केवल आधिकारिक पोर्टल पर जमा करें। फ़ोन या WhatsApp पर पैसे माँगने वाला ठग हो सकता है।</p></div>
 <div><h3>आखिरी दिन का इंतज़ार न करें</h3><p>अंतिम दिन वेबसाइट धीमी हो सकती है। फ़ोटो, हस्ताक्षर और प्रमाणपत्र पहले से तैयार रखें।</p></div></div></section>
+<section class="ab in"><div><h2>NaukriTak Official Website</h2><p><b>NaukriTak.online</b>, <i>NaukriTak™</i> की आधिकारिक वेबसाइट है। यहाँ सरकारी, संविदा और प्राइवेट नौकरी, ऑनलाइन फ़ॉर्म, एडमिट कार्ड, रिजल्ट और सरकारी योजनाओं की जानकारी मिलती है।</p><ul><li>यह वेबसाइट किसी सरकारी विभाग या कंपनी की नहीं है। यहाँ दी गई जानकारी केवल सूचना के लिए है और कानूनी काम में इस्तेमाल न करें।</li><li>आवेदन से पहले विभाग के आधिकारिक विज्ञापन से जानकारी ज़रूर मिलाएँ। कोई गलती दिखे तो <a href="https://naukritak.online/contact.html">Contact पेज</a> से हमें बताएँ।</li></ul></div></section>
 </main>
 <main id="detail" class="in" hidden></main>
-<footer><div class="in"><a class="logo" href="#home">नौकरी तक</a><p>यह एक स्वतंत्र सूचना वेबसाइट है। इसका किसी सरकारी विभाग या कंपनी से संबंध नहीं है।</p><p id="chk"></p></div></footer>
+<footer id="ft"></footer>
 <dialog id="dlg" aria-labelledby="dh"><form id="jf"><h2 id="dh"></h2><div class="fg">
 <label>प्रकार<select id="f-type"><option value="sarkari">सरकारी</option><option value="samvida">संविदा</option><option value="private">प्राइवेट</option></select></label>
 <label>राज्य<input id="f-state" required></label>
@@ -191,7 +193,7 @@ function form(j,id){editing=id!==undefined?id:j?.id||null;$('dh').textContent=ed
 $('f-edu').insertAdjacentHTML('beforeend',['10','12','iti','grad','pg'].map(k=>`<label><input type="checkbox" id="fe-${k}" value="${k}">${E[k]}</label>`).join(''));
 $('fe').innerHTML='<option value="">सभी योग्यता</option>'+['10','12','iti','grad','pg'].map(k=>`<option value="${k}">${E[k]}</option>`).join('');
 for(const k of['admit','result','soon'])$('u-'+k).innerHTML=(up[k]||[]).map(([a,b,u])=>`<li><a href="${esc(go(u))}"${tgt(go(u))}>${esc(a)}</a>${esc(b)}</li>`).join('');
-$('chk').textContent='सूची आखिरी बार '+dt(window.CHECKED||today())+' को जाँची गई।';
+if(!$('ft').innerHTML)$('ft').innerHTML=FOOTER('https://naukritak.online/');
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();$('tabs').querySelector(`[data-t=${tab}]`).focus()}};
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const i=b.dataset.s;save(i);$('list').querySelector(`[data-s="${CSS.escape(i)}"]`)?.focus()}};
 for(const i of['fs','fe','fo','fx'])$(i).onchange=draw;$('q').oninput=draw;

@@ -1095,6 +1095,12 @@ window.JOBS = [
 ];
 window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
+window.SOCIAL = {
+ "x": "",
+ "instagram": "",
+ "facebook": "",
+ "youtube": ""
+};
 window.SCHEMES = [
  {
   "id": "cm-kamal",
