@@ -27,7 +27,7 @@ const meta=(t,d,u)=>`<meta property="og:title" content="${esc(t)}"><meta propert
 const HT=`सरकारी नौकरी ${seo.Y}, संविदा और प्राइवेट नौकरी | Naukri Tak`,HD=`नौकरी तक: सरकारी नौकरी (Sarkari Naukri), संविदा और प्राइवेट नौकरी ${seo.Y} के चालू फ़ॉर्म, अंतिम तिथि, एडमिट कार्ड और रिजल्ट हिंदी में।`;
 h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी तक</title>',`<title>${HT}</title>`).replace(/<meta name="description".*\n/,`<meta name="description" content="${HD}"><meta name="google-site-verification" content="6b9ykwkblBIXDNpa5RpwGgQE7W3C4XmyvTzMVndr6GI" />${meta(HT,HD,'')}${seo.homeLd}\n`);
 swap('href="https://naukritak.online/yojana/','href="yojana/');swap("'#job-'+id","'job/'+id+'.html'");
-for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
+for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).sort(seo.near).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
 for(const k in UPDATES)swap(`<ul id="u-${k}"></ul>`,`<ul id="u-${k}">${UPDATES[k].map(([a,b,u])=>`<li><a href="${esc(u.replace(/^#job-(.+)/,'job/$1.html'))}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>`);
 swap('<section class="ab in">',seo.home+'<section class="ab in">');
 swap('<footer id="ft"></footer>',`<footer id="ft">${window.FOOTER('')}</footer>`);swap('https://naukritak.online/contact.html','contact.html');
