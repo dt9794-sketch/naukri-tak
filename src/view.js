@@ -14,13 +14,13 @@ const DOC={gov:['आधार कार्ड या दूसरा पहच�
 const box=(c,t,b,w)=>b?`<section class="vb ${c}${w?' w':''}"><h2>${t}</h2><div>${b}</div></section>`:'';
 const ul=a=>{a=a.filter(Boolean);return a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:''},kv=(k,v)=>v?`${k}: <b>${esc(v)}</b>`:'',parts=s=>String(s).split(/।\s*|;\s*/).filter(Boolean).map(esc);
 const link=(t,u,l)=>safe(u)?`<tr><th scope="row">${t}</th><td><a href="${esc(u)}" target="_blank" rel="noopener">${l}</a></td></tr>`:'';
-const comm=(t,u)=>`${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'Click Here')}`;
+const comm=(t,u)=>`${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('YouTube Channel',(window.SOCIAL||{}).youtube,'Click Here')}${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'Click Here')}`;
 // योजना का पेज: steps का पाठ हमारा अपना है, उसमें <b> चलता है
 window.SCHEMEVIEW=s=>`<p class="say">${s.say}</p><div class="vg">${s.steps.map(([t,a,o],i)=>box('c'+(i%6+1),t,`<${o?'ol':'ul'}>${a.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`)).join('')}</div><p class="m">जानकारी का स्रोत: ${s.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`).join(', ')}</p><table class="lk"><caption>ज़रूरी लिंक (Important Links)</caption><tbody>${s.links.map(([t,u])=>link(t,u,'Click Here')).join('')}${comm(s.title,'https://naukritak.online/yojana/'+s.id+'.html')}</tbody></table>`;
 // सबसे नीचे का हिस्सा। p = होम पेज तक का रास्ता। जिस चैनल का लिंक न हो, वह नहीं दिखता
 window.FOOTER=p=>{const o=(t,u,q)=>safe(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">NaukriTak @${t}</a>`:'',S=window.SOCIAL||{},site='https%3A%2F%2Fnaukritak.online',C=window.CHECKED||'';
-return `<div class="cn"><h2>Connect With Us</h2><div>${o(/chat\.whatsapp/.test(window.WHATSAPP)?'WhatsApp Group':'WhatsApp',window.WHATSAPP)}${o('Telegram',window.TELEGRAM)}${o('X',S.x)}${o('Instagram',S.instagram)}${o('Facebook',S.facebook)}${o('YouTube',S.youtube)}<a href="${p}app.html">NaukriTak @Mobile App</a><a href="https://wa.me/?text=${site}" target="_blank" rel="noopener">Share on WhatsApp</a><a href="https://t.me/share/url?url=${site}" target="_blank" rel="noopener">Share on Telegram</a></div></div>
-<div class="fb"><div class="in"><p>Copyright © ${C.slice(0,4)} | <b>NaukriTak.online</b><br>NaukriTak™${isD(C)?` | सूची ${dt(C)} को जाँची गई`:''}</p><p class="fl"><a href="${p}index.html">Home</a><a href="${p}about.html">About</a><a href="${p}contact.html">Contact</a><a href="${p}privacy.html">Privacy Policy</a><a href="${p}disclaimer.html">Disclaimer</a></p></div></div>`};
+return `<div class="cn"><h2>Connect With Us</h2><div>${o(/chat\.whatsapp/.test(window.WHATSAPP)?'WhatsApp Group':'WhatsApp',window.WHATSAPP)}${o('Telegram',window.TELEGRAM)}${o('YouTube',S.youtube)}${o('X',S.x)}${o('Instagram',S.instagram)}${o('Facebook',S.facebook)}<a href="${p}app.html">NaukriTak @Mobile App</a><a href="https://wa.me/?text=${site}" target="_blank" rel="noopener">Share on WhatsApp</a><a href="https://t.me/share/url?url=${site}" target="_blank" rel="noopener">Share on Telegram</a></div></div>
+<div class="fb"><div class="in"><p>Copyright © ${C.slice(0,4)} | <b>NaukriTak.online</b><br>${isD(C)?`सूची ${dt(C)} को जाँची गई`:''}</p><p class="fl"><a href="${p}index.html">Home</a><a href="${p}about.html">About</a><a href="${p}contact.html">Contact</a><a href="${p}privacy.html">Privacy Policy</a><a href="${p}disclaimer.html">Disclaimer</a></p></div></div>`};
 // वर्गवार टेबल। पदों का जोड़ कुल पदों से न मिले तो पद वाला खाना नहीं दिखता
 const CN={UR:'सामान्य (UR)',EWS:'EWS',OBC:'OBC',EBC:'अति पिछड़ा (EBC)',BC:'पिछड़ा (BC)',BCW:'पिछड़ा वर्ग महिला',SC:'SC',ST:'ST',W:'महिला (सभी वर्ग)',PH:'दिव्यांग',EX:'पूर्व सैनिक'};
 const cats=j=>{const c=j.cat,d='<i>विज्ञापन देखें</i>';if(!c)return '<p class="m">इस भर्ती का वर्गवार ब्योरा अभी नहीं मिला। इसे विभाग के विज्ञापन में देखें।</p>';
@@ -48,7 +48,7 @@ ${p?'':link('Check Official Notification',j.pdf||j.url,j.pdf?'Click Here':'व�
 ${link('Check Result','https://naukritak.online/#result','Click Here')}
 ${link((p?esc(j.org)+' ':'')+'Official Website',j.url,'Click Here')}
 ${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}
-${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}
+${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('YouTube Channel',(window.SOCIAL||{}).youtube,'Click Here')}
 ${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(nm+(last?'\nअंतिम तिथि: '+last:'')+'\nhttps://naukritak.online/job/'+j.id+'.html'),'Click Here')}
 ${link('Mobile App','https://naukritak.online/app.html','Click Here')}
 </tbody></table>`}

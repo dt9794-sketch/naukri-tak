@@ -63,7 +63,7 @@ window.JOBS = [
 // चैनल के लिंक, खाली हों तो बटन नहीं दिखता
 window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
-window.SOCIAL = {x:"",instagram:"",facebook:"",youtube:""};
+window.SOCIAL = {x:"",instagram:"",facebook:"",youtube:"https://www.youtube.com/@Naukaritak78"};
 // ऊपर के 8 रंगीन बटन अपने आप बनते हैं: पिछले 30 दिन में निकली चालू सरकारी और संविदा भर्तियाँ, ज़्यादा पद वाली पहले।
 // लंबे नाम वाली भर्ती में short:"छोटा नाम" लिखें। TILES में केवल वह बड़ी सरकारी भर्ती रखें जिसका फ़ॉर्म अभी नहीं खुला: [नाम, "", लिंक]
 window.TILES = [["रेलवे RRB ग्रुप D (35,600 पद) जल्द","","https://rrb.indianrailways.gov.in/"]];

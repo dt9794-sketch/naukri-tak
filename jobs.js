@@ -1583,7 +1583,7 @@ window.SOCIAL = {
  "x": "",
  "instagram": "",
  "facebook": "",
- "youtube": ""
+ "youtube": "https://www.youtube.com/@Naukaritak78"
 };
 window.SCHEMES = [
  {
