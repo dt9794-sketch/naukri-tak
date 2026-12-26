@@ -37,6 +37,8 @@ text('about.html','हमारे बारे में',['सरकारी 
 text('disclaimer.html','अस्वीकरण',['सरकारी नौकरी तक एक स्वतंत्र सूचना वेबसाइट है। यह किसी सरकारी विभाग, आयोग या कंपनी की वेबसाइट नहीं है।','यहाँ की जानकारी समाचार और नौकरी वेबसाइटों तथा विभागों की सूचनाओं से ली जाती है। इसमें गलती हो सकती है या बाद में बदलाव हो सकता है।','आवेदन से पहले तारीख, योग्यता, उम्र और शुल्क मूल विज्ञापन में ज़रूर मिलाएँ। अंतर होने पर मूल विज्ञापन ही मान्य है।']);
 text('privacy.html','गोपनीयता नीति',['यह वेबसाइट आपसे नाम, फ़ोन नंबर या ईमेल नहीं माँगती।','आप जो भर्तियाँ सहेजते हैं, उनकी सूची केवल आपके ब्राउज़र में रहती है। ब्राउज़र का डेटा मिटाने पर वह सूची भी मिट जाती है।','अक्षर (फ़ॉन्ट) Google Fonts से आते हैं, इसलिए आपका ब्राउज़र Google के सर्वर से जुड़ता है। होस्टिंग कंपनी भी सामान्य सर्वर लॉग रख सकती है।','बाहरी वेबसाइटों के लिंक खोलने पर उनकी अपनी गोपनीयता नीति लागू होती है।']);
 const root=new URL(SITE+'/').pathname;page(root,'404.html','पेज नहीं मिला | सरकारी नौकरी तक','यह पेज नहीं मिला',`<h1>यह पेज नहीं मिला</h1><p><a href="${root}index.html">होम पेज पर जाएँ</a></p>`);
+// अपना डोमेन हो तो GitHub Pages के लिए CNAME फ़ाइल
+const host=new URL(SITE).hostname;if(!host.endsWith('.github.io'))fs.writeFileSync(out+'/CNAME',host+'\n');
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\n'+(SITE?`Sitemap: ${SITE}/sitemap.xml\n`:''));
 if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['','about.html','disclaimer.html','privacy.html',...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc></url>`).join('')+'</urlset>\n');
 console.log('वेबसाइट तैयार:',JOBS.length,'भर्ती पेज');
