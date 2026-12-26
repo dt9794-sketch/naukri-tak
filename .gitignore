@@ -1,0 +1,8 @@
+src/android/.gradle/
+src/android/build/
+src/android/app/build/
+src/android/local.properties
+*.jks
+*.keystore
+*.apk
+*.aab

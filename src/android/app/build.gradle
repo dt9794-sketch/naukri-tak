@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+// signing: KEYSTORE और KEYPASS environment variables से, key कभी repository में न डालें
+android {
+  namespace 'online.naukritak.app'
+  compileSdk 36
+  buildToolsVersion '36.1.0'
+  defaultConfig { applicationId 'online.naukritak.app'; minSdk 23; targetSdk 36; versionCode 1; versionName '1.0' }
+  signingConfigs { release { if (System.getenv('KEYSTORE')) { storeFile file(System.getenv('KEYSTORE')); storePassword System.getenv('KEYPASS'); keyAlias 'naukritak'; keyPassword System.getenv('KEYPASS') } } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
