@@ -57,7 +57,7 @@ window.JOBS = [
 {"type":"private","state":"पूरे भारत में","edu":["grad"],"id":"infosys-process-executive","title":"प्रोसेस एग्जीक्यूटिव","org":"Infosys","qual":"किसी भी विषय में स्नातक, 2022 से 2026 में पास","note":"बेंगलुरु, मैसूरु, पुणे और मंगलूरु।","url":"https://career.infosys.com","apply":"https://career.infosys.com/jobdesc?jobReferenceCode=PROGEN-EXTERNAL-256522&sourceId=41","src":"https://freshersdunia.in/infosys-off-campus-hiring-2026-2/"}
 ];
 // चैनल के लिंक, खाली हों तो बटन नहीं दिखता
-window.WHATSAPP = "";
+window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
 // रंगीन बटन: [नाम, "", लिंक या #job-id]
 window.TILES = [["रेलवे ग्रुप D (35,600 पद) जल्द","","https://rrb.indianrailways.gov.in/"],["RRB NTPC परीक्षा शहर देखें","","https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html"]];

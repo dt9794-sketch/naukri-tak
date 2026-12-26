@@ -1028,7 +1028,7 @@ window.JOBS = [
   "src": "https://freshersdunia.in/infosys-off-campus-hiring-2026-2/"
  }
 ];
-window.WHATSAPP = "";
+window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
 window.TILES = [
  [

@@ -32,6 +32,8 @@ ${box('c4','ये दस्तावेज़ तैयार रखें',ul(
 ${mode==='online'?link('ऑनलाइन आवेदन करें',j.apply||j.url,'यहाँ दबाएँ'):link(mode==='email'?'ऑनलाइन फ़ॉर्म':walk?'पंजीकरण या फ़ॉर्म':'आवेदन फ़ॉर्म',j.apply,'यहाँ दबाएँ')}
 ${link('पूरा विज्ञापन (Notification)',j.pdf,'PDF खोलें')}
 ${link('आधिकारिक वेबसाइट',j.url,'वेबसाइट खोलें')}
+${link(/chat\.whatsapp/.test(window.WHATSAPP)?'हमारा WhatsApp ग्रुप':'हमारा WhatsApp चैनल',window.WHATSAPP,'जुड़ें')}
+${link('हमारा Telegram चैनल',window.TELEGRAM,'जुड़ें')}
 ${link('WhatsApp पर भेजें','https://wa.me/?text='+encodeURIComponent(nm+(last?'\nअंतिम तिथि: '+last:'')+'\nhttps://naukritak.online/job/'+j.id+'.html'),'दोस्तों को भेजें')}
 ${link('मोबाइल ऐप','https://naukritak.online/app.html','इंस्टॉल करें')}
 </tbody></table>${safe(j.src)?`<p class="m">जानकारी का स्रोत: <a href="${esc(j.src)}" target="_blank" rel="noopener">${esc(new URL(j.src).hostname)}</a></p>`:''}`}

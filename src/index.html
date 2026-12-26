@@ -155,7 +155,7 @@ function draw(){
  for(const k in T)$('b-'+k).innerHTML=by(k).sort((a,b)=>String(b.start||'').localeCompare(a.start||'')||(b.posts||0)-(a.posts||0)).slice(0,N).map(j=>`<li><a href="${esc(jl(j.id))}">${k==="private"?esc(j.org)+": ":""}${esc(j.title)}${j.posts?` (${num(j.posts)} पद)`:''}</a><span class="${left(j)!==null&&left(j)<6?'hot':''}">${j.start>today()?dt(j.start)+' से शुरू':left(j)===null?'जल्दी आवेदन करें':'अंतिम तिथि '+dt(j.last)}</span></li>`).join('')||'<li>अभी कोई चालू भर्ती नहीं है।</li>';
  const tk=live.filter(j=>left(j)!==null).sort((a,b)=>left(a)-left(b)||(b.posts||0)-(a.posts||0)).slice(0,12).map(j=>[jl(j.id),(j.type==='private'?j.org+' ':'')+j.title+': '+(left(j)?'अंतिम तिथि '+dt(j.last):'आज आखिरी दिन')]).concat((up.admit||[]).slice(0,4).map(([a,,u])=>[go(u),a])),row=tk.map(([h,a])=>`<a href="${esc(h)}"${tgt(h)}>${esc(a)}</a>`).join('');
  if($('tk').dataset.k!==row){$('tk').dataset.k=row;$('tk').innerHTML=`<span>${row}</span><span aria-hidden="true" inert>${row}</span>`;$('live').style.setProperty('--t',tk.length*5+'s')}
- const w=safe(site.wa??window.WHATSAPP);$('wa').hidden=!w;if(w)$('wa').href=w;const g=safe(site.tg??window.TELEGRAM);$('tg').hidden=!g;if(g)$('tg').href=g;$('wp').hidden=!admin;
+ const w=safe(site.wa??window.WHATSAPP);$('wa').hidden=!w;if(w){$('wa').href=w;$('wa').textContent=/chat\.whatsapp/.test(w)?'WhatsApp ग्रुप से जुड़ें':'WhatsApp चैनल से जुड़ें'}const g=safe(site.tg??window.TELEGRAM);$('tg').hidden=!g;if(g)$('tg').href=g;$('wp').hidden=!admin;
 }
 function detail(id){
  const j=all().find(j=>j.id===id),D=$('detail');

@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');global.window={};require('./jobs.js');require('./view.js');
 // admin panel (Claude वाला पेज) में किए बदलाव: src/admin.json = {"jobs":{id:{...}|{"hidden":true}},"wa":"https://..."}
 const adminFile=path.join(__dirname,'admin.json'),adm=fs.existsSync(adminFile)?JSON.parse(fs.readFileSync(adminFile,'utf8')):{};
-{const m=new Map(window.JOBS.map(j=>[j.id,j]));for(const[id,j]of Object.entries(adm.jobs||{}))j.hidden?m.delete(id):m.set(id,{...j,id});window.JOBS=[...m.values()];if(adm.wa!==undefined)window.WHATSAPP=adm.wa;if(adm.tg!==undefined)window.TELEGRAM=adm.tg}
+{const m=new Map(window.JOBS.map(j=>[j.id,j]));for(const[id,j]of Object.entries(adm.jobs||{}))j.hidden?m.delete(id):m.set(id,{...j,id});window.JOBS=[...m.values()];if(adm.wa)window.WHATSAPP=adm.wa;if(adm.tg)window.TELEGRAM=adm.tg}
 if(window.TELEGRAM&&!/^https:\/\/(t|telegram)\.me\//.test(window.TELEGRAM))throw Error('गलत Telegram लिंक');
 if(window.WHATSAPP&&!/^https:\/\/([\w-]+\.)*(whatsapp\.com|wa\.me)\//.test(window.WHATSAPP))throw Error('गलत WhatsApp लिंक');
 const{JOBS,UPDATES,CHECKED,WHATSAPP}=window,SITE=(process.env.SITE||'https://naukritak.online').replace(/\/$/,''),out=path.join(__dirname,'..');
