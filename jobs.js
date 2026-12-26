@@ -1581,7 +1581,7 @@ window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
 window.SOCIAL = {
  "x": "",
- "instagram": "",
+ "instagram": "https://www.instagram.com/naukaritak78",
  "facebook": "",
  "youtube": "https://www.youtube.com/@Naukaritak78"
 };

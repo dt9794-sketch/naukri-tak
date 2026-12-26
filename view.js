@@ -14,7 +14,7 @@ const DOC={gov:['आधार कार्ड या दूसरा पहच�
 const box=(c,t,b,w)=>b?`<section class="vb ${c}${w?' w':''}"><h2>${t}</h2><div>${b}</div></section>`:'';
 const ul=a=>{a=a.filter(Boolean);return a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:''},kv=(k,v)=>v?`${k}: <b>${esc(v)}</b>`:'',parts=s=>String(s).split(/।\s*|;\s*/).filter(Boolean).map(esc);
 const link=(t,u,l)=>safe(u)?`<tr><th scope="row">${t}</th><td><a href="${esc(u)}" target="_blank" rel="noopener">${l}</a></td></tr>`:'';
-const comm=(t,u)=>`${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('YouTube Channel',(window.SOCIAL||{}).youtube,'Click Here')}${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'Click Here')}`;
+const comm=(t,u)=>`${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('YouTube Channel',(window.SOCIAL||{}).youtube,'Click Here')}${link('Instagram Page',(window.SOCIAL||{}).instagram,'Click Here')}${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'Click Here')}`;
 // योजना का पेज: steps का पाठ हमारा अपना है, उसमें <b> चलता है
 window.SCHEMEVIEW=s=>`<p class="say">${s.say}</p><div class="vg">${s.steps.map(([t,a,o],i)=>box('c'+(i%6+1),t,`<${o?'ol':'ul'}>${a.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`)).join('')}</div><p class="m">जानकारी का स्रोत: ${s.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`).join(', ')}</p><table class="lk"><caption>ज़रूरी लिंक (Important Links)</caption><tbody>${s.links.map(([t,u])=>link(t,u,'Click Here')).join('')}${comm(s.title,'https://naukritak.online/yojana/'+s.id+'.html')}</tbody></table>`;
 // सबसे नीचे का हिस्सा। p = होम पेज तक का रास्ता। जिस चैनल का लिंक न हो, वह नहीं दिखता
@@ -48,7 +48,7 @@ ${p?'':link('Check Official Notification',j.pdf||j.url,j.pdf?'Click Here':'व�
 ${link('Check Result','https://naukritak.online/#result','Click Here')}
 ${link((p?esc(j.org)+' ':'')+'Official Website',j.url,'Click Here')}
 ${link(/chat\.whatsapp/.test(window.WHATSAPP)?'Join WhatsApp Group':'Join WhatsApp Channel',window.WHATSAPP,'Click Here')}
-${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('YouTube Channel',(window.SOCIAL||{}).youtube,'Click Here')}
+${link('Join Telegram Channel',window.TELEGRAM,'Click Here')}${link('YouTube Channel',(window.SOCIAL||{}).youtube,'Click Here')}${link('Instagram Page',(window.SOCIAL||{}).instagram,'Click Here')}
 ${link('Share on WhatsApp','https://wa.me/?text='+encodeURIComponent(nm+(last?'\nअंतिम तिथि: '+last:'')+'\nhttps://naukritak.online/job/'+j.id+'.html'),'Click Here')}
 ${link('Mobile App','https://naukritak.online/app.html','Click Here')}
 </tbody></table>`}
