@@ -20,7 +20,6 @@ window.JOBS = [
   "sel": "लिखित परीक्षा 4 अप्रैल 2027 को संभावित",
   "note": "विज्ञापन 84/2026। 16 दिसंबर के शुद्धि-पत्र से सचिवालय रक्षक के पद 54 से घटकर 44 हुए, इसलिए कुल पद 1,694 से 1,684 रह गए। फ़ॉर्म में सुधार 31 दिसंबर से 2 जनवरी 2027 तक।",
   "url": "https://sssc.uk.gov.in",
-  "src": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
   "apply": "https://ukssscrecruitment.in/",
   "pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
   "dates": [
@@ -60,7 +59,6 @@ window.JOBS = [
   "sel": "प्रारंभिक परीक्षा, मुख्य परीक्षा, दस्तावेज़ जाँच",
   "note": "विज्ञापन 16/2026। शुल्क 30 दिसंबर तक ही जमा होगा, इसलिए फ़ॉर्म उससे पहले भरें।",
   "url": "https://bpsc.bihar.gov.in",
-  "src": "https://www.adda247.com/exams/bihar/bpsc-aedo-recruitment-2026/",
   "apply": "https://bpsconline.bihar.gov.in/candidate/login",
   "basis": "नियमित",
   "cat": {
@@ -108,9 +106,8 @@ window.JOBS = [
   "age": "21 से 35 वर्ष, उप आबकारी निरीक्षक 21 से 42 वर्ष (1 जुलाई 2026 को)",
   "fee": "सामान्य/OBC ₹300, SC/ST/EWS ₹150",
   "pay": "₹44,900 से ₹1,42,400",
-  "note": "विज्ञापन 85/2026। कुछ स्रोतों में योग्यता 12वीं लिखी है, ज़्यादातर में स्नातक। मूल विज्ञापन ज़रूर देखें।",
+  "note": "विज्ञापन 85/2026। योग्यता कहीं 12वीं और कहीं स्नातक बताई गई है। मूल विज्ञापन ज़रूर देखें।",
   "url": "https://sssc.uk.gov.in",
-  "src": "https://formsarthi.com/blog/uksssc-sub-inspector-recruitment-2026-200-posts-advt-85-platoon-commander",
   "apply": "https://ukssscrecruitment.in/",
   "basis": "नियमित",
   "cat": {
@@ -149,7 +146,6 @@ window.JOBS = [
   "sel": "पहला चरण 1 फ़रवरी 2027, दूसरा चरण 14 मार्च 2027",
   "note": "प्रोटोकॉल व सुरक्षा सेवा के 4 पदों की उम्र सीमा अलग बताई गई है।",
   "url": "https://www.nabard.org",
-  "src": "https://edutap.in/news/nabard-grade-a-detailed-notification-2026/",
   "apply": "https://ibpsreg.ibps.in/nabrdamdec26/",
   "pdf": "https://www.nabard.org/auth/writereaddata/CareerNotices/2144954755Final%20Advertisement%20Grade%20A%20-%202026.pdf",
   "dates": [
@@ -206,7 +202,6 @@ window.JOBS = [
   "sel": "स्क्रीनिंग और इंटरव्यू",
   "note": "यह प्रतिनियुक्ति (deputation) की भर्ती है। नए उम्मीदवार आवेदन नहीं कर सकते।",
   "url": "https://ippbonline.bank.in/en/web/ippb/current-openings",
-  "src": "https://www.bankersadda.com/ippb-recruitment-2026-27/",
   "apply": "https://ibpsreg.ibps.in/ippblmay26/",
   "basis": "प्रतिनियुक्ति",
   "fee": "सभी वर्ग ₹750",
@@ -239,9 +234,8 @@ window.JOBS = [
   "age": "18 से 40 वर्ष, आरक्षित वर्ग को नियमानुसार छूट",
   "fee": "सामान्य/OBC ₹200, SC/ST ₹100",
   "pay": "₹2.16 प्रति किलोमीटर",
-  "note": "CCC अनिवार्य है या केवल वरीयता, इस पर स्रोत अलग-अलग हैं। मूल विज्ञापन में देखें।",
+  "note": "CCC अनिवार्य है या केवल वरीयता, यह पक्का नहीं है। मूल विज्ञापन में देखें।",
   "url": "https://upsrtc.up.gov.in",
-  "src": "https://www.prabhatkhabar.com/state/uttar-pradesh/up-roadways-upsrtc-conductor-recruitment-latest-update-4087-vacancies-apply-last-date-8-january-2027",
   "pdf": "https://sugamyatra.up.in/assets/img/advertisement_notification.pdf",
   "basis": "संविदा",
   "cat": {
@@ -278,7 +272,6 @@ window.JOBS = [
   "sel": "लिखित परीक्षा, दस्तावेज़ जाँच, शारीरिक परीक्षण, मेडिकल",
   "note": "नागरिक पुलिस 2,060 पद और विशेष सुरक्षा बल 894 पद। विशेष सुरक्षा बल के पद केवल पुरुषों के लिए हैं।",
   "url": "https://uppbpb.gov.in/Home/DirectRecruitment",
-  "src": "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/",
   "apply": "https://www.upprpb.in/#/auth/landing",
   "pdf": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
   "basis": "नियमित",
@@ -326,7 +319,6 @@ window.JOBS = [
   "pay": "₹35,400 से ₹1,12,400",
   "note": "नागरिक पुलिस, PAC और विशेष सुरक्षा बल के पद। फ़ॉर्म में सुधार 7 जनवरी 2027 तक।",
   "url": "https://uppbpb.gov.in/Home/DirectRecruitment",
-  "src": "https://www.mahendras.org/blogs/up-police-si-notification-2026",
   "apply": "https://www.upprpb.in/#/auth/landing",
   "dates": [
    [
@@ -377,7 +369,6 @@ window.JOBS = [
   "sel": "प्रारंभिक परीक्षा 7 फ़रवरी 2027, मुख्य परीक्षा 10 से 15 मई 2027",
   "note": "विज्ञापन 15/2026। डिप्टी कलेक्टर, DSP, नायब तहसीलदार आदि पद। फ़ॉर्म में सुधार 28 दिसंबर से 13 जनवरी तक।",
   "url": "https://mppsc.mp.gov.in",
-  "src": "https://news.aglasem.com/mppsc-state-service-exam-2027-notification/",
   "dates": [
    [
     "प्रारंभिक परीक्षा",
@@ -428,7 +419,6 @@ window.JOBS = [
   "sel": "लिखित परीक्षा अप्रैल 2027 में संभावित",
   "note": "पहले One Time Registration (OTR) ज़रूरी है। अधिसूचना 08/G/MS/2026।",
   "url": "https://www.tgpsc.gov.in",
-  "src": "https://www.careerpower.in/blog/tgpsc-technical-posts-recruitment",
   "apply": "https://application.tgpsc.gov.in/CandidateEntryG082026",
   "basis": "नियमित"
  },
@@ -451,7 +441,6 @@ window.JOBS = [
   "sel": "परीक्षा के अंक 80%, इंटरव्यू 20%",
   "note": "यह एक साल की ट्रेनिंग है, स्थायी नौकरी नहीं। NATS पोर्टल पर पंजीकरण ज़रूरी है।",
   "url": "https://mazagondock.in",
-  "src": "https://education.sakshi.com/en/jobs/education-news/mazagon-dock-recruitment-2026-200-apprentice-vacancies-apply-online-complete-details-204121",
   "apply": "https://mazagondock.in/English/career/Career-Apprentice",
   "basis": "अप्रेंटिस ट्रेनिंग",
   "age": "18 से 27 वर्ष (1 मार्च 2027 को)",
@@ -488,9 +477,8 @@ window.JOBS = [
   "last": "2027-01-07",
   "fee": "सामान्य/OBC ₹300, EWS/SC/ST/दिव्यांग ₹150",
   "sel": "लिखित परीक्षा 2 मई 2027 को संभावित",
-  "note": "विज्ञापन 86/2026। योग्यता पर स्रोत एकमत नहीं हैं, मूल विज्ञापन ज़रूर देखें।",
+  "note": "विज्ञापन 86/2026। योग्यता पद के अनुसार अलग हो सकती है, मूल विज्ञापन ज़रूर देखें।",
   "url": "https://sssc.uk.gov.in",
-  "src": "https://www.karmasandhan.com/uksssc-recruitment-2026/",
   "apply": "https://ukssscrecruitment.in/",
   "basis": "नियमित",
   "age": "पद के अनुसार 18 या 21 से 42 वर्ष",
@@ -530,7 +518,6 @@ window.JOBS = [
   "pay": "₹13,000 से ₹26,000 प्रति माह",
   "note": "संविदा शुरू में 31 मार्च 2027 तक। कुछ पदों के लिए बांग्ला भाषा और ज़िले का निवास ज़रूरी है।",
   "url": "https://www.wbhealth.gov.in",
-  "src": "https://naukripatra.in/murshidabad-district-health-society-nhm-nurses-community-health-assistants-and-programme-staff-recruitment-2026/",
   "mode": "check",
   "basis": "संविदा"
  },
@@ -549,7 +536,6 @@ window.JOBS = [
   "age": "21 से 37 वर्ष (1 अगस्त 2026 को)",
   "note": "विज्ञापन 17 से 21/2026। शुल्क 11 जनवरी 2027 तक जमा होगा।",
   "url": "https://bpsc.bihar.gov.in",
-  "src": "https://testbook.com/news/bpsc-assistant-director-recruitment-2026/",
   "apply": "https://bpsconline.bihar.gov.in/candidate/login",
   "basis": "नियमित",
   "fee": "₹100, आधार नंबर न देने पर ₹200 अलग से। शुल्क 11 जनवरी 2027 तक ही जमा होगा",
@@ -587,7 +573,6 @@ window.JOBS = [
   "start": "2026-12-22",
   "last": "2027-01-06",
   "url": "https://www.wbhealth.gov.in",
-  "src": "https://www.rojgarpulse.in/jobs/dhfws-howrah-nhm-rbsk-nuhm-recruitment-2026",
   "mode": "check",
   "basis": "संविदा"
  },
@@ -603,9 +588,8 @@ window.JOBS = [
   ],
   "qual": "मेडिकल डिग्री, विज्ञापन के अनुसार",
   "last": "2027-01-05",
-  "note": "आवेदन ऑनलाइन है या ऑफ़लाइन, स्रोत में साफ़ नहीं है। विज्ञापन में देखें।",
+  "note": "आवेदन ऑनलाइन है या ऑफ़लाइन, साफ़ नहीं है। विज्ञापन में देखें।",
   "url": "https://sindhudurg.nic.in",
-  "src": "https://mh.indgovtjobs.net/nhm-sindhudurg-recruitment-2027-21-medical-officer-posts/",
   "mode": "check",
   "basis": "संविदा"
  },
@@ -625,7 +609,6 @@ window.JOBS = [
   "fee": "₹100",
   "note": "भौतिकी 5, रसायन 4, गणित 3 पद। शुल्क 21 जनवरी 2027 तक।",
   "url": "https://bpsc.bihar.gov.in",
-  "src": "https://www.resultbharat.com/BPSC-Associate-Professor-Advt-23-25-2026.html",
   "apply": "https://bpsconline.bihar.gov.in/candidate/login",
   "pdf": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-23-252026-Associate-Professor-Phy-Math-Chem-in-EC_BPSC-20261127-8o94lb.pdf",
   "basis": "नियमित"
@@ -646,7 +629,6 @@ window.JOBS = [
   "sel": "5 जनवरी 2027 को अहमदाबाद में वॉक-इन",
   "note": "विज्ञापन 2026-27/12/PK/PE/007।",
   "url": "https://bel-india.in",
-  "src": "https://www.freejobalert.com/articles/bel-project-engineer-pe-recruitment-2026-3092675",
   "mode": "walkin",
   "pdf": "https://bel-india.in/wp-content/uploads/2026/12/Advertisement-for-Website.pdf",
   "pay": "₹50,000 से ₹65,000 प्रति माह",
@@ -688,7 +670,6 @@ window.JOBS = [
   "last": "2027-01-08",
   "sel": "8 जनवरी 2027 को वॉक-इन इंटरव्यू",
   "url": "https://nalanda.nic.in",
-  "src": "https://www.prabhatkhabar.com/state/bihar/biharsharif/sadar-hospital-job-interview-january-8",
   "mode": "walkin",
   "basis": "संविदा"
  },
@@ -708,7 +689,6 @@ window.JOBS = [
   "last": "2027-01-07",
   "time": "शाम 6 बजे तक",
   "url": "https://careers.ntpc.co.in",
-  "src": "https://www.freejobalert.com/articles/ntpc-executive-internal-audit-recruitment-2026-3093799",
   "age": "अधिकतम 35 वर्ष",
   "pay": "₹90,000 प्रति माह, आवास या HRA अलग",
   "note": "तय अवधि की नौकरी: 3 साल, 2 साल तक बढ़ सकती है।",
@@ -747,7 +727,6 @@ window.JOBS = [
   "qual": "योग्यता और अनुभव विज्ञापन के अनुसार",
   "last": "2027-01-22",
   "url": "https://www.nitandhra.ac.in",
-  "src": "https://www.freejobalert.com/articles/nit-andhra-pradesh-recruitment-2026-registrar-librarian-3093368",
   "mode": "online",
   "apply": "https://recruit.nitandhra.ac.in",
   "start": "2026-12-23",
@@ -786,7 +765,6 @@ window.JOBS = [
   "qual": "आयुष डिग्री, विज्ञापन के अनुसार",
   "last": "2027-01-05",
   "url": "https://virudhunagar.nic.in/notice_category/recruitment/",
-  "src": "https://virudhunagar.nic.in/notice_category/recruitment/",
   "mode": "check",
   "basis": "संविदा"
  },
@@ -812,7 +790,6 @@ window.JOBS = [
   "url": "https://www.rrc-wr.com",
   "apply": "https://www.rrc-wr.com/tradeapp/Login/index",
   "pdf": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
-  "src": "https://www.freejobalert.com/articles/rrc-western-railway-apprentice-recruitment-2026-3093774",
   "basis": "अप्रेंटिस ट्रेनिंग",
   "cat": {
    "p": {
@@ -861,7 +838,6 @@ window.JOBS = [
   "url": "https://www.rrcer.org",
   "apply": "https://www.rrcer.org",
   "pdf": "https://rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
-  "src": "https://www.freejobalert.com/articles/rrc-er-recruitment-2026-fitter-electrician-carpenter-3090654",
   "basis": "अप्रेंटिस ट्रेनिंग",
   "fee": "₹100। महिला, SC, ST और दिव्यांग: कोई शुल्क नहीं",
   "cat": {
@@ -917,7 +893,6 @@ window.JOBS = [
   "url": "https://uiic.co.in/",
   "apply": "https://ibpsreg.ibps.in/uiiclajul26/",
   "pdf": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf",
-  "src": "https://www.freejobalert.com/articles/uiic-assistant-recruitment-2026-3093749",
   "basis": "नियमित",
   "fee": "सामान्य/OBC/EWS ₹1,000, SC/ST/दिव्यांग ₹250, GST अलग",
   "cat": {
@@ -963,7 +938,6 @@ window.JOBS = [
   "last": "2027-01-12",
   "note": "पूरा विज्ञापन अभी आना बाकी है। आवेदन 29 दिसंबर से शुरू होगा।",
   "url": "https://www.orientalinsurance.org.in/careers",
-  "src": "https://www.freejobalert.com/articles/oicl-ao-recruitment-2026-3093319",
   "basis": "नियमित"
  },
  {
@@ -987,7 +961,6 @@ window.JOBS = [
   "note": "आवेदन 1 जनवरी 2027 से शुरू होगा।",
   "url": "https://rect.crpf.gov.in/",
   "pdf": "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf",
-  "src": "https://www.freejobalert.com/articles/crpf-paramedical-staff-recruitment-2027-3093224",
   "basis": "नियमित",
   "fee": "सामान्य/OBC/EWS पुरुष: ग्रुप B ₹200, ग्रुप C ₹100। महिला, SC और ST: कोई शुल्क नहीं",
   "cat": {
@@ -1034,7 +1007,6 @@ window.JOBS = [
   "pay": "₹27,850 से ₹67,820",
   "note": "तय अवधि की नौकरी: पहले 5 साल, काम के आधार पर आगे बढ़ सकती है। आवेदन 5 जनवरी 2027 से शुरू होगा।",
   "url": "https://www.nmdc.co.in/careers",
-  "src": "https://www.freejobalert.com/articles/nmdc-maintenance-assistant-recruitment-2026-3093947",
   "sel": "कंप्यूटर या टैब पर परीक्षा और ट्रेड टेस्ट",
   "basis": "तय अवधि",
   "cat": {
@@ -1088,7 +1060,6 @@ window.JOBS = [
   "url": "https://uppbpb.gov.in/Home/DirectRecruitment",
   "apply": "https://www.upprpb.in/#/auth/landing",
   "pdf": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
-  "src": "https://www.freejobalert.com/articles/upprpb-recruitment-2026-police-sub-inspector-3091516",
   "basis": "नियमित",
   "cat": {
    "p": {
@@ -1131,7 +1102,6 @@ window.JOBS = [
   "url": "https://www.lichousing.com",
   "apply": "https://online.lichousing.com/submit_resume_jr_assistant/index.php",
   "pdf": "https://cdn.lichousing.com/2026/12/Junior-Assistant-Recruitment-Notification-December-2027.pdf",
-  "src": "https://www.freejobalert.com/articles/lic-hfl-junior-assistant-recruitment-2026-3094354",
   "note": "विज्ञापन में अंतिम तिथि नहीं लिखी है, इसलिए जल्दी आवेदन करें।",
   "basis": "नियमित"
  },
@@ -1154,7 +1124,6 @@ window.JOBS = [
   "url": "https://dge.gov.in",
   "apply": "https://ncs.gov.in/yp-registration",
   "pdf": "https://dge.gov.in/sites/default/files/2026-12/Guidelines_for_Engagement_of_YPs_2026.pdf",
-  "src": "https://www.freejobalert.com/articles/dge-ncs-young-professional-recruitment-2026-27-3094275",
   "basis": "संविदा"
  },
  {
@@ -1177,7 +1146,6 @@ window.JOBS = [
   "note": "अंतिम तिथि विज्ञापन निकलने के 30 दिन बाद है, यानी लगभग 20 जनवरी।",
   "url": "https://enforcementdirectorate.gov.in",
   "pdf": "https://enforcementdirectorate.gov.in/media/vacancy-documents/da8b065c-15af-4e79-9b7e-2ea33787cdbd_Notice%20for%20hiring%20the%20additional%20124%20LCs.pdf",
-  "src": "https://www.freejobalert.com/articles/ed-legal-consultant-recruitment-2026-3093057",
   "basis": "संविदा"
  },
  {
@@ -1197,7 +1165,6 @@ window.JOBS = [
   "url": "https://bel-india.in",
   "apply": "https://www.bel-india.in/careers/",
   "pdf": "https://bel-india.in/wp-content/uploads/2026/12/WEB_Advt_CBIC_25Posts_Final1.pdf",
-  "src": "https://www.freejobalert.com/articles/bel-trainee-engineer-i-recruitment-2026-3093378",
   "basis": "संविदा",
   "fee": "सामान्य/OBC/EWS ₹150 + GST। SC, ST और दिव्यांग: कोई शुल्क नहीं",
   "cat": {
@@ -1249,7 +1216,6 @@ window.JOBS = [
   "url": "https://www.aiimspatna.edu.in",
   "apply": "https://forms.gle/S088YVSwT5X50mF87",
   "pdf": "https://api.aiimspatna.edu.in/advertisement/AIIMS_PAT_VRDL_2026_206-26122026.pdf",
-  "src": "https://www.freejobalert.com/articles/aiims-patna-recruitment-2026-deo-mts-research-assistant-3094279",
   "basis": "संविदा"
  },
  {
@@ -1276,7 +1242,6 @@ window.JOBS = [
   "note": "जगह: माइक्रोबायोलॉजी विभाग, भूतल, मेडिकल कॉलेज भवन, AIIMS भोपाल।",
   "url": "https://www.aiimsbhopal.edu.in",
   "pdf": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/jonUnderProject/Download/IRDL%20Project%20Staff%20Advertisement.pdf",
-  "src": "https://www.freejobalert.com/articles/aiims-bhopal-recruitment-2026-deo-research-assistant-staff-nurse-3093633",
   "basis": "संविदा",
   "cat": {
    "p": {
@@ -1308,7 +1273,6 @@ window.JOBS = [
   "note": "आवेदन केवल ईमेल से होगा। Resume में जन्मतिथि और ईमेल के विषय में पद का नाम ज़रूर लिखें।",
   "url": "https://www.aiims.edu",
   "pdf": "https://www.aiims.edu/images/pdf/recruitment/advertisement/pulmed-26-12-26.pdf",
-  "src": "https://www.freejobalert.com/articles/aiims-new-delhi-project-technical-support-iii-recruitment-2026-3094265",
   "basis": "संविदा",
   "cat": {
    "a": {
@@ -1343,7 +1307,6 @@ window.JOBS = [
   ],
   "url": "https://maharajganj.nic.in",
   "pdf": "https://cdn.s3waas.gov.in/s3eecca5b6365d9607ee5a9d336962c534/uploads/2026/12/17982713084570.pdf",
-  "src": "https://www.freejobalert.com/articles/deputy-commissioner-self-employment-maharajganj-recruitment-2026-3094317",
   "basis": "संविदा"
  },
  {
@@ -1360,7 +1323,6 @@ window.JOBS = [
   "note": "पंजीकरण Superset पोर्टल पर होता है।",
   "url": "https://careers.cognizant.com",
   "apply": "https://app.joinsuperset.com/company/cognizant/AT-UG3-2026.html",
-  "src": "https://freshersdunia.in/cognizant-fresher-hiring-2026-2/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1377,7 +1339,6 @@ window.JOBS = [
   "note": "कार्यस्थल पुणे। यह अप्रेंटिस ट्रेनिंग है।",
   "url": "https://www.redhat.com/en/jobs",
   "apply": "https://redhat.wd5.myworkdayjobs.com/jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139",
-  "src": "https://freshersdunia.in/red-hat-off-campus-hiring-freshers-2027/",
   "basis": "अप्रेंटिस ट्रेनिंग"
  },
  {
@@ -1395,7 +1356,6 @@ window.JOBS = [
   "note": "कार्यस्थल हैदराबाद।",
   "url": "https://www.genpact.com/careers",
   "apply": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Tech-Associate--Service-Desk-5A_JR10041844",
-  "src": "https://freshersdunia.in/genpact-off-campus-recruitment-2027/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1411,7 +1371,6 @@ window.JOBS = [
   "note": "कार्यस्थल हैदराबाद।",
   "url": "https://www.genpact.com/careers",
   "apply": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Analyst--Service-Desk-5B_JR10041847",
-  "src": "https://freshersdunia.in/genpact-off-campus-recruitment-2027/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1428,7 +1387,6 @@ window.JOBS = [
   "note": "कार्यस्थल बेंगलुरु। काम: कोडिंग और टेस्टिंग में मदद।",
   "url": "https://careers.wipro.com",
   "apply": "https://careers.wipro.com/job/Elite/226657-en_US/",
-  "src": "https://freshersdunia.in/wipro-off-campus-2027-hiring/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1445,7 +1403,6 @@ window.JOBS = [
   "note": "कार्यस्थल पुणे।",
   "url": "https://careers.wipro.com",
   "apply": "https://careers.wipro.com/job/SERVICE-DESK-ANALYST-L1/225991-en_US",
-  "src": "https://freshersdunia.in/wipro-off-campus-drive-2026-2/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1462,7 +1419,6 @@ window.JOBS = [
   "note": "बैंकिंग से जुड़ा काम।",
   "url": "https://careers.wipro.com",
   "apply": "https://careers.wipro.com/job/Associate-Analyst/225088-en_US",
-  "src": "https://freshersdunia.in/wipro-off-campus-hiring-2026-2/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1477,7 +1433,6 @@ window.JOBS = [
   "qual": "स्नातक, 2024 से 2026 बैच",
   "url": "https://careers.wipro.com",
   "apply": "https://careers.wipro.com/job/Associate-Analyst/219793-en_US",
-  "src": "https://freshersdunia.in/wipro-off-campus-hiring-2026-2/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1494,7 +1449,6 @@ window.JOBS = [
   "note": "कार्यस्थल बेंगलुरु।",
   "url": "https://careers.wipro.com",
   "apply": "https://careers.wipro.com/job/DEVELOPER-L1/224242-en_US",
-  "src": "https://freshersdunia.in/wipro-off-campus-2027-hiring/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1510,7 +1464,6 @@ window.JOBS = [
   "note": "नोएडा, हैदराबाद, चेन्नई, बेंगलुरु और पुणे।",
   "url": "https://careers.hcltech.com",
   "apply": "https://careers.hcltech.com/job/Analyst-(Support-%26-Operations)/166721-en_US/",
-  "src": "https://freshersdunia.in/hcltech-recruitment-2026-analyst/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1526,7 +1479,6 @@ window.JOBS = [
   "note": "कार्यस्थल बेंगलुरु।",
   "url": "https://www.accenture.com/in-en/careers",
   "apply": "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674838_en",
-  "src": "https://nileshblog.tech/fresher-jobs-december-2026-tcs-wipro-hcltech-capgemini-accenture-hiring-now-official-apply-links/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1541,7 +1493,6 @@ window.JOBS = [
   "qual": "स्नातक, बाकी शर्तें कंपनी के पेज पर देखें",
   "url": "https://www.accenture.com/in-en/careers",
   "apply": "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674604_en",
-  "src": "https://nileshblog.tech/fresher-jobs-december-2026-tcs-wipro-hcltech-capgemini-accenture-hiring-now-official-apply-links/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1557,7 +1508,6 @@ window.JOBS = [
   "note": "कार्यस्थल हैदराबाद।",
   "url": "https://www.deloitte.com/in/en/careers.html",
   "apply": "https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH27-Talent-Acquisition-Associate-Hyderabad/368302",
-  "src": "https://freshersdunia.in/deloitte-hiring-freshers-2026/",
   "basis": "प्राइवेट कंपनी"
  },
  {
@@ -1573,7 +1523,6 @@ window.JOBS = [
   "note": "बेंगलुरु, मैसूरु, पुणे और मंगलूरु।",
   "url": "https://career.infosys.com",
   "apply": "https://career.infosys.com/jobdesc?jobReferenceCode=PROGEN-EXTERNAL-256522&sourceId=41",
-  "src": "https://freshersdunia.in/infosys-off-campus-hiring-2026-2/",
   "basis": "प्राइवेट कंपनी"
  }
 ];
@@ -1702,10 +1651,6 @@ window.SCHEMES = [
     "Official Website",
     "https://cmkamal.up.gov.in/"
    ]
-  ],
-  "src": [
-   "https://www.etvbharat.com/hi/state/lucknow-cm-kamal-yojana-will-empower-women-in-uttar-pradesh-check-eligibility-criteria-ups26121107365",
-   "https://sarkariyojana.com/cm-kamal-yojana/"
   ]
  }
 ];
