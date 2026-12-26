@@ -27,7 +27,6 @@ h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी
 swap('href="https://naukritak.online/yojana/','href="yojana/');swap("'#job-'+id","'job/'+id+'.html'");
 for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
 for(const k in UPDATES)swap(`<ul id="u-${k}"></ul>`,`<ul id="u-${k}">${UPDATES[k].map(([a,b,u])=>`<li><a href="${esc(u.replace(/^#job-(.+)/,'job/$1.html'))}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>`);
-swap('</main>\n<main id="detail"','<script>if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.getElementById("getapp").hidden=true</script></main>\n<main id="detail"');
 swap('<footer id="ft"></footer>',`<footer id="ft">${window.FOOTER('')}</footer>`);swap('https://naukritak.online/contact.html','contact.html');
 fs.writeFileSync(out+'/index.html',h);fs.writeFileSync(out+'/jobs.js','// src/build.js से बनी फ़ाइल, सीधे न बदलें\n'+['CHECKED','JOBS','WHATSAPP','TELEGRAM','SOCIAL','SCHEMES','TILES','UPDATES'].map(k=>`window.${k} = ${JSON.stringify(window[k]??'',null,1)};\n`).join(''));for(const f of['logo.svg','view.js'])fs.copyFileSync(__dirname+'/'+f,out+'/'+f);fs.writeFileSync(out+'/style.css',css);
 // बाकी पेज
