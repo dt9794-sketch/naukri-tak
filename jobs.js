@@ -894,6 +894,195 @@ window.JOBS = [
  },
  {
   "type": "sarkari",
+  "state": "उत्तर प्रदेश",
+  "id": "uppsc-pcs-j-2026",
+  "josh": "दलील देना सीख लिया, अब फ़ैसला सुनाने वाली कुर्सी की तैयारी कीजिए।",
+  "short": "UP सिविल जज (PCS J)",
+  "title": "UPPSC सिविल जज, जूनियर डिवीज़न (PCS J)",
+  "org": "उत्तर प्रदेश लोक सेवा आयोग (UPPSC)",
+  "posts": 365,
+  "edu": [
+   "grad"
+  ],
+  "qual": "कानून की डिग्री (LLB)। वकालत के अनुभव की शर्त विज्ञापन में देखें",
+  "start": "2026-11-20",
+  "last": "2027-01-02",
+  "age": "22 से 35 वर्ष (1 जुलाई 2027 को)",
+  "fee": "सामान्य/OBC/EWS ₹125, SC/ST ₹65, दिव्यांग ₹25",
+  "pay": "₹77,840 से ₹1,36,520",
+  "dates": [
+   [
+    "शुल्क जमा करने की अंतिम तिथि",
+    "2 जनवरी 2027"
+   ],
+   [
+    "फ़ॉर्म में सुधार",
+    "8 जनवरी 2027 तक"
+   ]
+  ],
+  "note": "आयोग ने अंतिम तिथि 21 दिसंबर से बढ़ाकर 2 जनवरी 2027 की है।",
+  "url": "https://uppsc.up.nic.in",
+  "apply": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+  "pdf": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 148,
+    "EWS": 36,
+    "OBC": 98,
+    "SC": 76,
+    "ST": 7
+   },
+   "f": {
+    "UR": 125,
+    "EWS": 125,
+    "OBC": 125,
+    "SC": 65,
+    "ST": 65
+   }
+  }
+ },
+ {
+  "type": "samvida",
+  "state": "हिमाचल प्रदेश",
+  "id": "hprca-assistant-forest-guard",
+  "josh": "सुबह की दौड़ और देवदार की छाँव, दोनों से लगाव है तो जंगल की पहरेदारी आपके लिए है।",
+  "short": "हिमाचल सहायक वन रक्षक",
+  "title": "हिमाचल सहायक वन रक्षक (Assistant Forest Guard)",
+  "org": "हिमाचल प्रदेश राज्य चयन आयोग (HPRCA)",
+  "posts": 468,
+  "edu": [
+   "12"
+  ],
+  "qual": "12वीं पास। संबंधित वन वृत्त (Forest Circle) का स्थायी निवासी होना ज़रूरी",
+  "start": "2026-12-26",
+  "last": "2027-01-27",
+  "time": "रात 11:59 बजे तक",
+  "age": "18 से 35 वर्ष (1 जनवरी 2026 को), हिमाचल के आरक्षित वर्ग को 5 वर्ष तक छूट",
+  "fee": "सभी वर्ग ₹800",
+  "pay": "₹16,000 प्रति माह, तय मानदेय",
+  "sel": "शारीरिक माप और दौड़, लिखित परीक्षा, दस्तावेज़ जाँच",
+  "note": "तय अवधि की नौकरी, लगभग 5 साल। 468 में से 250 पद वन मित्रों के लिए और 218 बाकी उम्मीदवारों के लिए हैं।",
+  "url": "https://hprca.hp.gov.in",
+  "pdf": "https://hprca.hp.gov.in/advertisements",
+  "basis": "तय अवधि"
+ },
+ {
+  "type": "sarkari",
+  "state": "हिमाचल प्रदेश",
+  "id": "hppsc-allied-services-2026",
+  "josh": "स्नातक के बाद की सबसे अच्छी आदत है रोज़ का एक मॉक टेस्ट। शुरुआत इसी फ़ॉर्म से कीजिए।",
+  "short": "HPPSC एलाइड सर्विस",
+  "title": "HPPSC सहायक राज्य कर एवं आबकारी अधिकारी, इलेक्शन कानूनगो",
+  "org": "हिमाचल प्रदेश लोक सेवा आयोग (HPPSC)",
+  "posts": 52,
+  "edu": [
+   "grad"
+  ],
+  "qual": "किसी भी विषय में स्नातक",
+  "start": "2026-12-22",
+  "last": "2027-01-18",
+  "time": "रात 11:59 बजे तक",
+  "age": "18 से 45 वर्ष (1 जनवरी 2026 को)",
+  "fee": "₹600",
+  "pay": "सहायक राज्य कर अधिकारी: ₹38,100 से ₹1,20,400। इलेक्शन कानूनगो: ₹18,000 प्रति माह",
+  "sel": "प्रारंभिक परीक्षा, मुख्य परीक्षा, दस्तावेज़ जाँच",
+  "note": "सहायक राज्य कर अधिकारी के 42 पद नियमित हैं। इलेक्शन कानूनगो के 10 पद जॉब ट्रेनी के रूप में हैं।",
+  "url": "https://hppsc.hp.gov.in",
+  "apply": "https://hppsconline.hp.gov.in/HPPSC/ApplicantRegistration/Home/Login",
+  "pdf": "https://hppsc.hp.gov.in/CommonControls/CMSFileView?qs=oeMK915q2HkdpWSZ%2B0aaIFmLDoF0cTjGvKykbXugJ5FH4sUacllacTPKnFWXJ1fOCjWSHS8dDLP0G6jj39A5Q3ibz9ZTQSNEnziwfPuOH2k%3D",
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 24,
+    "EWS": 5,
+    "OBC": 9,
+    "SC": 10,
+    "ST": 4
+   }
+  }
+ },
+ {
+  "type": "sarkari",
+  "state": "दिल्ली",
+  "id": "du-non-teaching-2026",
+  "josh": "लैब का हर प्रयोग आपके हाथों से सही बैठता है। अब वही हुनर यूनिवर्सिटी के काम आएगा।",
+  "short": "दिल्ली विश्वविद्यालय स्टाफ",
+  "title": "दिल्ली विश्वविद्यालय टेक्निकल और लैब असिस्टेंट",
+  "org": "दिल्ली विश्वविद्यालय (DU)",
+  "posts": 112,
+  "edu": [
+   "grad",
+   "pg"
+  ],
+  "qual": "पद के अनुसार स्नातक या स्नातकोत्तर, साथ में 2 से 5 साल का अनुभव",
+  "start": "2026-12-02",
+  "last": "2027-01-02",
+  "age": "पद के अनुसार अधिकतम 32 से 35 वर्ष",
+  "fee": "सामान्य ₹1,000, OBC/EWS/महिला ₹800, SC/ST/दिव्यांग ₹600",
+  "pay": "पे लेवल 4, 5 और 6",
+  "sel": "प्रारंभिक परीक्षा, मुख्य परीक्षा, स्किल टेस्ट",
+  "note": "पहले अंतिम तिथि 23 दिसंबर थी, अब 2 जनवरी 2027 बताई गई है। फ़ॉर्म भरने से पहले पोर्टल पर देख लें।",
+  "url": "https://www.du.ac.in",
+  "apply": "https://dunt.uod.ac.in/index.php/site/login",
+  "pdf": "https://www.du.ac.in/index.php?mact=News,cntnt01,detail,0&cntnt01articleid=19321&cntnt01returnid=219",
+  "basis": "नियमित",
+  "cat": {
+   "p": {
+    "UR": 53,
+    "EWS": 9,
+    "OBC": 28,
+    "SC": 16,
+    "ST": 6
+   },
+   "f": {
+    "UR": 1000,
+    "EWS": 800,
+    "OBC": 800,
+    "SC": 600,
+    "ST": 600
+   }
+  }
+ },
+ {
+  "type": "sarkari",
+  "state": "आंध्र प्रदेश",
+  "id": "naval-dockyard-vizag-apprentice",
+  "josh": "जहाज़ समुद्र में तब उतरता है जब कारीगर उसे तैयार करता है। वह कारीगरी यहीं सीखिए।",
+  "mode": "offline",
+  "short": "नेवल डॉकयार्ड अप्रेंटिस",
+  "title": "नेवल डॉकयार्ड विशाखापत्तनम अप्रेंटिस",
+  "org": "नेवल डॉकयार्ड, भारतीय नौसेना",
+  "posts": 320,
+  "edu": [
+   "10",
+   "iti"
+  ],
+  "qual": "10वीं में 50% और संबंधित ट्रेड की ITI में 65% अंक",
+  "start": "2026-12-21",
+  "last": "2027-01-25",
+  "age": "कम से कम 14 वर्ष, जोखिम वाले ट्रेड में 18 वर्ष",
+  "fee": "कोई शुल्क नहीं",
+  "pay": "₹9,600 से ₹10,560 प्रति माह",
+  "sel": "लिखित परीक्षा, दस्तावेज़ जाँच, मेडिकल",
+  "dates": [
+   [
+    "लिखित परीक्षा",
+    "4 अप्रैल 2027"
+   ],
+   [
+    "ट्रेनिंग शुरू",
+    "2 मई 2027"
+   ]
+  ],
+  "note": "यह 1 साल की ट्रेनिंग है, स्थायी नौकरी नहीं। फ़ॉर्म की कॉपी डाक से 25 जनवरी तक पहुँचनी चाहिए।",
+  "url": "https://indiannavy.gov.in/content/civilian",
+  "apply": "https://www.apprenticeshipindia.gov.in",
+  "pdf": "https://indiannavy.gov.in/sites/default/files/2026-12/Advertisement%20for%20Enrollment%20of%20Designated%20Trade%20Apprentices%20at%20Naval%20Dockyard%20Apprentices%20School%2C%20Visakhapatnam%20for%202027-28%20Batch.pdf",
+  "basis": "अप्रेंटिस ट्रेनिंग"
+ },
+ {
+  "type": "sarkari",
   "state": "पूरे भारत में",
   "id": "uiic-assistant",
   "josh": "रीज़निंग रोज़ आधा घंटा, अंग्रेज़ी रोज़ एक पन्ना। दफ़्तर की वह कुर्सी इतनी दूर नहीं है।",
@@ -1127,7 +1316,10 @@ window.JOBS = [
    "grad"
   ],
   "qual": "55% अंकों के साथ स्नातक",
+  "start": "2026-12-26",
+  "last": "2027-01-10",
   "age": "21 से 30 वर्ष (1 दिसंबर 2026 को)",
+  "fee": "कोई शुल्क नहीं",
   "pay": "₹39,163 से ₹41,963 प्रति माह (CTC)",
   "url": "https://www.lichousing.com",
   "apply": "https://online.lichousing.com/submit_resume_jr_assistant/index.php",
@@ -3568,9 +3760,9 @@ window.UPDATES = {
    "https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html"
   ],
   [
-   "IBPS क्लर्क मुख्य परीक्षा: एडमिट कार्ड",
-   "परीक्षा 27 दिसंबर 2026",
-   "https://www.ibps.in/index.php/clerical-cadre-xvi/"
+   "HPRCA शिक्षक (गणित, अंग्रेज़ी, कॉमर्स, इकोनॉमिक्स): एडमिट कार्ड",
+   "परीक्षा 28 और 29 दिसंबर 2026",
+   "https://hprca.hp.gov.in/latest-notifications"
   ],
   [
    "इलाहाबाद हाई कोर्ट निजी सचिव: परीक्षा शहर की सूचना",
@@ -3603,9 +3795,9 @@ window.UPDATES = {
    "https://recruitment.crpf.gov.in/login"
   ],
   [
-   "दिल्ली पुलिस कांस्टेबल: दस्तावेज़ जाँच सूची",
-   "23 से 27 दिसंबर 2026",
-   "https://delhipolice.gov.in/recruitments"
+   "BPSC जिला खेल पदाधिकारी: इंटरव्यू कार्यक्रम",
+   "इंटरव्यू 6 से 8 जनवरी 2027",
+   "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Interview-Program-District-Sports-Officer-902025_BPSC-20261223-tswqag.pdf"
   ],
   [
    "RRB आइसोलेटेड कैटेगरी",
@@ -3614,6 +3806,16 @@ window.UPDATES = {
   ]
  ],
  "result": [
+  [
+   "UIIC AO मुख्य परीक्षा रिजल्ट: इंटरव्यू की सूची",
+   "25 दिसंबर 2026",
+   "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/List%20of%20candidates%20shortlisted%20for%20Interview%20AO%202026.pdf"
+  ],
+  [
+   "SSC GD कांस्टेबल PET/PST रिजल्ट",
+   "24 दिसंबर 2026",
+   "https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"
+  ],
   [
    "MP पुलिस ASI और हेड कांस्टेबल (कंप्यूटर) अंतिम परिणाम",
    "23 दिसंबर 2026",
@@ -3650,19 +3852,9 @@ window.UPDATES = {
    "https://www.aiimsexams.ac.in/landingpage/result"
   ],
   [
-   "SSC MTS और हवलदार रिजल्ट",
-   "18 दिसंबर 2026",
-   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/result_writeup_18122026.pdf"
-  ],
-  [
    "RRB NTPC स्नातक स्तर अंतिम परिणाम",
    "18 दिसंबर 2026",
    "https://rrb.indianrailways.gov.in/"
-  ],
-  [
-   "UPSC ESE अंतिम परिणाम (469 चुने गए)",
-   "17 दिसंबर 2026",
-   "https://www.upsc.gov.in/uploads/2026/12/FR_ESME_2026_Eng_17122026.pdf"
   ]
  ],
  "key": [
@@ -3670,6 +3862,11 @@ window.UPDATES = {
    "UP TGT शिक्षक",
    "25 दिसंबर को जारी, आपत्ति 1 जनवरी तक",
    "https://www.upessc.net/upesscdec2026tgtQC/Login.aspx"
+  ],
+  [
+   "झारखंड JTET",
+   "24 दिसंबर 2026",
+   "https://jac.jharkhand.gov.in/jac/jhtet.html"
   ],
   [
    "सुप्रीम कोर्ट कोर्ट असिस्टेंट (टेक्निकल)",
@@ -3710,11 +3907,6 @@ window.UPDATES = {
    "बिहार BSSC स्टेनोग्राफर",
    "14 दिसंबर 2026",
    "https://bsscqrs.cbrt.co.in/"
-  ],
-  [
-   "UPPSC PCS प्रारंभिक परीक्षा",
-   "12 दिसंबर 2026",
-   "https://uppsc.up.nic.in/CandidatePages/Status/ViewAnswerKey.aspx?ID=5"
   ]
  ]
 };
