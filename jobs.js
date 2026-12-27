@@ -4759,7 +4759,7 @@ window.UPDATES = {
  "syllabus": [
   [
    "UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल",
-   "भर्ती बोर्ड का सिलेबस पेज",
+   "भर्ती बोर्ड का पाठ्यक्रम पेज",
    "https://uppbpb.gov.in/Home/Syllabus"
   ],
   [
@@ -4784,7 +4784,7 @@ window.UPDATES = {
   ],
   [
    "JPSC: सिविल सेवा और दूसरे पद",
-   "आयोग का सिलेबस पेज",
+   "आयोग का पाठ्यक्रम पेज",
    "https://www.jpsc.gov.in/Syllabus.php"
   ],
   [
@@ -4799,12 +4799,12 @@ window.UPDATES = {
   ],
   [
    "CUET PG: विषय के अनुसार",
-   "NTA का सिलेबस पेज",
+   "NTA का पाठ्यक्रम पेज",
    "https://exams.nta.nic.in/cuet-pg/syllabus/"
   ],
   [
    "JEE Main: गणित, भौतिकी, रसायन",
-   "NTA का 2026 वाला सिलेबस",
+   "NTA का 2026 वाला पाठ्यक्रम",
    "https://jeemain.nta.nic.in/document/syllabus-2026/"
   ]
  ]

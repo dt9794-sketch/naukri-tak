@@ -234,16 +234,16 @@ documents:[
 ["बिहार दाखिल ख़ारिज","बिहारभूमि पोर्टल","https://biharbhumi.bihar.gov.in/Biharbhumi/"]
 ],
 syllabus:[
-["UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल","भर्ती बोर्ड का सिलेबस पेज","https://uppbpb.gov.in/Home/Syllabus"],
+["UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल","भर्ती बोर्ड का पाठ्यक्रम पेज","https://uppbpb.gov.in/Home/Syllabus"],
 ["UPPSC: PCS और दूसरे पद","साइट पर Download Syllabus दबाएँ","https://uppsc.up.nic.in/"],
 ["UPSSSC: पद के अनुसार","साइट पर Download Syllabus देखें","https://upsssc.gov.in/"],
 ["BPSC: संयुक्त परीक्षा, LDC, न्यायिक सेवा","सूची से परीक्षा चुनें","https://bpsc.bihar.gov.in/syllabus/"],
 ["UKSSSC: स्नातक, इंटर और तकनीकी पद","पद के सामने View दबाएँ","https://sssc.uk.gov.in/document-category/syllabus/"],
-["JPSC: सिविल सेवा और दूसरे पद","आयोग का सिलेबस पेज","https://www.jpsc.gov.in/Syllabus.php"],
+["JPSC: सिविल सेवा और दूसरे पद","आयोग का पाठ्यक्रम पेज","https://www.jpsc.gov.in/Syllabus.php"],
 ["DSSSB: JE, AE, लीगल असिस्टेंट","टियर 1 और टियर 2","https://dsssb.delhi.gov.in/dsssb/syllabus-combined-examination"],
 ["CTET: पेपर 1 और पेपर 2","2026 की सूचना पुस्तिका में","https://ctet.nic.in/information-bulletin/"],
-["CUET PG: विषय के अनुसार","NTA का सिलेबस पेज","https://exams.nta.nic.in/cuet-pg/syllabus/"],
-["JEE Main: गणित, भौतिकी, रसायन","NTA का 2026 वाला सिलेबस","https://jeemain.nta.nic.in/document/syllabus-2026/"]
+["CUET PG: विषय के अनुसार","NTA का पाठ्यक्रम पेज","https://exams.nta.nic.in/cuet-pg/syllabus/"],
+["JEE Main: गणित, भौतिकी, रसायन","NTA का 2026 वाला पाठ्यक्रम","https://jeemain.nta.nic.in/document/syllabus-2026/"]
 ]
 };
 
