@@ -2,7 +2,7 @@
 module.exports=({JOBS,UPDATES,CHECKED,SITE,esc,num,dt,T,today})=>{
 const live=JOBS.filter(j=>!j.last||j.last>=today),[y,m]=CHECKED.split('-').map(Number),Y=m===12?`${y}-${String(y+1).slice(2)}`:String(y);
 const STATE={'उत्तर प्रदेश':['up','UP'],'बिहार':['bihar','Bihar'],'मध्य प्रदेश':['mp','MP'],'राजस्थान':['rajasthan','Rajasthan'],'उत्तराखंड':['uttarakhand','Uttarakhand'],'झारखंड':['jharkhand','Jharkhand'],'छत्तीसगढ़':['chhattisgarh','Chhattisgarh'],'दिल्ली':['delhi','Delhi'],'हरियाणा':['haryana','Haryana']};
-const nd=j=>j.start>today?j.start:j.last||'9',by=(a,b)=>nd(a).localeCompare(nd(b))||String(b.start||'').localeCompare(a.start||'')||(b.posts||0)-(a.posts||0);
+const nd=j=>j.last||'9',by=(a,b)=>nd(a).localeCompare(nd(b))||String(b.start||'').localeCompare(a.start||'')||(b.posts||0)-(a.posts||0);
 // काम के हिसाब से सूचियाँ। लोग Google में जो शब्द लिखते हैं, वही नाम; हर शब्द के पीछे असली सूची हो, खाली शब्द न भरें
 const tt=x=>j=>x.test(j.title),CAT=[
 ['railway-naukri','रेलवे नौकरी','Railway Job',j=>/रेलवे/.test(j.org),'रेलवे की चालू भर्तियाँ: अप्रेंटिस, खेल कोटा और बाकी पद। रेलवे ग्रुप D जैसी आने वाली भर्ती की जानकारी सरकारी नौकरी वाले पेज पर है।'],
