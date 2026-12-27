@@ -33,7 +33,8 @@ const icon='<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" 
 const meta=(t,d,u)=>`<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website"><meta property="og:site_name" content="नौकरी तक"><meta property="og:locale" content="hi_IN"><meta property="og:image" content="${SITE}/icon-512.png">${SITE?`<link rel="canonical" href="${SITE}/${u}"><meta property="og:url" content="${SITE}/${u}">`:''}${icon}`;
 // होम पेज
 // शीर्षक और विवरण के शब्द उपयोगकर्ता ने 27-12-2026 को चुने
-const HT=`Naukri Tak: Latest Government Jobs in UP ${seo.Y} | Sarkari Naukri`,HD=`Naukri Tak पर सरकारी नौकरी (Sarkari Naukri), UP Govt Jobs, UP Police Vacancy, Railway Jobs, संविदा और प्राइवेट भर्ती के चालू फ़ॉर्म, Admit Card, Result और Answer Key हिंदी में।`;
+const LV=JOBS.filter(j=>!j.last||j.last>=today);
+const HT=`Naukri Tak: Latest Government Jobs in UP ${seo.Y} | Sarkari Naukri`,HD=`Sarkari Naukri ${seo.Y}: ${LV.length} चालू भर्तियाँ, ${num(LV.reduce((a,j)=>a+(+j.posts||0),0))} पद। UP Govt Jobs, Police, Railway, Bank, संविदा और प्राइवेट नौकरी के फ़ॉर्म, अंतिम तिथि, Admit Card, Result, Answer Key।`;
 h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी तक</title>',`<title>${HT}</title>`).replace(/<meta name="description".*\n/,`<meta name="description" content="${HD}"><meta name="google-site-verification" content="6b9ykwkblBIXDNpa5RpwGgQE7W3C4XmyvTzMVndr6GI" />${meta(HT,HD,'')}${seo.homeLd}\n`);
 swap('href="https://naukritak.online/yojana/','href="yojana/');swap("'#job-'+id","'job/'+id+'.html'");
 for(const k in T)swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>j.type===k&&(!j.last||j.last>=today)).sort(seo.near).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);

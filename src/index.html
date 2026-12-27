@@ -95,7 +95,7 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 <div class="bar"><div class="in"><button id="mb" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Menu</button>
 <nav id="nav"><a href="#home">Home</a><a href="#jobs">Latest Jobs</a><a href="#updates">Admit Card</a><a href="#result">Result</a><a href="#key">Answer Key</a><a href="#sarkari">Sarkari</a><a href="#samvida">Samvida</a><a href="#private">Private</a><a href="https://naukritak.online/yojana/cm-kamal.html">Yojana</a></nav>
 <button id="find" aria-label="नौकरी खोजें"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L22 22"/></svg></button><button id="add" hidden>नौकरी जोड़ें</button></div></div></header>
-<div class="live" id="live"><button id="lp" aria-pressed="false" aria-label="चलती पट्टी रोकें"><i></i>LIVE</button><div><p id="tk"></p></div></div>
+<div data-nosnippet class="live" id="live"><button id="lp" aria-pressed="false" aria-label="चलती पट्टी रोकें"><i></i>LIVE</button><div><p id="tk"></p></div></div>
 <main id="jobs" class="jobs in" hidden><div class="top"><h2 id="jh">चालू भर्तियाँ</h2><p class="m" id="cnt" aria-live="polite"></p></div>
 <div class="tabs" id="tabs"></div>
 <label>खोजें<input id="q" type="search" placeholder="पद, विभाग या राज्य लिखें"></label>
@@ -104,8 +104,8 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 <ul id="list"></ul></main>
 <main id="home">
 <div class="intro in"><h1>ऑनलाइन फ़ॉर्म, एडमिट कार्ड और रिजल्ट की जानकारी</h1></div>
-<div class="in"><div class="tiles" id="tiles"></div><div id="yj"></div></div>
-<div class="boxes in">
+<div class="in"><div class="tiles" id="tiles" data-nosnippet></div><div id="yj" data-nosnippet></div></div>
+<div data-nosnippet class="boxes in">
 <section class="box b1"><h2>सरकारी नौकरी</h2><ul id="b-sarkari"></ul><a class="more" href="#sarkari">सभी सरकारी देखें</a></section>
 <section class="box b2"><h2>संविदा नौकरी</h2><ul id="b-samvida"></ul><a class="more" href="#samvida">सभी संविदा देखें</a></section>
 <section class="box b3"><h2>प्राइवेट नौकरी</h2><ul id="b-private"></ul><a class="more" href="#private">सभी प्राइवेट देखें</a></section>
