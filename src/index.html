@@ -92,7 +92,7 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 </style></head><body>
 <header><a class="mast" href="#home"><img src="logo.svg" width="96" height="96" alt=""><div><b>NAUKRITAK</b><span>NaukriTak.online</span></div></a>
 <div class="bar"><div class="in"><button id="mb" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Menu</button>
-<nav id="nav"><a href="#home">Home</a><a href="#jobs">Latest Jobs</a><a href="#updates">Admit Card</a><a href="#result">Result</a><a href="#soon">Next Vacancy</a><a href="#sarkari">Sarkari</a><a href="#samvida">Samvida</a><a href="#private">Private</a><a href="https://naukritak.online/yojana/cm-kamal.html">Yojana</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#jobs">Latest Jobs</a><a href="#updates">Admit Card</a><a href="#result">Result</a><a href="#key">Answer Key</a><a href="#sarkari">Sarkari</a><a href="#samvida">Samvida</a><a href="#private">Private</a><a href="https://naukritak.online/yojana/cm-kamal.html">Yojana</a></nav>
 <button id="find" aria-label="नौकरी खोजें"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L22 22"/></svg></button><button id="add" hidden>नौकरी जोड़ें</button></div></div></header>
 <div class="live" id="live"><button id="lp" aria-pressed="false" aria-label="चलती पट्टी रोकें"><i></i>LIVE</button><div><p id="tk"></p></div></div>
 <main id="jobs" class="jobs in" hidden><div class="top"><h2 id="jh">चालू भर्तियाँ</h2><p class="m" id="cnt" aria-live="polite"></p></div>
@@ -110,7 +110,7 @@ dl div{grid-template-columns:minmax(0,1fr);gap:0}.fg{grid-template-columns:minma
 <section class="box b3"><h2>प्राइवेट नौकरी</h2><ul id="b-private"></ul><a class="more" href="#private">सभी प्राइवेट देखें</a></section>
 <section class="box b4" id="updates"><h2>एडमिट कार्ड</h2><ul id="u-admit"></ul></section>
 <section class="box b5" id="result"><h2>रिजल्ट</h2><ul id="u-result"></ul></section>
-<section class="box b6" id="soon"><h2>अगली भर्ती</h2><ul id="u-soon"></ul></section></div>
+<section class="box b6" id="key"><h2>Answer Key</h2><ul id="u-key"></ul></section></div>
 <div class="join in"><a id="wa" target="_blank" rel="noopener" hidden>WhatsApp चैनल से जुड़ें</a><a class="tg" id="tg" target="_blank" rel="noopener" hidden>Telegram चैनल से जुड़ें</a><a class="yt" href="https://www.youtube.com/@Naukaritak78" target="_blank" rel="noopener">YouTube चैनल देखें</a><a class="ig" href="https://www.instagram.com/naukaritak78" target="_blank" rel="noopener">Instagram पर देखें</a></div><p class="join in" id="wp" hidden><button class="btn o" id="ws">WhatsApp और Telegram लिंक जोड़ें</button></p>
 <section class="josh in"><p id="josh">आज भरा एक फ़ॉर्म, कल की पहली तनख़्वाह बन सकता है।</p></section>
 <section class="safe in"><h2>तीन बातें गाँठ बाँध लीजिए</h2><div class="g3">
@@ -152,10 +152,11 @@ const all=()=>{const m=new Map(base.map(j=>[j.id,j]));for(const[id,j]of Object.e
 // क्रम: आज के बाद जो तारीख सबसे पहले है (शुरू न हुई हो तो शुरू की, वरना अंतिम तिथि), वह ऊपर। बिना तारीख वाली आखिर में
 const nd=j=>j.start>today()?j.start:isD(j.last)?j.last:'9',near=(a,b)=>nd(a).localeCompare(nd(b))||String(b.start||'').localeCompare(a.start||'')||(b.posts||0)-(a.posts||0);
 const dy=d=>dt(d).replace(/ (\d{4})$/,'<u> $1</u>');
-const when=j=>{const s=isD(j.start),f=j.start>today(),l=left(j),w=j.mode==='walkin';return(s?`<span class="dl${f?' nx':''}"><i>${j.type==='private'?'निकली':'शुरू'}:</i> ${dy(j.start)}</span>`:'')+(l!==null?`<span class="dl${f?'':' nx'}${l<6?' hot':''}"><i>${w?'इंटरव्यू':'अंतिम'}:</i> ${l===0?'आज':dy(j.last)}</span>`:'<span class="dl">जल्दी आवेदन करें</span>')};
+const when=j=>{const s=isD(j.start),f=j.start>today(),l=left(j),w=j.mode==='walkin';return(s?`<span class="dl${f?' nx':''}"><i>${j.type==='private'?'निकली':'शुरू'}:</i> ${dy(j.start)}</span>`:'')+(l!==null?`<span class="dl${f?'':' nx'}${l<6?' hot':''}"><i>${w?'इंटरव्यू':'अंतिम'}:</i> ${l===0?'आज':dy(j.last)}</span>`:f?'':'<span class="dl">जल्दी आवेदन करें</span>')};
 const open=j=>{const l=left(j);return l===null||l>=0};
 const days=j=>{const l=left(j);if(j.start>today())return `<div class="d"><b>${Math.round((Date.parse(j.start)-Date.parse(today()))/864e5)}</b>दिन में शुरू</div>`;return l===null?'<div class="d w"><b>तिथि नहीं दी</b></div>':l<0?'<div class="d w"><b>बंद</b></div>':l===0?'<div class="d w hot"><b>आज आखिरी दिन</b></div>':`<div class="d ${l<6?'hot':''}"><b>${l}</b>दिन बाकी</div>`};
 const star=j=>`<button class="sv" data-s="${esc(j.id)}" aria-pressed="${saved.includes(j.id)}" aria-label="${esc(j.title)} सहेजें"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>`;
+const exams=()=>(window.EXAMS||[]).filter(e=>!e.last||e.last>=today()),xl=e=>go('exam/'+e.id+'.html');
 function draw(){
  const js=all(),live=js.filter(open);
  $('tabs').innerHTML=[['all','सभी'],...Object.entries(T)].map(([k,v])=>`<button data-t="${k}" aria-pressed="${tab===k}">${v} (${live.filter(j=>k==='all'||j.type===k).length})</button>`).join('');
@@ -164,13 +165,13 @@ function draw(){
  const r=js.filter(j=>(x==='saved'?saved.includes(j.id):x==='closed'?!open(j):open(j))&&(tab==='all'||j.type===tab)&&(!$('fs').value||j.state===$('fs').value)&&(!$('fe').value||(j.edu||[]).includes($('fe').value))&&q.every(w=>[j.title,j.org,j.state,j.qual,T[j.type],j.id].join(' ').toLowerCase().includes(w)));
  r.sort((a,b)=>o==='posts'?(b.posts||0)-(a.posts||0):o==='new'?String(b.start||'').localeCompare(a.start||''):near(a,b));
  $('cnt').textContent=r.length+' भर्तियाँ';$('jh').textContent=x==='saved'?'मेरी सहेजी हुई भर्तियाँ':x==='closed'?'बंद हो चुकी भर्तियाँ':'चालू भर्तियाँ';
- $('list').innerHTML=r.map(j=>`<li>${days(j)}<div><h3><a href="${esc(jl(j.id))}">${esc(j.title)}</a></h3><p>${esc(j.org)}</p><p class="m"><span class="k ${j.type}">${T[j.type]}</span>${esc(j.state)} | ${esc(j.qual)}</p><p class="m wh">${when(j)}</p></div><div class="n">${j.posts?`<b>${num(j.posts)}</b> पद`:''}</div>${star(j)}</li>`).join('')||`<li class="none" style="display:block">${x==='saved'?'अभी कोई भर्ती सहेजी नहीं है। सूची में बुकमार्क का निशान दबाएँ।':'इस खोज में कोई भर्ती नहीं मिली। दूसरा शब्द लिखें या फ़िल्टर हटाएँ।'}</li>`;
+ $('list').innerHTML=r.map(j=>`<li>${days(j)}<div><h3><a href="${esc(jl(j.id))}">${esc(j.title)}</a></h3><p>${esc(j.org)}</p><p class="m"><span class="k ${j.type}">${T[j.type]}</span>${esc(j.state)} | ${esc(j.qual)}</p><p class="m wh">${when(j)}</p></div><div class="n">${j.posts?`<b>${num(j.posts)}</b> पद`:''}</div>${star(j)}</li>`).join('')+(x==='open'&&(tab==='all'||tab==='sarkari')&&!$('fs').value&&!$('fe').value?exams().filter(e=>q.every(w=>[e.title,e.org,e.kind,e.id].join(' ').toLowerCase().includes(w))).map(e=>`<li><div class="d w"><b>${e.last?'फ़ॉर्म चालू':'जल्द'}</b></div><div><h3><a href="${esc(xl(e))}"${tgt(xl(e))}>${esc(e.title)}</a></h3><p>${esc(e.org)}</p><p class="m"><span class="k sarkari">${esc(e.kind)}</span></p><p class="m wh">${esc(e.when)}</p></div></li>`).join(''):'')||`<li class="none" style="display:block">${x==='saved'?'अभी कोई भर्ती सहेजी नहीं है। सूची में बुकमार्क का निशान दबाएँ।':'इस खोज में कोई भर्ती नहीं मिली। दूसरा शब्द लिखें या फ़िल्टर हटाएँ।'}</li>`;
  const C=['#f00000','#c94a00','#c8119f','#0d17b8','#747a00','#0069d9','#5e0000','#07781f'],ago=n=>new Date(Date.parse(today())-n*864e5).toISOString().slice(0,10),pin=window.TILES||[],top=live.filter(j=>j.posts&&j.type!=='private').sort((a,b)=>(b.start>=ago(30))-(a.start>=ago(30))||b.posts-a.posts).slice(0,8-pin.length);
  const t=pin.map(x=>[go(x[2]),esc(x[0])]).concat(top.map(j=>[jl(j.id),(j.start>=ago(7)&&j.start<=today()?'<small>NEW</small>':'')+esc(j.short||j.title)+' <span>('+num(j.posts)+' पद)</span>']));
  $('tiles').innerHTML=t.map(([h,a],i)=>`<a href="${esc(h)}"${tgt(h)} style="background:${C[i]}"><div>${a}</div></a>`).join('');
  $('yj').innerHTML=(window.SCHEMES||[]).map(s=>{const u=go('yojana/'+s.id+'.html');return`<a class="yj" href="${esc(u)}"${tgt(u)}><span><b>${esc(s.title)}</b><i>${esc(s.line)}</i></span><em><u>आवेदन करें</u></em></a>`}).join('');
  const by=k=>live.filter(j=>j.type===k),N=Math.max(8,Math.min(12,...Object.keys(T).map(k=>by(k).length)));
- for(const k in T)$('b-'+k).innerHTML=by(k).sort(near).slice(0,N).map(j=>`<li><a href="${esc(jl(j.id))}">${k==="private"?esc(j.org)+": ":""}${esc(j.title)}${j.posts?` (${num(j.posts)} पद)`:''}</a>${when(j)}</li>`).join('')||'<li>अभी कोई चालू भर्ती नहीं है।</li>';
+ for(const k in T)$('b-'+k).innerHTML=by(k).concat(k==='sarkari'?exams().filter(e=>e.last).map(e=>({...e,ex:1})):[]).sort(near).slice(0,N).map(j=>j.ex?`<li><a href="${esc(xl(j))}"${tgt(xl(j))}>${esc(j.title)}</a>${when(j)}</li>`:`<li><a href="${esc(jl(j.id))}">${k==="private"?esc(j.org)+": ":""}${esc(j.title)}${j.posts?` (${num(j.posts)} पद)`:''}</a>${when(j)}</li>`).join('')||'<li>अभी कोई चालू भर्ती नहीं है।</li>';
  const tk=live.filter(j=>left(j)!==null).sort((a,b)=>left(a)-left(b)||(b.posts||0)-(a.posts||0)).slice(0,12).map(j=>[jl(j.id),(j.type==='private'?j.org+' ':'')+j.title+': '+(left(j)?'अंतिम तिथि '+dt(j.last):'आज आखिरी दिन')]).concat((up.admit||[]).slice(0,4).map(([a,,u])=>[go(u),a])); for(const s of window.SCHEMES||[])tk.unshift([go('yojana/'+s.id+'.html'),s.title+': आवेदन चालू']);const row=tk.map(([h,a])=>`<a href="${esc(h)}"${tgt(h)}>${esc(a)}</a>`).join('');
  if($('tk').dataset.k!==row){$('tk').dataset.k=row;$('tk').innerHTML=`<span>${row}</span><span aria-hidden="true" inert>${row}</span>`;$('live').style.setProperty('--t',tk.length*5+'s')}
  const w=safe(site.wa??window.WHATSAPP);$('wa').hidden=!w;if(w){$('wa').href=w;$('wa').textContent=/chat\.whatsapp/.test(w)?'WhatsApp ग्रुप से जुड़ें':'WhatsApp चैनल से जुड़ें'}const g=safe(site.tg??window.TELEGRAM);$('tg').hidden=!g;if(g)$('tg').href=g;$('wp').hidden=!admin;
@@ -187,10 +188,10 @@ function detail(id){
 function save(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem('nt-saved',JSON.stringify(saved))}catch{}draw()}
 let shown;
 function route(){
- const h=location.hash.slice(1),job=h.startsWith('job-'),list=h==='jobs'||!!T[h];
+ const h=location.hash.slice(1).replace(/^soon$/,'sarkari'),job=h.startsWith('job-'),list=h==='jobs'||!!T[h];
  $('home').hidden=job||list;$('detail').hidden=!job;$('jobs').hidden=!list;menu(false);
  if(list)tab=T[h]?h:'all';draw();if(job)detail(h.slice(4));
- if(['updates','result','soon'].includes(h))$(h).scrollIntoView();else if(h==='home')scrollTo(0,0);else if((job||list)&&shown!==h)scrollTo(0,0);
+ if(['updates','result','key'].includes(h))$(h).scrollIntoView();else if(h==='home')scrollTo(0,0);else if((job||list)&&shown!==h)scrollTo(0,0);
  shown=h}
 function menu(on){$('nav').classList.toggle('on',on);$('mb').setAttribute('aria-expanded',on)}
 $('mb').onclick=()=>menu(!$('nav').classList.contains('on'));
@@ -202,7 +203,7 @@ const vals=()=>{const o={edu:[...$('f-edu').querySelectorAll('input:checked')].m
 function form(j,id){editing=id!==undefined?id:j?.id||null;$('dh').textContent=editing?'नौकरी बदलें':'नई नौकरी जोड़ें';for(const k of F)$('f-'+k).value=j?.[k]??(k==='type'?'sarkari':'');$('f-edu').querySelectorAll('input').forEach(e=>e.checked=(j?.edu||[]).includes(e.value));$('fm').textContent='';if(!$('dlg').open)$('dlg').showModal()}
 $('f-edu').insertAdjacentHTML('beforeend',['10','12','iti','grad','pg'].map(k=>`<label><input type="checkbox" id="fe-${k}" value="${k}">${E[k]}</label>`).join(''));
 $('fe').innerHTML='<option value="">सभी योग्यता</option>'+['10','12','iti','grad','pg'].map(k=>`<option value="${k}">${E[k]}</option>`).join('');
-for(const k of['admit','result','soon'])$('u-'+k).innerHTML=(up[k]||[]).map(([a,b,u])=>`<li><a href="${esc(go(u))}"${tgt(go(u))}>${esc(a)}</a>${esc(b)}</li>`).join('');
+for(const k of['admit','result','key'])$('u-'+k).innerHTML=(up[k]||[]).map(([a,b,u])=>`<li><a href="${esc(go(u))}"${tgt(go(u))}>${esc(a)}</a>${esc(b)}</li>`).join('');
 {const L=window.JOSH;$('josh').textContent=L[Math.floor(Date.parse(today())/864e5)%L.length]}if(!$('ft').innerHTML)$('ft').innerHTML=FOOTER('https://naukritak.online/');
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();$('tabs').querySelector(`[data-t=${tab}]`).focus()}};
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const i=b.dataset.s;save(i);$('list').querySelector(`[data-s="${CSS.escape(i)}"]`)?.focus()}};

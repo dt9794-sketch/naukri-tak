@@ -3665,56 +3665,101 @@ window.UPDATES = {
    "https://www.upsc.gov.in/uploads/2026/12/FR_ESME_2026_Eng_17122026.pdf"
   ]
  ],
- "soon": [
+ "key": [
   [
-   "रेलवे ग्रुप D: 35,600 पद मंज़ूर",
-   "आवेदन की तारीख अभी नहीं आई",
-   "exam/railway-group-d.html"
+   "UP TGT शिक्षक",
+   "25 दिसंबर को जारी, आपत्ति 1 जनवरी तक",
+   "https://www.upessc.net/upesscdec2026tgtQC/Login.aspx"
   ],
   [
-   "UPTET: फ़ॉर्म 30 दिसंबर तक",
-   "परीक्षा 26 और 27 फ़रवरी 2027",
-   "exam/uptet.html"
+   "सुप्रीम कोर्ट कोर्ट असिस्टेंट (टेक्निकल)",
+   "24 दिसंबर 2026",
+   "https://cdn.digialm.com/EForms/configuredHtml/32912/103177/qFQ6pc28SKg3N2aijS/login.html"
   ],
   [
-   "OICL AO 596 पद",
-   "29 दिसंबर 2026 से आवेदन",
-   "#job-oicl-ao"
+   "UPSSSC ऑडिटर, सहायक लेखाकार मुख्य परीक्षा",
+   "23 दिसंबर 2026",
+   "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik="
   ],
   [
-   "CRPF पैरामेडिकल 502 पद",
-   "1 जनवरी 2027 से आवेदन",
-   "#job-crpf-paramedical"
+   "UKSSSC हाई कोर्ट जूनियर असिस्टेंट, स्टेनो",
+   "22 दिसंबर को जारी, आपत्ति 27 दिसंबर तक",
+   "https://sssc.uk.gov.in/"
   ],
   [
-   "NMDC मेंटेनेंस असिस्टेंट 200 पद",
-   "5 जनवरी 2027 से आवेदन",
-   "#job-nmdc-maintenance-assistant"
+   "DSSSB AE, पटवारी व अन्य: अंतिम",
+   "22 दिसंबर 2026",
+   "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice221226.pdf"
   ],
   [
-   "RSSB CET स्नातक स्तर",
-   "परीक्षा 16 से 18 जनवरी 2027",
-   "exam/rssb-cet-graduate.html"
+   "RPSC RAS प्रारंभिक परीक्षा: अंतिम",
+   "22 दिसंबर 2026",
+   "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"
   ],
   [
-   "BPSC 72वीं प्रारंभिक परीक्षा",
-   "17 जनवरी 2027",
-   "exam/bpsc-72.html"
+   "राजस्थान CET 12वीं स्तर",
+   "18 दिसंबर 2026",
+   "https://rssb.rajasthan.gov.in/answerkeys"
   ],
   [
-   "RRB JE CBT 2",
-   "19 जनवरी 2027, संभावित",
-   "exam/rrb-je-cbt-2.html"
+   "UPSSSC PET 2026: अंतिम",
+   "15 दिसंबर 2026",
+   "https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="
   ],
   [
-   "SEBI ग्रेड A 184 पद",
-   "29 जनवरी 2027 से आवेदन",
-   "#job-sebi-grade-a-2027"
+   "SSC CPO सब इंस्पेक्टर पेपर 1",
+   "15 दिसंबर 2026",
+   "https://ssc.gov.in"
   ],
   [
-   "UPSC ESE प्रारंभिक परीक्षा",
-   "31 जनवरी 2027",
-   "exam/upsc-ese-2027.html"
+   "बिहार BSSC स्टेनोग्राफर",
+   "14 दिसंबर 2026",
+   "https://bsscqrs.cbrt.co.in/"
   ]
  ]
 };
+window.EXAMS = [
+ {
+  "id": "railway-group-d",
+  "title": "रेलवे ग्रुप D भर्ती (35,600 पद)",
+  "org": "रेलवे भर्ती बोर्ड (RRB)",
+  "kind": "आने वाली भर्ती",
+  "when": "आवेदन की तारीख अभी नहीं आई"
+ },
+ {
+  "id": "uptet",
+  "title": "UPTET 2026 (UP शिक्षक पात्रता परीक्षा)",
+  "org": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC), प्रयागराज",
+  "kind": "पात्रता परीक्षा",
+  "when": "अंतिम: 30 दिसंबर 2026, परीक्षा 26 और 27 फ़रवरी 2027",
+  "last": "2026-12-30"
+ },
+ {
+  "id": "rssb-cet-graduate",
+  "title": "राजस्थान CET स्नातक स्तर 2026",
+  "org": "राजस्थान कर्मचारी चयन बोर्ड (RSSB)",
+  "kind": "आने वाली परीक्षा",
+  "when": "परीक्षा 16 से 18 जनवरी 2027"
+ },
+ {
+  "id": "bpsc-72",
+  "title": "BPSC 72वीं प्रारंभिक परीक्षा",
+  "org": "बिहार लोक सेवा आयोग (BPSC)",
+  "kind": "आने वाली परीक्षा",
+  "when": "परीक्षा 17 जनवरी 2027, संभावित"
+ },
+ {
+  "id": "rrb-je-cbt-2",
+  "title": "RRB JE CBT 2 परीक्षा (CEN 04/2026)",
+  "org": "रेलवे भर्ती बोर्ड (RRB)",
+  "kind": "आने वाली परीक्षा",
+  "when": "परीक्षा 19 जनवरी 2027, संभावित"
+ },
+ {
+  "id": "upsc-ese-2027",
+  "title": "UPSC ESE 2027 प्रारंभिक परीक्षा",
+  "org": "संघ लोक सेवा आयोग (UPSC)",
+  "kind": "आने वाली परीक्षा",
+  "when": "परीक्षा 31 जनवरी 2027"
+ }
+];
