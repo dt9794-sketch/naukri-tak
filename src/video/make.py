@@ -14,19 +14,21 @@ def setup():
 if len(sys.argv)<3:sys.exit(__doc__ or 'make.py spec.json out.mp4')
 if os.environ.get('NTV')!='1':
     setup();sys.exit(sp.run([str(VE),__file__,*map(os.path.abspath,sys.argv[1:3])],env={**os.environ,'NTV':'1'}).returncode)
-import numpy as np,soundfile as sf,tempfile,re
+import numpy as np,soundfile as sf,tempfile,re,unicodedata as ud
 from scipy.signal import butter,sosfilt
 from kokoro_onnx import Kokoro
 D=json.load(open(sys.argv[1]));OUT=sys.argv[2];L=D['lines'];W=pathlib.Path(tempfile.mkdtemp(prefix='ntv'));sr=44100
 # उच्चारण की सुधार सूची: पहले लिखावट, फिर ध्वनि। नया गलत शब्द मिले तो यहीं जोड़ें
 WORD={'आख़िर':'आखिर','प्रमाणपत्र':'प्रमाण पत्र','यू पी ':'यूपी ','तारीख़':'तारीख'}
-SOUND={'ˈaːkʰɪɾˌi':'aːkʰˈɪɾiː','nˈɪjmˌɪt':'nˈɪjəmˌɪt','ɟˈʌnəʋɾi':'ɟˈʌnʋəɾˌi','fˈʌɾʋəɾi':'fˈʌɾʋəɾˌi','r.h':'ɽʰ','r.':'ɽ','fˈɔrm':'fˈɔːɾm','sˈʌnʋɪd':'sˈʌmʋɪd','bˈaːɾəhˌəʋĩ':'bˈaːɾəʋˌiː'}
+SOUND={'ˈaːkʰɪɾˌi':'aːkʰˈɪɾiː','nˈɪjmˌɪt':'nˈɪjəmˌɪt','ɟˈʌnəʋɾi':'ɟˈʌnʋəɾˌi','fˈʌɾʋəɾi':'fˈʌɾʋəɾˌi','ɾˌoːɖʋˈeːɟ':'ɾˈoːɖʋeːz','fˈɔrm':'fˈɔːɾm','sˈʌnʋɪd':'sˈʌmʋɪd','bˈaːɾəhˌəʋĩ':'bˈaːɾəʋˌĩː'}
+# ढ़/ड़ की ध्वनि (r.h, r.) को न बदलें: बदलने पर "पढ़िए" "पहिए" सुनाई देता है
+SOUND={ud.normalize('NFD',a):ud.normalize('NFD',b) for a,b in SOUND.items()}
 GAP,STOP=.55,.4   # पंक्तियों के बीच और एक पंक्ति के दो वाक्यों के बीच का ठहराव (सेकंड)
 def speak(txt):
     for a,b in WORD.items():txt=txt.replace(a,b)
     o=[]
     for z in filter(None,(x.strip() for x in re.split(r'(?<=[।?!])',txt))):
-        p=K.tokenizer.phonemize(z,'hi')
+        p=ud.normalize('NFD',K.tokenizer.phonemize(z,'hi'))
         for a,b in SOUND.items():p=p.replace(a,b)
         a,r=K.create(p,voice='hm_psi',speed=1.08,lang='hi',is_phonemes=True);k=np.where(abs(a)>.006)[0];a=a[max(0,k[0]-700):k[-1]+2600].copy();a[-1200:]*=np.linspace(1,0,1200);a[:300]*=np.linspace(0,1,300)
         o+=[a/abs(a).max()*.9,np.zeros(int(STOP*r))]
@@ -39,6 +41,9 @@ for i,l in enumerate(L):
     a,_=sf.read(W/'b.wav');a=a*.2/np.sqrt((a[abs(a)>.03]**2).mean());S.append(round(t,3));A.append(a);t+=len(a)/sr+GAP
 t-=GAP
 print('हर पंक्ति की शुरुआत:',S,'बोल खत्म:',round(t,2),flush=True)
+if os.environ.get('VOICE'):   # केवल बोल जाँचने के लिए: VOICE=फ़ोल्डर
+    for i,a in enumerate(A):sf.write(f"{os.environ['VOICE']}/v{i:02}.wav",a,sr)
+    sys.exit()
 if t>59.7:sys.exit('बोल 60 सेकंड से लंबे हैं, पंक्तियाँ छोटी करें')
 T=60 if t>=54 else int(np.ceil(t+1));N=sr*T
 D.update(S=S+[T],T=T);json.dump(D,open(W/'spec.json','w'),ensure_ascii=False)
