@@ -1,0 +1,17 @@
+// साइट की तस्वीरें लेकर वीडियो के फ़्रेम बनाता है। चलाना: make.py से
+const{chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+const W=process.argv[2],D=JSON.parse(fs.readFileSync(W+'/spec.json','utf8')),ROOT=path.join(__dirname,'../..'),TY={html:'text/html; charset=utf-8',js:'text/javascript',svg:'image/svg+xml',png:'image/png',css:'text/css'};
+(async()=>{const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':TY[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));const U='http://127.0.0.1:'+srv.address().port+'/';
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:375,height:800},deviceScaleFactor:2.4,isMobile:true});await p.route(/google-analytics|googletagmanager/,r=>r.abort());
+const go=async u=>{await p.goto(U+u);await p.waitForTimeout(800)};
+const box=(sel,txt)=>p.evaluate(([s,t])=>{const e=[...document.querySelectorAll(s)].filter(x=>x.offsetParent&&!x.closest('.live')).find(x=>!t||x.textContent.trim().startsWith(t));if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height}},[sel,txt]);
+await go('');let hs=`.tiles a[href="job/${D.id}.html"],.boxes a[href="job/${D.id}.html"]`,home=await box(hs);
+if(!home){const J=fs.readFileSync(ROOT+`/job/${D.id}.html`,'utf8').match(/class="back" href="\.\.\/([^"]+)"/);await go(J[1]);home=await box(`a[href="job/${D.id}.html"]`)}
+if(!home)throw Error('सूची में भर्ती नहीं मिली');
+const cap=async(n,h)=>{const H=await p.evaluate(()=>document.documentElement.scrollHeight);h=Math.min(H,h);await p.setViewportSize({width:375,height:Math.ceil(h)});await p.waitForTimeout(300);await p.screenshot({path:`${W}/${n}.png`});return h};
+const hh=await cap('home',home.y+900);await p.setViewportSize({width:375,height:800});await go(`job/${D.id}.html`);
+const R=[];for(const l of D.lines){let r=null;if(l.show=='home')r=home;else if(l.show.startsWith('sec:')){const t=l.show.slice(4);r=await p.evaluate(t=>{const e=[...document.querySelectorAll('.vb')].find(x=>x.querySelector('h2').textContent.trim()===t);if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height}},t);if(!r)throw Error('डिब्बा नहीं मिला: '+t)}else if(l.show.startsWith('link:')){r=await box('.lk tr',l.show.slice(5));if(!r)throw Error('लिंक नहीं मिला: '+l.show)}R.push(r)}
+const jh=await cap('job',99999);await p.close();
+for(const f of['logo.svg'])fs.copyFileSync(path.join(ROOT,f),W+'/'+f);
+fs.writeFileSync(W+'/v.html',fs.readFileSync(__dirname+'/frame.html','utf8').replace('__D__',JSON.stringify({...D,R,hh,jh}).replace(/</g,'\\u003c')));
+const n=D.T*30;await Promise.all([0,1,2,3].map(async w=>{const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});p.on('pageerror',e=>{console.error(e.message);process.exit(1)});await p.goto('file://'+W+'/v.html');await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});await p.waitForTimeout(500);for(let i=w;i<n;i+=4){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:W+'/f'+String(i).padStart(4,'0')+'.jpg',type:'jpeg',quality:92})}}));await b.close();srv.close()})().catch(e=>{console.error(e.message);process.exit(1)});
