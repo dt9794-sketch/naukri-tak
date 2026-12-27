@@ -34,7 +34,7 @@ def speak(txt):
         o+=[a/abs(a).max()*.9,np.zeros(int(STOP*r))]
     return np.concatenate(o[:-1]),r
 K=Kokoro(str(C/'k.onnx'),str(C/'k.bin'));S=[];t=.12;A=[]
-AF='aresample=44100:resampler=swr:filter_size=64,highpass=f=70,bass=g=2.5:f=150,equalizer=f=350:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,treble=g=1.5:f=9000,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=140:makeup=1.6,alimiter=limit=0.9'
+AF='aresample=44100:resampler=swr:filter_size=64,highpass=f=70,bass=g=4:f=140,equalizer=f=350:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=4,treble=g=1.5:f=9000,acompressor=threshold=-22dB:ratio=3.2:attack=8:release=120:makeup=2,alimiter=limit=0.9'
 for i,l in enumerate(L):
     a,r=speak(l['say'])
     sf.write(W/'a.wav',a,r,subtype='FLOAT');sp.run(['ffmpeg','-v','error','-y','-i',str(W/'a.wav'),'-af',AF,str(W/'b.wav')],check=True)
@@ -46,7 +46,14 @@ if os.environ.get('VOICE'):   # केवल बोल जाँचने के
     sys.exit()
 if t>59.7:sys.exit('बोल 60 सेकंड से लंबे हैं, पंक्तियाँ छोटी करें')
 T=60 if t>=54 else int(np.ceil(t+1));N=sr*T
-D.update(S=S+[T],T=T);json.dump(D,open(W/'spec.json','w'),ensure_ascii=False)
+mo,wi=np.zeros(T*30),np.zeros(T*30)   # होंठ: हर फ़्रेम में आवाज़ कितनी तेज़ (खुला) और कितनी पतली (चौड़ा)
+for s,a in zip(S,A):
+    for f in range(int(s*30),min(T*30,int((s+len(a)/sr)*30)+1)):
+        i=int((f/30-s)*sr);z=a[max(0,i-900):max(0,i)+900]
+        if len(z)<600:continue
+        P=abs(np.fft.rfft(z*np.hanning(len(z))))**2;q_=np.fft.rfftfreq(len(z),1/sr);mo[f]=np.sqrt((z**2).mean());wi[f]=P[(q_>1700)&(q_<4000)].sum()/(P[(q_>200)&(q_<4000)].sum()+1e-9)
+mo=np.clip(mo/np.percentile(mo[mo>.02],88),0,1)**.8;mo=np.convolve(mo,[.2,.6,.2],'same');wi=np.convolve(np.clip(wi*4,0,1),[.25,.5,.25],'same')
+D.update(S=S+[T],T=T,m=[round(float(x),3) for x in mo],w=[round(float(x),3) for x in wi]);json.dump(D,open(W/'spec.json','w'),ensure_ascii=False)
 R=sp.Popen(['node',str(H/'frames.js'),str(W)])
 V=np.zeros(N);env=np.ones(N);M=np.zeros(N);F=np.zeros(N);G=np.random.default_rng(3)
 def add(b,s,t,g=1):
@@ -78,6 +85,8 @@ for i,l in enumerate(L):
     if l['show']=='home' or l['show'].startswith('link:'):add(F,ck,D['S'][i+1]-.35,.12)
 y=V+M*env*.17+F;y*=.9/abs(y).max();sf.write(W/'m.wav',y,sr)
 if R.wait():sys.exit('तस्वीरें नहीं बनीं')
+if os.environ.get('TEST'):   # TEST=1.5,8,20: केवल इन सेकंड की तस्वीरें, वीडियो नहीं
+    sp.run(f"ffmpeg -v error -y -pattern_type glob -i '{W}/f*.jpg' -vf scale=400:-1,tile=5x2 -frames:v 1 '{OUT}.png'",shell=True,check=True);sys.exit()
 assert len(list(W.glob('f*.jpg')))==T*30
 sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',str(W/'f%04d.jpg'),'-i',str(W/'m.wav'),'-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-b:a','256k','-t',str(T),'-movflags','+faststart',OUT],check=True)
 # जाँच के लिए हर पंक्ति की एक तस्वीर
