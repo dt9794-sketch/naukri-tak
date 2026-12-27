@@ -495,7 +495,7 @@ window.JOBS = [
   "org": "ग्राम्य विकास विभाग, रामपुर",
   "posts": 8,
   "edu": [
-   "10",
+   "iti",
    "grad"
   ],
   "qual": "10वीं और सिविल, मैकेनिकल या इलेक्ट्रिकल में डिप्लोमा",
@@ -4652,6 +4652,160 @@ window.UPDATES = {
    "बिहार BSSC स्टेनोग्राफर",
    "14 दिसंबर 2026",
    "https://bsscqrs.cbrt.co.in/"
+  ]
+ ],
+ "admission": [
+  [
+   "बिहार D.El.Ed 2027: प्रवेश परीक्षा फ़ॉर्म",
+   "बढ़ी हुई अंतिम तिथि 31 दिसंबर 2026",
+   "https://deledregistration.cbrt.co.in/login",
+   "2026-12-31"
+  ],
+  [
+   "UP RTE: निजी स्कूल में मुफ़्त दाख़िला",
+   "पहला चरण 1 से 12 जनवरी 2027",
+   "https://rte25.upsdc.gov.in/",
+   "2027-01-12"
+  ],
+  [
+   "CUET PG 2027: फ़ॉर्म चालू",
+   "अंतिम तिथि 11 जनवरी 2027",
+   "https://exams.nta.nic.in/cuet-pg/",
+   "2027-01-15"
+  ],
+  [
+   "केंद्रीय विद्यालय (KVS): कक्षा 1 और बालवाटिका",
+   "फ़ॉर्म 4 से 23 जनवरी 2027 (संभावित)",
+   "https://kvsangathan.nic.in/",
+   "2027-01-23"
+  ],
+  [
+   "JEE Main 2027 सत्र 1",
+   "एडमिट कार्ड 13 जनवरी, परीक्षा 20 से 28 जनवरी 2027",
+   "https://jeemain.nta.nic.in/",
+   "2027-01-28"
+  ],
+  [
+   "सैनिक स्कूल AISSEE 2027",
+   "परीक्षा 31 जनवरी 2027",
+   "https://exams.nta.nic.in/sainik-school-society/",
+   "2027-01-31"
+  ],
+  [
+   "CMAT 2027 (MBA प्रवेश)",
+   "परीक्षा 11 फ़रवरी 2027",
+   "https://cmat.nta.nic.in/",
+   "2027-02-11"
+  ],
+  [
+   "UP पॉलिटेक्निक JEECUP 2027: फ़ॉर्म चालू",
+   "अंतिम तिथि 20 अप्रैल 2027",
+   "https://jeecup.admissions.nic.in/",
+   "2027-04-20"
+  ]
+ ],
+ "documents": [
+  [
+   "आधार कार्ड: डाउनलोड, सुधार, स्थिति",
+   "UIDAI का पोर्टल",
+   "https://myaadhaar.uidai.gov.in/"
+  ],
+  [
+   "PAN कार्ड: नया, सुधार, दोबारा प्रिंट",
+   "UTIITSL का पोर्टल",
+   "https://www.pan.utiitsl.com/"
+  ],
+  [
+   "UP आय, जाति, निवास प्रमाणपत्र",
+   "e-District पोर्टल",
+   "https://edistrict.up.gov.in/edistrictup/"
+  ],
+  [
+   "बिहार आय, जाति, निवास प्रमाणपत्र",
+   "RTPS पोर्टल",
+   "https://serviceonline.bihar.gov.in/"
+  ],
+  [
+   "वोटर कार्ड: नया नाम, सुधार",
+   "चुनाव आयोग का पोर्टल",
+   "https://voters.eci.gov.in/"
+  ],
+  [
+   "DigiLocker: मार्कशीट और प्रमाणपत्र",
+   "भारत सरकार का पोर्टल",
+   "https://www.digilocker.gov.in/"
+  ],
+  [
+   "CCC, O लेवल: फ़ॉर्म, एडमिट कार्ड, रिजल्ट",
+   "NIELIT का पोर्टल",
+   "https://student.nielit.gov.in/"
+  ],
+  [
+   "UP पुलिस OTR: एक बार पंजीकरण",
+   "UP पुलिस भर्ती बोर्ड",
+   "https://www.upprpb.in/#/auth/landing"
+  ],
+  [
+   "UP खतौनी और भूलेख",
+   "राजस्व परिषद का पोर्टल",
+   "https://upbhulekh.gov.in/"
+  ],
+  [
+   "बिहार दाखिल ख़ारिज",
+   "बिहारभूमि पोर्टल",
+   "https://biharbhumi.bihar.gov.in/Biharbhumi/"
+  ]
+ ],
+ "syllabus": [
+  [
+   "UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल",
+   "भर्ती बोर्ड का सिलेबस पेज",
+   "https://uppbpb.gov.in/Home/Syllabus"
+  ],
+  [
+   "UPPSC: PCS और दूसरे पद",
+   "साइट पर Download Syllabus दबाएँ",
+   "https://uppsc.up.nic.in/"
+  ],
+  [
+   "UPSSSC: पद के अनुसार",
+   "साइट पर Download Syllabus देखें",
+   "https://upsssc.gov.in/"
+  ],
+  [
+   "BPSC: संयुक्त परीक्षा, LDC, न्यायिक सेवा",
+   "सूची से परीक्षा चुनें",
+   "https://bpsc.bihar.gov.in/syllabus/"
+  ],
+  [
+   "UKSSSC: स्नातक, इंटर और तकनीकी पद",
+   "पद के सामने View दबाएँ",
+   "https://sssc.uk.gov.in/document-category/syllabus/"
+  ],
+  [
+   "JPSC: सिविल सेवा और दूसरे पद",
+   "आयोग का सिलेबस पेज",
+   "https://www.jpsc.gov.in/Syllabus.php"
+  ],
+  [
+   "DSSSB: JE, AE, लीगल असिस्टेंट",
+   "टियर 1 और टियर 2",
+   "https://dsssb.delhi.gov.in/dsssb/syllabus-combined-examination"
+  ],
+  [
+   "CTET: पेपर 1 और पेपर 2",
+   "2026 की सूचना पुस्तिका में",
+   "https://ctet.nic.in/information-bulletin/"
+  ],
+  [
+   "CUET PG: विषय के अनुसार",
+   "NTA का सिलेबस पेज",
+   "https://exams.nta.nic.in/cuet-pg/syllabus/"
+  ],
+  [
+   "JEE Main: गणित, भौतिकी, रसायन",
+   "NTA का 2026 वाला सिलेबस",
+   "https://jeemain.nta.nic.in/document/syllabus-2026/"
   ]
  ]
 };

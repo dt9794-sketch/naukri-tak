@@ -17,6 +17,9 @@
 //   UPPSC का विज्ञापन PDF तभी खुलता है जब पहले उसका Notifications पेज खोला गया हो।
 //   UP की संविदा/आउटसोर्स नौकरियाँ: https://sewayojan.up.nic.in/jobs.aspx भी हर अपडेट में देखनी हैं (उपयोगकर्ता, 27-12-2026)। उसकी सूची कैप्चा के पीछे है, कैप्चा न भरें। उपयोगकर्ता की भेजी PDF में हर नौकरी का "रिक्ति विवरण" लिंक होता है, उससे पद और उम्र मिल जाते हैं:
 //   नाम से खोजकर दो स्रोतों से मिलाएँ, और उपयोगकर्ता सूची का स्क्रीनशॉट भेजें तो उससे भरें। आउटसोर्स = samvida।
+// होम पर 9 कॉलम हैं (उपयोगकर्ता, 27-12-2026): सरकारी, संविदा, 10वीं | एडमिट कार्ड, रिजल्ट, Answer Key | admission, documents, syllabus (UPDATES में)।
+// प्राइवेट कॉलम होम से हटाया गया है। 10वीं वाला अपने आप बनता है: सरकारी/संविदा भर्ती में edu "10" तभी लिखें जब केवल 10वीं (या 10वीं के साथ ITI) वाला पद हो।
+// हर अपडेट में admission की तारीखें भी जाँचें और नई प्रवेश सूचना जोड़ें।
 window.CHECKED = "2026-12-27";
 window.JOBS = [
 {"type":"samvida","state":"उत्तर प्रदेश","id":"upsrlm-mission-manager-2026","josh":"बरसों का तजुर्बा अब गाँव की लाखों महिलाओं की तरक्की की योजना बना सकता है।","short":"UPSRLM मिशन मैनेजर","title":"UPSRLM स्टेट मिशन मैनेजर, मिशन मैनेजर, CA","org":"UP राज्य ग्रामीण आजीविका मिशन","edu":["pg"],"qual":"स्टेट मिशन मैनेजर: स्नातकोत्तर और अपने क्षेत्र में 7 साल से ज़्यादा का अनुभव। मिशन मैनेजर: स्नातकोत्तर और अपने क्षेत्र में 5 साल से ज़्यादा का अनुभव। CA: चार्टर्ड अकाउंटेंट और 7 साल से ज़्यादा का अनुभव","start":"2026-12-14","last":"2026-12-30","age":"सामान्य/EWS 21 से 45 वर्ष, OBC 48 वर्ष तक, SC/ST 50 वर्ष तक","pay":"स्टेट मिशन मैनेजर ₹1,25,000, CA ₹75,000, मिशन मैनेजर ₹70,000 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। जगह लखनऊ। पोर्टल पर स्टेट मिशन मैनेजर के 6, मिशन मैनेजर के 8 और CA का 1 पद है। स्टेट मिशन मैनेजर के क्षेत्र: कृषि आजीविका, गैर कृषि आजीविका, क्षमता विकास, वित्तीय समावेशन, निगरानी व मूल्यांकन, ज्ञान प्रबंधन व संचार। मिशन मैनेजर के क्षेत्र: IT व MIS (3 पद), प्रशासन, लेखा व वित्त, ख़रीद, डिजिटल कंटेंट, आजीविका, ऑडिट व विशेष परियोजना। यह UPSRLM की 63 पदों वाली भर्ती का ही हिस्सा है।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/jobs.aspx","basis":"संविदा","posts":15},
@@ -40,7 +43,7 @@ window.JOBS = [
 {"type":"samvida","state":"उत्तर प्रदेश","id":"jalaun-instructor-2026","josh":"क्यारी सींचना हो या कपड़ा सिलना, हाथ का हुनर सिखाने वाला कभी भुलाया नहीं जाता।","short":"जालौन कृषि, गृह विज्ञान प्रशिक्षक","title":"जालौन प्रशिक्षक: कृषि व बागवानी, गृह व स्वास्थ्य","org":"बेसिक शिक्षा विभाग, उत्तर प्रदेश","posts":11,"edu":["iti","grad"],"qual":"कृषि व बागवानी: B.Sc कृषि। गृह व स्वास्थ्य: B.Sc गृह विज्ञान, या फ़ूड प्रोडक्शन, फ़ैशन डिज़ाइन या सिलाई ट्रेड में ITI","start":"2026-12-24","last":"2027-01-09","age":"21 से 40 वर्ष","pay":"₹10,450 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। कृषि व बागवानी के 5 और गृह व स्वास्थ्य के 6 पद। अनुभव ज़रूरी नहीं।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/jobs.aspx","basis":"संविदा"},
 {"type":"samvida","state":"उत्तर प्रदेश","id":"agra-mandal-special-educator-2026","josh":"इशारों की भाषा हो या ब्रेल के बिंदु, आप वह रास्ता हैं जिससे ज्ञान पहुँचता है।","short":"आगरा मंडल स्पेशल एजुकेटर","title":"स्पेशल एजुकेटर (आगरा, मथुरा, फ़िरोज़ाबाद, मैनपुरी)","org":"माध्यमिक शिक्षा विभाग, उत्तर प्रदेश","posts":18,"edu":["grad"],"qual":"स्पेशल एजुकेशन (HI, VI या MR) की योग्यता और 2 साल का अनुभव। पूरी शर्त विज्ञापन में देखें","start":"2026-12-24","last":"2027-01-01","age":"18 से 40 वर्ष","pay":"₹19,000 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=bneAAQBO3nVabuewnSYQ2A==","basis":"संविदा","pdf":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=bneAAQBO3nVabuewnSYQ2A=="},
 {"type":"samvida","state":"उत्तर प्रदेश","id":"aligarh-basic-shiksha-2026","josh":"खाते का एक-एक पैसा मिल जाए, उस सुकून को हिसाब रखने वाला ही समझता है।","short":"अलीगढ़ ब्लॉक MIS, लेखाकार","title":"अलीगढ़ बेसिक शिक्षा: ब्लॉक MIS, सहायक लेखाकार","org":"बेसिक शिक्षा विभाग, उत्तर प्रदेश","posts":10,"edu":["grad"],"qual":"ब्लॉक MIS: B.Tech, BCA, B.Sc कंप्यूटर साइंस, या O लेवल के साथ स्नातक, और 1 साल का अनुभव। सहायक लेखाकार: B.Com या अकाउंटेंसी में PG डिप्लोमा, साथ में O लेवल","start":"2026-12-16","last":"2027-01-01","age":"ब्लॉक MIS 21 से 40 वर्ष, सहायक लेखाकार 18 से 40 वर्ष","pay":"ब्लॉक MIS ₹14,583, सहायक लेखाकार ₹11,600 (4 पद) और ₹14,500 (1 पद) प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। ब्लॉक MIS के 5 और सहायक लेखाकार के 5 पद। ब्लॉक MIS के लिए टाइपिंग: हिंदी 25, अंग्रेज़ी 40 शब्द प्रति मिनट।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/jobs.aspx","basis":"संविदा"},
-{"type":"samvida","state":"उत्तर प्रदेश","id":"rampur-technical-assistant-2026","josh":"गाँव की नाली, सड़क और तालाब, नक़्शे पर नहीं, आपकी नाप पर टिके होते हैं।","short":"रामपुर तकनीकी सहायक","title":"रामपुर तकनीकी सहायक (ग्राम पंचायत स्तर)","org":"ग्राम्य विकास विभाग, रामपुर","posts":8,"edu":["10","grad"],"qual":"10वीं और सिविल, मैकेनिकल या इलेक्ट्रिकल में डिप्लोमा","start":"2026-12-24","last":"2027-01-01","age":"18 से 62 वर्ष","pay":"₹19,570 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। अनुभव ज़रूरी नहीं।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=05Vm80v3rnK0kQqu7SByjg==","basis":"संविदा","pdf":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=05Vm80v3rnK0kQqu7SByjg=="},
+{"type":"samvida","state":"उत्तर प्रदेश","id":"rampur-technical-assistant-2026","josh":"गाँव की नाली, सड़क और तालाब, नक़्शे पर नहीं, आपकी नाप पर टिके होते हैं।","short":"रामपुर तकनीकी सहायक","title":"रामपुर तकनीकी सहायक (ग्राम पंचायत स्तर)","org":"ग्राम्य विकास विभाग, रामपुर","posts":8,"edu":["iti","grad"],"qual":"10वीं और सिविल, मैकेनिकल या इलेक्ट्रिकल में डिप्लोमा","start":"2026-12-24","last":"2027-01-01","age":"18 से 62 वर्ष","pay":"₹19,570 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। अनुभव ज़रूरी नहीं।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=05Vm80v3rnK0kQqu7SByjg==","basis":"संविदा","pdf":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=05Vm80v3rnK0kQqu7SByjg=="},
 {"type":"samvida","state":"उत्तर प्रदेश","id":"uplc-cm-office-computer-operator-2026","josh":"ज़िम्मेदारी वाली मेज़ पर वही टिकता है जिसकी उँगलियाँ तेज़ और दिमाग़ शांत हो।","short":"CM कार्यालय कंप्यूटर ऑपरेटर","title":"कंप्यूटर ऑपरेटर, मुख्यमंत्री कार्यालय प्रोटोकॉल अनुभाग (लखनऊ)","org":"उ.प्र. इलेक्ट्रॉनिक्स कॉर्पोरेशन लि. (UPLC)","posts":6,"edu":["grad"],"qual":"स्नातक, ADCA, PGDCA या O लेवल और 5 साल का अनुभव","start":"2026-12-21","last":"2026-12-29","age":"21 से 40 वर्ष","pay":"₹16,594 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। ड्यूटी बारी-बारी से 24 घंटे चलती है। टाइपिंग: हिंदी 25 (मंगल यूनिकोड), अंग्रेज़ी 40 शब्द प्रति मिनट।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=lDNxuJ94LMCgdfje22ZDVA==","basis":"संविदा","pdf":"https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=lDNxuJ94LMCgdfje22ZDVA=="},
 {"type":"samvida","state":"उत्तर प्रदेश","id":"up-samaj-kalyan-computer-operator-2026","josh":"पहली नौकरी का दरवाज़ा अक्सर कीबोर्ड से खुलता है। उँगलियाँ तैयार रखिए।","short":"समाज कल्याण कंप्यूटर ऑपरेटर","title":"समाज कल्याण विभाग कंप्यूटर ऑपरेटर (लखनऊ, कानपुर नगर)","org":"समाज कल्याण विभाग, उत्तर प्रदेश","edu":["grad"],"qual":"स्नातक, हिंदी और अंग्रेज़ी टाइपिंग 30 शब्द प्रति मिनट। अनुभव 0 से 3 साल","last":"2026-12-30","pay":"₹20,630 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। लखनऊ में 2 और कानपुर नगर में 1 पद। दोनों ज़िलों के लिए आवेदन अलग-अलग है।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/jobs.aspx","basis":"संविदा","posts":3,"start":"2026-12-22","age":"18 से 45 वर्ष"},
 {"type":"samvida","state":"उत्तर प्रदेश","id":"up-divyangjan-special-educator-2026","josh":"जिस बच्चे को दुनिया धीमा कहती है, उसे उसकी अपनी चाल से आगे ले जाने वाले आप हैं।","short":"UP स्पेशल एजुकेटर","title":"दिव्यांगजन सशक्तिकरण विभाग: स्पेशल एजुकेटर, कोऑर्डिनेटर (28 ज़िले)","org":"दिव्यांगजन सशक्तिकरण विभाग, उत्तर प्रदेश","edu":["12","grad"],"qual":"स्पेशल एजुकेटर: 12वीं, स्पेशल एजुकेशन में डिप्लोमा या स्पेशल B.Ed, RCI पंजीकरण और 1 साल का अनुभव। कोऑर्डिनेटर: स्नातक, स्पेशल एजुकेशन में डिप्लोमा या B.Ed, RCI पंजीकरण और 3 साल का अनुभव","last":"2026-12-31","pay":"स्पेशल एजुकेटर ₹44,600, कोऑर्डिनेटर ₹45,900 प्रति माह","note":"आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। कोऑर्डिनेटर के 28 पद हैं, उम्र 18 से 40 वर्ष। स्पेशल एजुकेटर के पद और उम्र पोर्टल पर देखें। ज़िले: संत कबीर नगर, मुज़फ़्फ़रनगर, शाहजहाँपुर, पीलीभीत, कानपुर देहात, प्रतापगढ़, ललितपुर, जालौन, हमीरपुर, महोबा, बांदा, जौनपुर, गाज़ीपुर, मऊ, बलिया, महाराजगंज, देवरिया, कुशीनगर, उन्नाव, रायबरेली, सीतापुर, हरदोई, लखीमपुर खीरी, सुल्तानपुर, बाराबंकी, अम्बेडकर नगर, अमेठी, शामली।","url":"https://sewayojan.up.nic.in","apply":"https://sewayojan.up.nic.in/jobs.aspx","src":"https://sewayojan.up.nic.in/jobs.aspx","basis":"संविदा"},
@@ -169,7 +172,7 @@ window.SOCIAL = {x:"",instagram:"https://www.instagram.com/naukaritak78",faceboo
 // ऊपर के 8 रंगीन बटन अपने आप बनते हैं: पिछले 30 दिन में निकली चालू सरकारी और संविदा भर्तियाँ, ज़्यादा पद वाली पहले।
 // लंबे नाम वाली भर्ती में short:"छोटा नाम" लिखें। TILES में केवल वह बड़ी सरकारी भर्ती रखें जिसका फ़ॉर्म अभी नहीं खुला: [नाम, "", लिंक]
 window.TILES = [["रेलवे RRB ग्रुप D (35,600 पद) जल्द","","exam/railway-group-d.html"]];
-// [नाम, जानकारी, लिंक या #job-id]  हर कॉलम में 10
+// [नाम, जानकारी, लिंक या #job-id]  admit, result, key में 10-10
 window.UPDATES = {
 admit:[
 ["RRB NTPC 12वीं स्तर: परीक्षा शहर की सूचना जारी","परीक्षा 2 से 11 जनवरी 2027","https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html"],
@@ -206,6 +209,41 @@ key:[
 ["UPSSSC PET 2026: अंतिम","15 दिसंबर 2026","https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="],
 ["SSC CPO सब इंस्पेक्टर पेपर 1","15 दिसंबर 2026","https://ssc.gov.in"],
 ["बिहार BSSC स्टेनोग्राफर","14 दिसंबर 2026","https://bsscqrs.cbrt.co.in/"]
+],
+// [नाम, जानकारी, सरकारी लिंक, "YYYY-MM-DD" = इस दिन के बाद अपने आप हटे]  तारीख विभाग के नोटिस से मिलाएँ, पक्की न हो तो "संभावित" लिखें
+admission:[
+["बिहार D.El.Ed 2027: प्रवेश परीक्षा फ़ॉर्म","बढ़ी हुई अंतिम तिथि 31 दिसंबर 2026","https://deledregistration.cbrt.co.in/login","2026-12-31"],
+["UP RTE: निजी स्कूल में मुफ़्त दाख़िला","पहला चरण 1 से 12 जनवरी 2027","https://rte25.upsdc.gov.in/","2027-01-12"],
+["CUET PG 2027: फ़ॉर्म चालू","अंतिम तिथि 11 जनवरी 2027","https://exams.nta.nic.in/cuet-pg/","2027-01-15"],
+["केंद्रीय विद्यालय (KVS): कक्षा 1 और बालवाटिका","फ़ॉर्म 4 से 23 जनवरी 2027 (संभावित)","https://kvsangathan.nic.in/","2027-01-23"],
+["JEE Main 2027 सत्र 1","एडमिट कार्ड 13 जनवरी, परीक्षा 20 से 28 जनवरी 2027","https://jeemain.nta.nic.in/","2027-01-28"],
+["सैनिक स्कूल AISSEE 2027","परीक्षा 31 जनवरी 2027","https://exams.nta.nic.in/sainik-school-society/","2027-01-31"],
+["CMAT 2027 (MBA प्रवेश)","परीक्षा 11 फ़रवरी 2027","https://cmat.nta.nic.in/","2027-02-11"],
+["UP पॉलिटेक्निक JEECUP 2027: फ़ॉर्म चालू","अंतिम तिथि 20 अप्रैल 2027","https://jeecup.admissions.nic.in/","2027-04-20"]
+],
+documents:[
+["आधार कार्ड: डाउनलोड, सुधार, स्थिति","UIDAI का पोर्टल","https://myaadhaar.uidai.gov.in/"],
+["PAN कार्ड: नया, सुधार, दोबारा प्रिंट","UTIITSL का पोर्टल","https://www.pan.utiitsl.com/"],
+["UP आय, जाति, निवास प्रमाणपत्र","e-District पोर्टल","https://edistrict.up.gov.in/edistrictup/"],
+["बिहार आय, जाति, निवास प्रमाणपत्र","RTPS पोर्टल","https://serviceonline.bihar.gov.in/"],
+["वोटर कार्ड: नया नाम, सुधार","चुनाव आयोग का पोर्टल","https://voters.eci.gov.in/"],
+["DigiLocker: मार्कशीट और प्रमाणपत्र","भारत सरकार का पोर्टल","https://www.digilocker.gov.in/"],
+["CCC, O लेवल: फ़ॉर्म, एडमिट कार्ड, रिजल्ट","NIELIT का पोर्टल","https://student.nielit.gov.in/"],
+["UP पुलिस OTR: एक बार पंजीकरण","UP पुलिस भर्ती बोर्ड","https://www.upprpb.in/#/auth/landing"],
+["UP खतौनी और भूलेख","राजस्व परिषद का पोर्टल","https://upbhulekh.gov.in/"],
+["बिहार दाखिल ख़ारिज","बिहारभूमि पोर्टल","https://biharbhumi.bihar.gov.in/Biharbhumi/"]
+],
+syllabus:[
+["UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल","भर्ती बोर्ड का सिलेबस पेज","https://uppbpb.gov.in/Home/Syllabus"],
+["UPPSC: PCS और दूसरे पद","साइट पर Download Syllabus दबाएँ","https://uppsc.up.nic.in/"],
+["UPSSSC: पद के अनुसार","साइट पर Download Syllabus देखें","https://upsssc.gov.in/"],
+["BPSC: संयुक्त परीक्षा, LDC, न्यायिक सेवा","सूची से परीक्षा चुनें","https://bpsc.bihar.gov.in/syllabus/"],
+["UKSSSC: स्नातक, इंटर और तकनीकी पद","पद के सामने View दबाएँ","https://sssc.uk.gov.in/document-category/syllabus/"],
+["JPSC: सिविल सेवा और दूसरे पद","आयोग का सिलेबस पेज","https://www.jpsc.gov.in/Syllabus.php"],
+["DSSSB: JE, AE, लीगल असिस्टेंट","टियर 1 और टियर 2","https://dsssb.delhi.gov.in/dsssb/syllabus-combined-examination"],
+["CTET: पेपर 1 और पेपर 2","2026 की सूचना पुस्तिका में","https://ctet.nic.in/information-bulletin/"],
+["CUET PG: विषय के अनुसार","NTA का सिलेबस पेज","https://exams.nta.nic.in/cuet-pg/syllabus/"],
+["JEE Main: गणित, भौतिकी, रसायन","NTA का 2026 वाला सिलेबस","https://jeemain.nta.nic.in/document/syllabus-2026/"]
 ]
 };
 
@@ -288,7 +326,7 @@ steps:[
 ["पेपर 2",["आपका इंजीनियरिंग विषय","दोपहर <b>2 से 5 बजे</b>","<b>300 अंक</b>"]],
 ["ये नियम याद रखें",["गलत जवाब पर <b>एक तिहाई</b> अंक कटेंगे","पेपर शुरू होने से <b>30 मिनट पहले</b> गेट बंद हो जाता है","प्रारंभिक परीक्षा में कैलकुलेटर नहीं चलेगा"]],
 ["चयन कैसे होगा",["प्रारंभिक परीक्षा: 500 अंक","मुख्य परीक्षा: 600 अंक","इंटरव्यू: 200 अंक","तीनों के अंक जुड़कर कुल 1,300 में से अंतिम सूची बनती है"],1]],
-links:[["Admit Card","","अभी जारी नहीं हुआ"],["Check Official Notification","https://www.upsc.gov.in/sites/default/files/Notif-ESEP-2027-Engl-160926.pdf"],["Admit Card Portal","https://upsconline.nic.in/"],["Official Website","https://upsc.gov.in/"]],
+links:[["Admit Card","","अभी जारी नहीं हुआ"],["Check Official Notification","https://www.upsc.gov.in/active-examinations/"],["Admit Card Portal","https://upsconline.nic.in/"],["Official Website","https://upsc.gov.in/"]],
 src:["https://www.freejobalert.com/articles/upsc-ese-prelims-exam-date-2027-3079922"]}
 ];
 window.SCHEMES = [{
