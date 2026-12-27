@@ -4490,13 +4490,7 @@ window.SCHEMES = [
   ]
  }
 ];
-window.TILES = [
- [
-  "रेलवे RRB ग्रुप D (35,600 पद) जल्द",
-  "",
-  "exam/railway-group-d.html"
- ]
-];
+window.TILES = [];
 window.UPDATES = {
  "admit": [
   [
