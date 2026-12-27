@@ -12,7 +12,7 @@ const T={sarkari:'सरकारी',samvida:'संविदा',private:'प�
 for(const j of JOBS)if(!/^[a-z0-9-]+$/.test(j.id)||!T[j.type]||[j.url,j.apply||j.url,j.pdf||j.url].some(u=>!/^https:\/\//.test(u)))throw Error('गलत डेटा: '+j.id);
 fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recursive:true});
 // हर भर्ती सही हिस्से में है या नहीं
-{const B={sarkari:['नियमित','शॉर्ट सर्विस कमीशन','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
+{const B={sarkari:['नियमित','शॉर्ट सर्विस कमीशन','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि','मानदेय'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
 {const seen={};for(const j of JOBS){if((adm.jobs||{})[j.id])continue;if(!j.josh)throw Error('josh की पंक्ति नहीं है: '+j.id);if(seen[j.josh])throw Error('josh की पंक्ति दोहराई गई: '+j.id+', '+seen[j.josh]);seen[j.josh]=j.id}}
 for(const[a,,u]of[...(UPDATES.soon||[]),...(window.TILES||[])])if(!(/^#job-/.test(u)&&JOBS.some(j=>'#job-'+j.id===u))&&!(window.EXAMS||[]).some(x=>`exam/${x.id}.html`===u))throw Error('अगली भर्ती का अपना पेज नहीं है: '+a);
 for(const x of window.EXAMS||[])if(!/^[a-z0-9-]+$/.test(x.id)||!x.josh||!x.kind||x.links.some(l=>l[1]?!/^https:\/\//.test(l[1]):!l[2]))throw Error('गलत EXAMS: '+x.id);

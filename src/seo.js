@@ -1,7 +1,7 @@
 // Google खोज के लिए सूची वाले पेज और होम पेज के मुख्य बिंदु। सब कुछ jobs.js के असली डेटा से बनता है
 module.exports=({JOBS,UPDATES,CHECKED,SITE,esc,num,dt,T,today})=>{
 const live=JOBS.filter(j=>!j.last||j.last>=today),[y,m]=CHECKED.split('-').map(Number),Y=m===12?`${y}-${String(y+1).slice(2)}`:String(y);
-const STATE={'उत्तर प्रदेश':['up','UP'],'बिहार':['bihar','Bihar'],'मध्य प्रदेश':['mp','MP'],'राजस्थान':['rajasthan','Rajasthan'],'उत्तराखंड':['uttarakhand','Uttarakhand'],'झारखंड':['jharkhand','Jharkhand'],'दिल्ली':['delhi','Delhi'],'हरियाणा':['haryana','Haryana']};
+const STATE={'उत्तर प्रदेश':['up','UP'],'बिहार':['bihar','Bihar'],'मध्य प्रदेश':['mp','MP'],'राजस्थान':['rajasthan','Rajasthan'],'उत्तराखंड':['uttarakhand','Uttarakhand'],'झारखंड':['jharkhand','Jharkhand'],'छत्तीसगढ़':['chhattisgarh','Chhattisgarh'],'दिल्ली':['delhi','Delhi'],'हरियाणा':['haryana','Haryana']};
 const nd=j=>j.start>today?j.start:j.last||'9',by=(a,b)=>nd(a).localeCompare(nd(b))||String(b.start||'').localeCompare(a.start||'')||(b.posts||0)-(a.posts||0);
 const P=[
 ['sarkari-naukri','सरकारी नौकरी','Sarkari Naukri',j=>j.type==='sarkari','तैयारी में साल लगते हैं, फ़ॉर्म छूटने में एक दिन। इसलिए तारीख पर नज़र रखिए। यहाँ केंद्र और राज्य सरकार के विभाग, रेलवे, बैंक, पुलिस और सरकारी कंपनियों की चालू भर्तियाँ हैं। इनमें नियमित नौकरी, अप्रेंटिस ट्रेनिंग और प्रतिनियुक्ति शामिल हैं। किस भर्ती में क्या है, यह उसके पेज पर लिखा है।',[['सरकारी नौकरी का फ़ॉर्म कैसे भरें?','सूची में भर्ती का नाम दबाएँ, योग्यता और उम्र मिलाएँ, फिर उसी पेज के नीचे दिए लिंक से विभाग की वेबसाइट पर आवेदन करें।']]],
