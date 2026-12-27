@@ -184,7 +184,7 @@ function draw(){
  // 8 बटन (उपयोगकर्ता का नियम): 2 UP संविदा (एक ज़्यादा पद, एक पद x वेतन), 2 UP सरकारी, 2 दूसरे राज्य/केंद्र की सरकारी, 2 बची हुई सबसे ज़्यादा पद वाली सरकारी। अप्रेंटिस कभी नहीं
  const gov=j=>j.type==='sarkari'&&!/अप्रेंटिस/.test(j.basis||''),pick=(n,f,by=j=>j.posts)=>top.push(...live.filter(j=>j.posts&&j.type!=='private'&&!top.includes(j)&&f(j)).sort((a,b)=>by(b)-by(a)).slice(0,n));
  pick(1,j=>j.type==='samvida'&&j.state===UP);pick(1,j=>j.type==='samvida'&&j.state===UP&&sal(j),j=>j.posts*sal(j));pick(2,j=>gov(j)&&j.state===UP);pick(2,j=>gov(j)&&j.state!==UP);pick(Math.max(0,8-pin.length-top.length),gov);
- const t=pin.map(x=>[go(x[2]),esc(x[0])]).concat(top.map(j=>[jl(j.id),(j.start>=ago(7)&&j.start<=today()?'<small>NEW</small>':'')+'<b>'+esc(j.short||j.title)+'</b> <i>'+esc(j.sub||(j.state==='पूरे भारत में'?'केंद्र सरकार':j.state))+'</i> <span>'+num(j.posts)+' पद</span>']));
+ const t=pin.map(x=>[go(x[2]),esc(x[0])]).concat(top.map(j=>[jl(j.id),(j.start>=ago(7)&&j.start<=today()?'<small>NEW</small>':'')+'<b>'+esc(j.short||j.title)+'</b> <i>('+esc(j.sub||(j.state==='पूरे भारत में'?'केंद्र सरकार':j.state))+')</i> <span>'+num(j.posts)+' पद</span>']));
  $('tiles').innerHTML=t.map(([h,a],i)=>`<a href="${esc(h)}"${tgt(h)} style="--a:${C[i].split(',')[0]};--b:${C[i].split(',')[1]}"><div>${a}</div></a>`).join('');
  $('yj').innerHTML=(window.SCHEMES||[]).map(s=>{const u=go('yojana/'+s.id+'.html');return`<a class="yj" href="${esc(u)}"${tgt(u)}><span><b>${esc(s.title)}</b><i>${esc(s.line)}</i></span><em><u>आवेदन करें</u></em></a>`}).join('');
  // कमल योजना 3/4 और बगल में 1/4 (फ़ोन पर नीचे छोटी पट्टी): पहले PROMO के कोचिंग कोड, फिर अपना YouTube और Instagram। हर 5 सेकंड में अगला, पुराना ऊपर से धीरे हटता है ताकि बीच में सफ़ेद न दिखे
