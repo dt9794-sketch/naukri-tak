@@ -14,16 +14,30 @@ def setup():
 if len(sys.argv)<3:sys.exit(__doc__ or 'make.py spec.json out.mp4')
 if os.environ.get('NTV')!='1':
     setup();sys.exit(sp.run([str(VE),__file__,*map(os.path.abspath,sys.argv[1:3])],env={**os.environ,'NTV':'1'}).returncode)
-import numpy as np,soundfile as sf,tempfile
+import numpy as np,soundfile as sf,tempfile,re
 from scipy.signal import butter,sosfilt
 from kokoro_onnx import Kokoro
 D=json.load(open(sys.argv[1]));OUT=sys.argv[2];L=D['lines'];W=pathlib.Path(tempfile.mkdtemp(prefix='ntv'));sr=44100
+# उच्चारण की सुधार सूची: पहले लिखावट, फिर ध्वनि। नया गलत शब्द मिले तो यहीं जोड़ें
+WORD={'आख़िर':'आखिर','प्रमाणपत्र':'प्रमाण पत्र','यू पी ':'यूपी ','तारीख़':'तारीख'}
+SOUND={'ˈaːkʰɪɾˌi':'aːkʰˈɪɾiː','nˈɪjmˌɪt':'nˈɪjəmˌɪt','ɟˈʌnəʋɾi':'ɟˈʌnʋəɾˌi','fˈʌɾʋəɾi':'fˈʌɾʋəɾˌi','r.h':'ɽʰ','r.':'ɽ','fˈɔrm':'fˈɔːɾm','sˈʌnʋɪd':'sˈʌmʋɪd','bˈaːɾəhˌəʋĩ':'bˈaːɾəʋˌiː'}
+GAP,STOP=.55,.4   # पंक्तियों के बीच और एक पंक्ति के दो वाक्यों के बीच का ठहराव (सेकंड)
+def speak(txt):
+    for a,b in WORD.items():txt=txt.replace(a,b)
+    o=[]
+    for z in filter(None,(x.strip() for x in re.split(r'(?<=[।?!])',txt))):
+        p=K.tokenizer.phonemize(z,'hi')
+        for a,b in SOUND.items():p=p.replace(a,b)
+        a,r=K.create(p,voice='hm_psi',speed=1.08,lang='hi',is_phonemes=True);k=np.where(abs(a)>.006)[0];a=a[max(0,k[0]-700):k[-1]+2600].copy();a[-1200:]*=np.linspace(1,0,1200);a[:300]*=np.linspace(0,1,300)
+        o+=[a/abs(a).max()*.9,np.zeros(int(STOP*r))]
+    return np.concatenate(o[:-1]),r
 K=Kokoro(str(C/'k.onnx'),str(C/'k.bin'));S=[];t=.12;A=[]
 AF='aresample=44100:resampler=swr:filter_size=64,highpass=f=70,bass=g=2.5:f=150,equalizer=f=350:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,treble=g=1.5:f=9000,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=140:makeup=1.6,alimiter=limit=0.9'
 for i,l in enumerate(L):
-    a,r=K.create(l['say'],voice='hm_psi',speed=1.08,lang='hi');k=np.where(abs(a)>.01)[0];a=a[max(0,k[0]-500):k[-1]+1500];a[-700:]*=np.linspace(1,0,700)
-    sf.write(W/'a.wav',a/abs(a).max()*.9,r,subtype='FLOAT');sp.run(['ffmpeg','-v','error','-y','-i',str(W/'a.wav'),'-af',AF,str(W/'b.wav')],check=True)
-    a,_=sf.read(W/'b.wav');a=a*.2/np.sqrt((a[abs(a)>.03]**2).mean());S.append(round(t,3));A.append(a);t+=len(a)/sr+.12
+    a,r=speak(l['say'])
+    sf.write(W/'a.wav',a,r,subtype='FLOAT');sp.run(['ffmpeg','-v','error','-y','-i',str(W/'a.wav'),'-af',AF,str(W/'b.wav')],check=True)
+    a,_=sf.read(W/'b.wav');a=a*.2/np.sqrt((a[abs(a)>.03]**2).mean());S.append(round(t,3));A.append(a);t+=len(a)/sr+GAP
+t-=GAP
 print('हर पंक्ति की शुरुआत:',S,'बोल खत्म:',round(t,2),flush=True)
 if t>59.7:sys.exit('बोल 60 सेकंड से लंबे हैं, पंक्तियाँ छोटी करें')
 T=60 if t>=54 else int(np.ceil(t+1));N=sr*T
@@ -33,7 +47,7 @@ V=np.zeros(N);env=np.ones(N);M=np.zeros(N);F=np.zeros(N);G=np.random.default_rng
 def add(b,s,t,g=1):
     i=int(t*sr);n=min(len(s),len(b)-i)
     if n>0:b[i:i+n]+=g*s[:n]
-for s,a in zip(S,A):add(V,a,s);p=int(s*sr);env[max(0,p-1500):p+len(a)]=.3
+for s,a in zip(S,A):add(V,a,s);p=int(s*sr);env[max(0,p-1500):p+len(a)]=.55
 q=lambda d:np.arange(int(d*sr))/sr
 def noise(d,lo,hi,dec):x=q(d);return sosfilt(butter(2,[lo,hi],'bandpass',fs=sr,output='sos'),G.normal(size=len(x)))*np.exp(-x*dec)
 def whoosh(d=.42):
@@ -46,11 +60,18 @@ for b in range(int(T/B)):
     if b%2:add(M,noise(.14,500,2200,28),z,.22)
     for h in(0,.5,.75):x=q(.2);add(M,np.tanh(2*np.sin(2*np.pi*f*x))*np.exp(-x*11),z+h*B,.2)
     x=q(.18);add(M,np.sin(2*np.pi*f*4*[1,1.5,2,1.5][b%4]*x)*np.exp(-x*16),z+B/4,.13)
+# मीठी धुन (घंटी जैसी) और पीछे हल्का सुर
+MEL=[[440,523.25,659.25,523.25,587.33,523.25,440,392],[440,523.25,659.25,783.99,659.25,587.33,523.25,587.33],[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33],[587.33,493.88,392,493.88,587.33,659.25,587.33,493.88]]
+for b in range(int(T/B)*2):
+    z=b*B/2;c=(b//8)%4
+    if b%8==0:
+        for f in[(220,261.63,329.63),(220,261.63,349.23),(261.63,329.63,392),(196,246.94,293.66)][c]:x=q(B*4.2);add(M,(np.sin(2*np.pi*f*x)+.3*np.sin(4*np.pi*f*x))*np.sin(np.pi*np.arange(len(x))/len(x))**.6,z,.085)
+    f=MEL[c][b%8];x=q(.9);add(M,(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np.exp(-x*5)+.15*np.sin(6*np.pi*f*x)*np.exp(-x*9))*np.exp(-x*5)*np.minimum(1,x/.005),z,.3)
 M[-sr//2:]*=np.linspace(1,0,len(M[-sr//2:]));env=np.convolve(np.pad(env,800,'edge'),np.ones(1601)/1601,'valid');wh=whoosh();x=q(.06);ck=(np.sin(2*np.pi*1100*x)+.6*np.sin(2*np.pi*500*x))*np.exp(-x*70)
 for s in S[1:]:add(F,wh,max(0,s-.24),.045)
 for i,l in enumerate(L):
     if l['show']=='home' or l['show'].startswith('link:'):add(F,ck,D['S'][i+1]-.35,.12)
-y=V+M*env*.2+F;y*=.9/abs(y).max();sf.write(W/'m.wav',y,sr)
+y=V+M*env*.17+F;y*=.9/abs(y).max();sf.write(W/'m.wav',y,sr)
 if R.wait():sys.exit('तस्वीरें नहीं बनीं')
 assert len(list(W.glob('f*.jpg')))==T*30
 sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',str(W/'f%04d.jpg'),'-i',str(W/'m.wav'),'-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-b:a','256k','-t',str(T),'-movflags','+faststart',OUT],check=True)
