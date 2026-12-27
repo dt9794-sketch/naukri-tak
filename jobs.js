@@ -3697,11 +3697,6 @@ window.UPDATES = {
    "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"
   ],
   [
-   "राजस्थान CET 12वीं स्तर",
-   "18 दिसंबर 2026",
-   "https://rssb.rajasthan.gov.in/answerkeys"
-  ],
-  [
    "UPSSSC PET 2026: अंतिम",
    "15 दिसंबर 2026",
    "https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="
@@ -3715,6 +3710,11 @@ window.UPDATES = {
    "बिहार BSSC स्टेनोग्राफर",
    "14 दिसंबर 2026",
    "https://bsscqrs.cbrt.co.in/"
+  ],
+  [
+   "UPPSC PCS प्रारंभिक परीक्षा",
+   "12 दिसंबर 2026",
+   "https://uppsc.up.nic.in/CandidatePages/Status/ViewAnswerKey.aspx?ID=5"
   ]
  ]
 };

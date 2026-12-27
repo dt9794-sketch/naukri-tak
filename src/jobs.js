@@ -160,10 +160,10 @@ key:[
 ["UKSSSC हाई कोर्ट जूनियर असिस्टेंट, स्टेनो","22 दिसंबर को जारी, आपत्ति 27 दिसंबर तक","https://sssc.uk.gov.in/"],
 ["DSSSB AE, पटवारी व अन्य: अंतिम","22 दिसंबर 2026","https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice221226.pdf"],
 ["RPSC RAS प्रारंभिक परीक्षा: अंतिम","22 दिसंबर 2026","https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"],
-["राजस्थान CET 12वीं स्तर","18 दिसंबर 2026","https://rssb.rajasthan.gov.in/answerkeys"],
 ["UPSSSC PET 2026: अंतिम","15 दिसंबर 2026","https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="],
 ["SSC CPO सब इंस्पेक्टर पेपर 1","15 दिसंबर 2026","https://ssc.gov.in"],
-["बिहार BSSC स्टेनोग्राफर","14 दिसंबर 2026","https://bsscqrs.cbrt.co.in/"]
+["बिहार BSSC स्टेनोग्राफर","14 दिसंबर 2026","https://bsscqrs.cbrt.co.in/"],
+["UPPSC PCS प्रारंभिक परीक्षा","12 दिसंबर 2026","https://uppsc.up.nic.in/CandidatePages/Status/ViewAnswerKey.aspx?ID=5"]
 ]
 };
 
