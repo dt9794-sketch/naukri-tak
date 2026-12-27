@@ -48,7 +48,7 @@ const page=(p,u,t,d,body,x='')=>fs.writeFileSync(`${out}/${u}`,`<!DOCTYPE html>
 for(const j of JOBS){
  const name=(j.type==='private'?j.org+' ':'')+j.title,t=`${name}${j.posts?` ${num(j.posts)} पद`:''}: योग्यता, अंतिम तिथि | नौकरी तक`,d=`${name}, ${j.org}। ${j.posts?num(j.posts)+' पद। ':''}योग्यता: ${j.qual}।${j.last?' अंतिम तिथि '+dt(j.last)+'।':''}`;
  page('../',`job/${j.id}.html`,t,d,`<a class="back" href="../${seo.top(j)?seo.top(j).u:'index.html#jobs'}">सभी ${T[j.type]} नौकरियाँ</a><div class="top"><div><span class="k ${j.type}">${T[j.type]}</span><h1>${esc(j.title)}</h1><p>${esc(j.org)}</p></div><div class="d" id="left"></div></div>${window.JOBVIEW(j)}
-<script>{const l="${j.last||''}",e=document.getElementById('left');if(l){const n=Math.round((Date.parse(l)-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5);e.className='d '+(n>0?'':'w ')+(n<6?'hot':'');e.innerHTML=n>0?'<b>'+n+'</b>दिन बाकी':n===0?'<b>आज आखिरी दिन</b>':'<b>आवेदन बंद</b>'}}</script>`,seo.jobLd(j))}
+<script>{const l="${j.last||''}",e=document.getElementById('left');if(l){const n=Math.round((Date.parse(l)-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5);e.className='d '+(n>0?'':'w ')+(n<6?'hot':'')+(n===0?' now':'');e.innerHTML=n>0?'<b>'+n+'</b>दिन बाकी':n===0?'<b>आज आखिरी दिन</b>':'<b>आवेदन बंद</b>'}}</script>`,seo.jobLd(j))}
 for(const p of seo.pages)page('',p.u,p.t,p.d,p.b,p.ld);
 fs.mkdirSync(out+'/yojana',{recursive:true});
 const EX=window.EXAMS||[];fs.rmSync(out+'/exam',{recursive:true,force:true});fs.mkdirSync(out+'/exam',{recursive:true});
