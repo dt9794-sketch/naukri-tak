@@ -169,7 +169,7 @@ window.JOBS = [
 window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
 window.SOCIAL = {x:"",instagram:"https://www.instagram.com/naukaritak78",facebook:"",youtube:"https://www.youtube.com/@Naukaritak78"};
-// ऊपर के 8 रंगीन बटन अपने आप बनते हैं: पिछले 30 दिन में निकली चालू सरकारी और संविदा भर्तियाँ, ज़्यादा पद वाली पहले।
+// ऊपर के 8 रंगीन बटन अपने आप बनते हैं (उपयोगकर्ता का नियम, 27-12-2026): 2 सबसे ज़्यादा पद वाली, 2 UP संविदा (ज़्यादा पद और वेतन), 2 UP सरकारी, 2 दूसरे राज्य/केंद्र की सरकारी।
 // लंबे नाम वाली भर्ती में short:"छोटा नाम" लिखें। TILES में केवल वह बड़ी सरकारी भर्ती रखें जिसका फ़ॉर्म अभी नहीं खुला: [नाम, "", लिंक]
 window.TILES = [["रेलवे RRB ग्रुप D (35,600 पद) जल्द","","exam/railway-group-d.html"]];
 // [नाम, जानकारी, लिंक या #job-id]  admit, result, key में 10-10
