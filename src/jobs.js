@@ -169,10 +169,13 @@ window.JOBS = [
 window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
 window.TELEGRAM = "";
 window.SOCIAL = {x:"",instagram:"https://www.instagram.com/naukaritak78",facebook:"",youtube:"https://www.youtube.com/@Naukaritak78"};
-// ऊपर के 8 रंगीन बटन अपने आप बनते हैं (उपयोगकर्ता का नियम, 27-12-2026): 2 केंद्र सरकार की चालू (फ़ॉर्म शुरू हो चुका) सबसे ज़्यादा पद वाली, 2 UP संविदा (ज़्यादा पद और वेतन), 2 UP सरकारी, 2 दूसरे राज्य/केंद्र की सरकारी।
+// ऊपर के 8 रंगीन बटन अपने आप बनते हैं (उपयोगकर्ता का नियम, 27-12-2026): 2 केंद्र सरकार की चालू सबसे ज़्यादा पद वाली, अप्रेंटिस कभी नहीं, 2 UP संविदा (ज़्यादा पद और वेतन), 2 UP सरकारी, 2 दूसरे राज्य/केंद्र की सरकारी।
 // लंबे नाम वाली भर्ती में short:"छोटा नाम" लिखें। TILES में केवल वह बड़ी सरकारी भर्ती रखें जिसका फ़ॉर्म अभी नहीं खुला: [नाम, "", लिंक]
 window.TILES = [];
-// [नाम, जानकारी, लिंक या #job-id]  admit, result, key में 10-10
+// कोचिंग का प्रोमो कोड, CM कमल योजना के बगल में 1/4 जगह: [परीक्षा, कोचिंग का नाम, कोड, https लिंक]
+// केवल वही कोड डालें जो कोचिंग ने उपयोगकर्ता को सच में दिया हो। खाली हो तो बॉक्स नहीं दिखता।
+window.PROMO = [];
+// [नाम, जानकारी, लिंक या #job-id]  admit, result, key में 10-10। तारीख के बढ़ते क्रम में अपने आप लगते हैं (पहली तारीख से)
 window.UPDATES = {
 admit:[
 ["RRB NTPC 12वीं स्तर: परीक्षा शहर की सूचना जारी","परीक्षा 2 से 11 जनवरी 2027","https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html"],
@@ -210,40 +213,40 @@ key:[
 ["SSC CPO सब इंस्पेक्टर पेपर 1","15 दिसंबर 2026","https://ssc.gov.in"],
 ["बिहार BSSC स्टेनोग्राफर","14 दिसंबर 2026","https://bsscqrs.cbrt.co.in/"]
 ],
-// [नाम, जानकारी, सरकारी लिंक, "YYYY-MM-DD" = इस दिन के बाद अपने आप हटे]  तारीख विभाग के नोटिस से मिलाएँ, पक्की न हो तो "संभावित" लिखें
+// [नाम, जानकारी, "info/<id>.html", "YYYY-MM-DD" = इस दिन के बाद अपने आप हटे]  पेज का ब्योरा और सरकारी लिंक src/guides.js में, तारीख दोनों जगह बदलें।  तारीख विभाग के नोटिस से मिलाएँ, पक्की न हो तो "संभावित" लिखें
 admission:[
-["बिहार D.El.Ed 2027: प्रवेश परीक्षा फ़ॉर्म","बढ़ी हुई अंतिम तिथि 31 दिसंबर 2026","https://deledregistration.cbrt.co.in/login","2026-12-31"],
-["UP RTE: निजी स्कूल में मुफ़्त दाख़िला","फ़ॉर्म 1 से 12 जनवरी, लॉटरी 24 जनवरी 2027। दूसरा चरण 1 फ़रवरी से, तीसरा 1 मार्च से","https://rte25.upsdc.gov.in/","2027-03-12"],
-["CUET PG 2027: फ़ॉर्म चालू","अंतिम तिथि 11 जनवरी 2027","https://exams.nta.nic.in/cuet-pg/","2027-01-15"],
-["केंद्रीय विद्यालय (KVS): कक्षा 1 और बालवाटिका","फ़ॉर्म 4 से 23 जनवरी 2027 (संभावित)","https://kvs.gov.in/","2027-01-23"],
-["JEE Main 2027 सत्र 1","एडमिट कार्ड 13 जनवरी, परीक्षा 20 से 28 जनवरी 2027","https://jeemain.nta.nic.in/","2027-01-28"],
-["सैनिक स्कूल AISSEE 2027","परीक्षा 31 जनवरी 2027","https://exams.nta.nic.in/sainik-school-society/","2027-01-31"],
-["CMAT 2027 (MBA प्रवेश)","लेट फ़ीस से फ़ॉर्म 28 दिसंबर तक, परीक्षा 11 फ़रवरी 2027","https://cmat.nta.nic.in/","2027-02-11"],
-["UP पॉलिटेक्निक JEECUP 2027: फ़ॉर्म चालू","अंतिम तिथि 20 अप्रैल 2027","https://jeecup.admissions.nic.in/","2027-04-20"]
+["बिहार D.El.Ed 2027: प्रवेश परीक्षा फ़ॉर्म","बढ़ी हुई अंतिम तिथि 31 दिसंबर 2026","info/bihar-deled-2027.html","2026-12-31"],
+["UP RTE: निजी स्कूल में मुफ़्त दाख़िला","फ़ॉर्म 1 से 12 जनवरी, लॉटरी 24 जनवरी 2027। दूसरा चरण 1 फ़रवरी से, तीसरा 1 मार्च से","info/up-rte-2027.html","2027-03-12"],
+["CUET PG 2027: फ़ॉर्म चालू","अंतिम तिथि 11 जनवरी 2027","info/cuet-pg-2027.html","2027-01-15"],
+["केंद्रीय विद्यालय (KVS): कक्षा 1 और बालवाटिका","फ़ॉर्म 4 से 23 जनवरी 2027 (संभावित)","info/kvs-admission-2027.html","2027-01-23"],
+["JEE Main 2027 सत्र 1","एडमिट कार्ड 13 जनवरी, परीक्षा 20 से 28 जनवरी 2027","info/jee-main-2027-session-1.html","2027-01-28"],
+["सैनिक स्कूल AISSEE 2027","परीक्षा 31 जनवरी 2027","info/aissee-2027.html","2027-01-31"],
+["CMAT 2027 (MBA प्रवेश)","लेट फ़ीस से फ़ॉर्म 28 दिसंबर तक, परीक्षा 11 फ़रवरी 2027","info/cmat-2027.html","2027-02-11"],
+["UP पॉलिटेक्निक JEECUP 2027: फ़ॉर्म चालू","अंतिम तिथि 20 अप्रैल 2027","info/jeecup-2027.html","2027-04-20"]
 ],
 documents:[
-["आधार कार्ड: डाउनलोड, सुधार, स्थिति","UIDAI का पोर्टल","https://myaadhaar.uidai.gov.in/"],
-["PAN कार्ड: नया, सुधार, दोबारा प्रिंट","UTIITSL का पोर्टल","https://www.pan.utiitsl.com/"],
-["UP आय, जाति, निवास प्रमाणपत्र","e-District पोर्टल","https://edistrict.up.gov.in/edistrictup/"],
-["बिहार आय, जाति, निवास प्रमाणपत्र","RTPS पोर्टल","https://serviceonline.bihar.gov.in/"],
-["वोटर कार्ड: नया नाम, सुधार","चुनाव आयोग का पोर्टल","https://voters.eci.gov.in/"],
-["DigiLocker: मार्कशीट और प्रमाणपत्र","भारत सरकार का पोर्टल","https://www.digilocker.gov.in/"],
-["CCC, O लेवल: फ़ॉर्म, एडमिट कार्ड, रिजल्ट","NIELIT का पोर्टल","https://student.nielit.gov.in/"],
-["UP पुलिस OTR: एक बार पंजीकरण","UP पुलिस भर्ती बोर्ड","https://www.upprpb.in/#/auth/landing"],
-["UP खतौनी और भूलेख","राजस्व परिषद का पोर्टल","https://upbhulekh.gov.in/"],
-["बिहार दाखिल ख़ारिज","बिहारभूमि पोर्टल","https://biharbhumi.bihar.gov.in/Biharbhumi/"]
+["आधार कार्ड: डाउनलोड, सुधार, स्थिति","UIDAI का पोर्टल","info/aadhaar-card.html"],
+["PAN कार्ड: नया, सुधार, दोबारा प्रिंट","UTIITSL का पोर्टल","info/pan-card.html"],
+["UP आय, जाति, निवास प्रमाणपत्र","e-District पोर्टल","info/up-aay-jati-niwas.html"],
+["बिहार आय, जाति, निवास प्रमाणपत्र","RTPS पोर्टल","info/bihar-aay-jati-niwas.html"],
+["वोटर कार्ड: नया नाम, सुधार","चुनाव आयोग का पोर्टल","info/voter-card.html"],
+["DigiLocker: मार्कशीट और प्रमाणपत्र","भारत सरकार का पोर्टल","info/digilocker.html"],
+["CCC, O लेवल: फ़ॉर्म, एडमिट कार्ड, रिजल्ट","NIELIT का पोर्टल","info/nielit-ccc-o-level.html"],
+["UP पुलिस OTR: एक बार पंजीकरण","UP पुलिस भर्ती बोर्ड","info/up-police-otr.html"],
+["UP खतौनी और भूलेख","राजस्व परिषद का पोर्टल","info/up-bhulekh.html"],
+["बिहार दाखिल ख़ारिज","बिहारभूमि पोर्टल","info/bihar-dakhil-kharij.html"]
 ],
 syllabus:[
-["UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल","भर्ती बोर्ड का पाठ्यक्रम पेज","https://uppbpb.gov.in/Home/Syllabus"],
-["UPPSC: PCS और दूसरे पद","साइट पर Download Syllabus दबाएँ","https://uppsc.up.nic.in/"],
-["UPSSSC: पद के अनुसार","साइट पर Download Syllabus देखें","https://upsssc.gov.in/"],
-["BPSC: संयुक्त परीक्षा, LDC, न्यायिक सेवा","सूची से परीक्षा चुनें","https://bpsc.bihar.gov.in/syllabus/"],
-["UKSSSC: स्नातक, इंटर और तकनीकी पद","पद के सामने View दबाएँ","https://sssc.uk.gov.in/document-category/syllabus/"],
-["JPSC: सिविल सेवा और दूसरे पद","आयोग का पाठ्यक्रम पेज","https://www.jpsc.gov.in/Syllabus.php"],
-["DSSSB: JE, AE, लीगल असिस्टेंट","टियर 1 और टियर 2","https://dsssb.delhi.gov.in/dsssb/syllabus-combined-examination"],
-["CTET: पेपर 1 और पेपर 2","2026 की सूचना पुस्तिका में","https://ctet.nic.in/information-bulletin/"],
-["CUET PG: विषय के अनुसार","NTA का पाठ्यक्रम पेज","https://exams.nta.nic.in/cuet-pg/syllabus/"],
-["JEE Main: गणित, भौतिकी, रसायन","NTA का 2026 वाला पाठ्यक्रम","https://jeemain.nta.nic.in/document/syllabus-2026/"]
+["UP पुलिस: सिपाही, SI, PAC, फ़ायर, जेल","भर्ती बोर्ड का पाठ्यक्रम पेज","info/up-police-syllabus.html"],
+["UPPSC: PCS और दूसरे पद","पैटर्न, विषय और PDF","info/uppsc-syllabus.html"],
+["UPSSSC: पद के अनुसार","PET का पैटर्न और PDF","info/upsssc-syllabus.html"],
+["BPSC: संयुक्त परीक्षा, LDC, न्यायिक सेवा","विषय और पाठ्यक्रम","info/bpsc-syllabus.html"],
+["UKSSSC: स्नातक, इंटर और तकनीकी पद","विषय और PDF","info/uksssc-syllabus.html"],
+["JPSC: सिविल सेवा और दूसरे पद","आयोग का पाठ्यक्रम पेज","info/jpsc-syllabus.html"],
+["DSSSB: JE, AE, लीगल असिस्टेंट","टियर 1 और टियर 2","info/dsssb-syllabus.html"],
+["CTET: पेपर 1 और पेपर 2","2026 की सूचना पुस्तिका में","info/ctet-syllabus.html"],
+["CUET PG: विषय के अनुसार","NTA का पाठ्यक्रम पेज","info/cuet-pg-syllabus.html"],
+["JEE Main: गणित, भौतिकी, रसायन","NTA का 2026 वाला पाठ्यक्रम","info/jee-main-syllabus.html"]
 ]
 };
 
