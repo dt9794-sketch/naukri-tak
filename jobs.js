@@ -4971,6 +4971,14 @@ window.BOX = [
  "35,600 पद",
  "2027-01-05"
 ];
+window.BUMPER = [
+ "बम्पर भर्ती",
+ "RRB ग्रुप D: 35,600 पद",
+ "Indian Railway | फ़ॉर्म संभावित 5 जनवरी से",
+ "नोटिस देखें",
+ "exam/railway-group-d.html",
+ "2027-01-05"
+];
 window.PROMO = [];
 window.UPDATES = {
  "admit": [
