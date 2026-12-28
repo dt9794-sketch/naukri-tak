@@ -1,33 +1,10 @@
-// वीडियो का प्रस्तुतकर्ता: खुद बनाया चित्र, किसी असली इंसान का चेहरा नहीं। hostSVG() चित्र देता है, hostMove(el,t,खुला,चौड़ा,इशारा) उसे हिलाता है
-function hostSVG(){return `<svg viewBox="0 0 460 560" xmlns="http://www.w3.org/2000/svg"><defs>
-<radialGradient id="sk" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#f3bd8d"/><stop offset=".6" stop-color="#dd9c68"/><stop offset="1" stop-color="#b87343"/></radialGradient>
-<linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9683b"/><stop offset="1" stop-color="#d4935f"/></linearGradient>
-<linearGradient id="su" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f4fb0"/><stop offset=".55" stop-color="#1a2f7c"/><stop offset="1" stop-color="#101d55"/></linearGradient>
-<linearGradient id="sl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b3183"/><stop offset=".5" stop-color="#3a5cc4"/><stop offset="1" stop-color="#16296e"/></linearGradient>
-<linearGradient id="hr" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#4a3428"/><stop offset=".45" stop-color="#221510"/><stop offset="1" stop-color="#120a07"/></linearGradient>
-<linearGradient id="ti" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a2e"/><stop offset="1" stop-color="#d8480a"/></linearGradient>
-<radialGradient id="ir" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#2d170a"/></radialGradient>
-<clipPath id="mc"><path class="mo"/></clipPath><clipPath id="el"><ellipse cx="163" cy="196" rx="21" ry="14"/></clipPath><clipPath id="er"><ellipse cx="243" cy="196" rx="21" ry="14"/></clipPath></defs>
-<g class="bd"><path d="M20 560C22 440 60 402 130 384L203 364L276 384C346 402 384 440 386 560Z" fill="url(#su)"/>
-<path d="M158 372L203 470L248 372L232 352H174Z" fill="#fff"/><path d="M192 402H214L220 418L213 430L224 520L203 548L182 520L193 430L186 418Z" fill="url(#ti)"/>
-<path d="M156 370L120 392L142 432L126 446L200 560H203V470ZM250 370L286 392L264 432L280 446L206 560H203V470Z" fill="#14246a"/><path d="M156 370L120 392L142 432L126 446L200 560M250 370L286 392L264 432L280 446L206 560" fill="none" stroke="#5876dd" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M168 372L203 402L184 424ZM238 372L203 402L222 424Z" fill="#eef2fb" stroke="#cdd6ea" stroke-width="1.5"/></g>
-<path d="M168 300V366Q203 412 238 366V300Z" fill="url(#nk)"/><path d="M168 330Q203 362 238 330V318H168Z" fill="#8d5530" opacity=".45"/>
-<g class="hd"><ellipse cx="103" cy="206" rx="15" ry="26" fill="#cf8c5a"/><ellipse cx="303" cy="206" rx="15" ry="26" fill="#bd7a49"/><path d="M99 196q8 8 3 22M307 196q-8 8-3 22" stroke="#9a5d34" stroke-width="3" fill="none"/>
-<path d="M106 170C104 96 150 74 203 74S302 96 300 170C300 236 292 270 262 306C240 332 222 338 203 338S166 332 144 306C114 270 106 236 106 170Z" fill="url(#sk)"/>
-<path d="M112 238C118 276 130 294 146 310C166 332 184 340 203 340S240 332 260 310C276 294 288 276 294 238C290 268 270 286 250 292C234 268 172 268 156 292C136 286 116 268 112 238Z" fill="#5a3522" opacity=".12"/>
-<ellipse cx="138" cy="246" rx="22" ry="14" fill="#f08a5d" opacity=".28"/><ellipse cx="268" cy="246" rx="22" ry="14" fill="#f08a5d" opacity=".24"/>
-<path d="M100 184C88 96 124 40 206 36C292 32 322 96 306 184C300 172 298 150 290 134C262 138 226 128 200 108C182 128 146 134 118 136C110 150 108 170 100 184Z" fill="url(#hr)"/><path d="M118 134C108 84 150 30 226 34C288 38 318 84 304 140C286 112 244 122 206 92C186 120 142 116 118 134Z" fill="url(#hr)"/><path d="M146 76C172 50 214 44 252 56M134 100C156 76 176 72 196 72M232 78C258 82 276 92 288 108" stroke="#7d5c48" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
-<g class="br"><path d="M136 170Q160 154 186 167" stroke="#23140d" stroke-width="8.5" stroke-linecap="round" fill="none"/><path d="M220 167Q246 154 270 170" stroke="#23140d" stroke-width="8.5" stroke-linecap="round" fill="none"/></g>
-<g class="ey"><ellipse cx="163" cy="196" rx="21" ry="14" fill="#fff"/><ellipse cx="243" cy="196" rx="21" ry="14" fill="#fff"/><g clip-path="url(#el)"><g class="pu"><circle cx="163" cy="195" r="11.5" fill="url(#ir)"/><circle cx="163" cy="195" r="5.5" fill="#0c0503"/><circle cx="167.5" cy="190.5" r="3.6" fill="#fff"/></g></g><g clip-path="url(#er)"><g class="pu"><circle cx="243" cy="195" r="11.5" fill="url(#ir)"/><circle cx="243" cy="195" r="5.5" fill="#0c0503"/><circle cx="247.500" cy="190.5" r="3.6" fill="#fff"/></g></g>
-<path d="M141 194Q162 175 186 194M220 194Q244 175 265 194" stroke="#23140d" stroke-width="4.5" stroke-linecap="round" fill="none"/></g>
-<g class="cl" style="visibility:hidden"><ellipse cx="163" cy="196" rx="22.500" ry="15.5" fill="#dfa06d"/><ellipse cx="243" cy="196" rx="22.500" ry="15.5" fill="#d8965f"/><path d="M141 198Q163 212 186 198M220 198Q243 212 265 198" stroke="#23140d" stroke-width="4.500" stroke-linecap="round" fill="none"/></g>
-<path d="M200 200C196 224 188 238 190 246Q203 258 218 246" stroke="#a5633a" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="200" cy="232" rx="6" ry="13" fill="#ffd9b4" opacity=".4"/>
-<path class="mo" fill="#5b1712"/><g clip-path="url(#mc)"><rect class="tt" x="164" y="264" width="80" height="12" rx="4" fill="#fff"/><ellipse class="tg" cx="203" cy="312" rx="24" ry="13" fill="#e0685f"/></g><path class="mo" fill="none" stroke="#b5523f" stroke-width="4.500" stroke-linejoin="round"/></g>
-<g class="am"><path d="M296 566C296 480 344 436 370 362L408 381C404 450 398 520 390 566Z" fill="url(#sl)"/><path d="M366 368L378 346L414 366L402 390Z" fill="#fff"/>
-<g fill="url(#sk)" stroke="#a5633a" stroke-width="2.500" stroke-linejoin="round"><path d="M380 350C372 330 376 312 388 304L428 268Q438 262 442 271Q444 277 438 283L414 310Q428 312 428 322Q432 330 426 336Q428 346 420 350Q418 364 406 362Z"/><path d="M386 326Q388 306 402 300" fill="none"/><path d="M408 312Q418 318 428 321M408 326Q418 332 426 335M405 340Q413 346 420 349" fill="none"/></g></g></svg>`}
-function hostMove(e,t,o,w,pt){const q=s=>e.querySelector(s),L=30+w*7-o*5,y=276,up=y-5-o*3,dn=y+7+o*27,c=y-7;
-const d=`M${203-L} ${c}Q${203-L*.45} ${up-1} 203 ${up+1}Q${203+L*.45} ${up-1} ${203+L} ${c}Q${203+L*.62} ${dn} 203 ${dn}Q${203-L*.62} ${dn} ${203-L} ${c}Z`;e.querySelectorAll('.mo').forEach(m=>m.setAttribute('d',d));q('.tt').setAttribute('y',up-4);q('.tg').setAttribute('cy',dn+3);
-const b=(t+.6)%3.1<.12||(t+.6)%7.3>7.18;q('.cl').style.visibility=b?'visible':'hidden';q('.ey').style.visibility=b?'hidden':'visible';
-q('.hd').setAttribute('transform',`rotate(${1.8*Math.sin(t*1.7)+1.1*Math.sin(t*4.1)+(pt?2.5:0)} 203 340) translate(0 ${-o*3+1.5*Math.sin(t*2.6)})`);q('.br').setAttribute('transform',`translate(0 ${-4*o-2.500*Math.max(0,Math.sin(t*1.3))})`);q('.bd').setAttribute('transform',`translate(0 ${1.5*Math.sin(t*2.1)})`);
-const px=pt?4*(.5+.5*Math.sin(t*.9)):2*Math.sin(t*.8);e.querySelectorAll('.pu').forEach(p=>p.setAttribute('transform',`translate(${px} 0)`));q('.am').setAttribute('transform',`rotate(${3.5*Math.sin(t*3.2)+3*Math.sin(t*1.4)} 330 500)`)}
+// वीडियो का प्रस्तुतकर्ता: उपयोगकर्ता की दी हुई AI फ़ोटो (काल्पनिक चेहरा), टुकड़े face.py से बने। hostHTML() canvas देता है,
+// hostMove(el,t,खुला,चौड़ा,इशारा) होंठ, पलक और सिर हिलाता है। चलाने से पहले await hostReady ज़रूरी है।
+const FI={},hostReady=Promise.all(Object.entries(FACE).map(async([k,v])=>{const i=new Image;i.src=v;await i.decode();FI[k]=i})),FB=document.createElement('canvas');FB.width=756;FB.height=1190;
+const LV=[0,.12,.25,.4,.55,.7,.85,1,1.06,1.12];
+function hostHTML(){return '<canvas width="756" height="1190"></canvas>'}
+function hostMove(e,t,o,w,pt){if(!FI.base)return;const b=FB.getContext('2d'),s=Math.min(1.12,o*1.2);let k=0;LV.forEach((v,i)=>{if(Math.abs(v-s)<Math.abs(LV[k]-s))k=i});const r=w<.33?0:w<.7?1:2;
+b.clearRect(0,0,756,1190);b.drawImage(FI.base,0,0);b.clearRect(226,486,304,254);b.drawImage(FI.mouth,k*304,r*254,304,254,226,486,304,254);
+const q=(t+.6)%3.4,c=q<.05||q>.13&&q<.19?0:q<.13?1:-1;if(c>=0)b.drawImage(FI.eyes,c*232,0,232,64,262,378,232,64);
+const g=e.querySelector('canvas').getContext('2d'),A=9*Math.sin(t*1.25)+5*Math.sin(t*2.9)+(pt?7:0),N=3*Math.sin(t*2.3)+4*o,Z=1.5*Math.sin(t*1.9);g.clearRect(0,0,756,1190);
+for(let y=0;y<1190;y+=2){let u=Math.max(0,Math.min(1,(780-y)/560));u=u*u*(3-2*u);g.drawImage(FB,0,y,756,2,A*u,y+N*u+Z,756,2.6)}}
