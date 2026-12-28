@@ -4895,9 +4895,9 @@ window.UPDATES = {
  ],
  "result": [
   [
-   "UPSSSC खेल निदेशालय: मुख्य परीक्षा की सूची",
-   "23 दिसंबर 2026, 1,192 अभ्यर्थी",
-   "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyYdxeZZ+EQY1CIY14vO+GmKpKIsk2dNCY="
+   "UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक",
+   "28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं",
+   "https://upsssc.gov.in/AllNotifications.aspx"
   ],
   [
    "SSC GD कांस्टेबल PET/PST रिजल्ट",
@@ -4905,14 +4905,14 @@ window.UPDATES = {
    "https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"
   ],
   [
-   "MP पुलिस ASI और हेड कांस्टेबल (कंप्यूटर) अंतिम परिणाम",
-   "23 दिसंबर 2026",
-   "https://esb.mp.gov.in/results/results_n.htm"
+   "UPSSSC कनिष्ठ सहायक (12-परीक्षा/2024): टाइपिंग परीक्षा का रिजल्ट",
+   "28 दिसंबर 2026",
+   "https://upsssc.gov.in/AllNotifications.aspx"
   ],
   [
-   "UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी: मुख्य परीक्षा की सूची",
-   "23 दिसंबर 2026",
-   "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyocdG0O8S2I56z/TwgfBquhltQ9wEdUEY="
+   "UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी, खेल निदेशालय: मुख्य परीक्षा की सूची",
+   "23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं",
+   "https://upsssc.gov.in/ResultsDire.aspx"
   ],
   [
    "UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट",
@@ -4982,9 +4982,9 @@ window.UPDATES = {
    "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"
   ],
   [
-   "UPSSSC PET 2026: अंतिम",
-   "15 दिसंबर 2026",
-   "https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="
+   "UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक",
+   "24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक",
+   "https://upsssc.gov.in/AllNotifications.aspx"
   ],
   [
    "सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट",

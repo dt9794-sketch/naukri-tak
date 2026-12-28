@@ -206,10 +206,10 @@ admit:[
 ["RRB आइसोलेटेड कैटेगरी","परीक्षा 11 और 12 जनवरी 2027","https://rrb.indianrailways.gov.in/"]
 ],
 result:[
-["UPSSSC खेल निदेशालय: मुख्य परीक्षा की सूची","23 दिसंबर 2026, 1,192 अभ्यर्थी","https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyYdxeZZ+EQY1CIY14vO+GmKpKIsk2dNCY="],
+["UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक","28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं","https://upsssc.gov.in/AllNotifications.aspx"],
 ["SSC GD कांस्टेबल PET/PST रिजल्ट","24 दिसंबर 2026","https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"],
-["MP पुलिस ASI और हेड कांस्टेबल (कंप्यूटर) अंतिम परिणाम","23 दिसंबर 2026","https://esb.mp.gov.in/results/results_n.htm"],
-["UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी: मुख्य परीक्षा की सूची","23 दिसंबर 2026","https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyocdG0O8S2I56z/TwgfBquhltQ9wEdUEY="],
+["UPSSSC कनिष्ठ सहायक (12-परीक्षा/2024): टाइपिंग परीक्षा का रिजल्ट","28 दिसंबर 2026","https://upsssc.gov.in/AllNotifications.aspx"],
+["UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी, खेल निदेशालय: मुख्य परीक्षा की सूची","23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं","https://upsssc.gov.in/ResultsDire.aspx"],
 ["UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट","22 दिसंबर 2026, 1,852 सफल","https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo="],
 ["UPSSSC JE (कृषि), सीनियर इंस्ट्रक्टर: मुख्य परीक्षा की सूची","17 दिसंबर 2026","https://upsssc.gov.in/ResultsDire.aspx"],
 ["RRB JE CBT 1 रिजल्ट (CEN 04/2026)","21 दिसंबर 2026, स्कोर कार्ड 5 जनवरी तक","https://rrb.indianrailways.gov.in/"],
@@ -225,7 +225,7 @@ key:[
 ["UGC NET दिसंबर 2026","27 दिसंबर 2026","https://ugcnet.nta.nic.in/"],
 ["DSSSB AE, पटवारी व अन्य: अंतिम","22 दिसंबर 2026","https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/notice221226.pdf"],
 ["RPSC RAS प्रारंभिक परीक्षा: अंतिम","22 दिसंबर 2026","https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"],
-["UPSSSC PET 2026: अंतिम","15 दिसंबर 2026","https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="],
+["UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक","24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक","https://upsssc.gov.in/AllNotifications.aspx"],
 ["सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट","28 दिसंबर को जारी, आपत्ति 29 दिसंबर रात 11:55 तक","https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html"],
 ["हरियाणा HTET 2026","28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक","https://bseh.org.in/"]
 ],
