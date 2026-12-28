@@ -1,4 +1,4 @@
-// नई सरकारी भर्ती की सूचना (OneSignal)। अपडेट लाइव होने के बाद:
+// नई सरकारी भर्ती और रिजल्ट की सूचना (OneSignal)। अपडेट लाइव होने के बाद:
 //   node src/notify.js         सिर्फ़ दिखाता है कि क्या जाएगा
 //   node src/notify.js --send  भेजता है और src/notified.json में लिखता है (फिर commit करें)
 //   node src/notify.js --test <subscription id>  जाँच सूचना केवल उसी फ़ोन पर
@@ -11,6 +11,9 @@ const live=window.JOBS.filter(j=>j.type==='sarkari'&&(S.includes(j.state)||j.ken
 const M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],E={10:'10वीं पास',12:'12वीं पास',iti:'ITI/डिप्लोमा',grad:'स्नातक',pg:'स्नातकोत्तर'};
 if(arg==='--test'&&!process.argv[3])throw Error('subscription id दें');
 if(arg==='--seed'){fs.writeFileSync(F,JSON.stringify(window.JOBS.map(j=>j.id),null,1)+'\n');console.log('पुरानी भर्तियाँ दर्ज');process.exit()}
+if(arg==='--result'){const x=(window.EXAMS||[]).find(e=>e.id===process.argv[3]&&e.kind==='रिजल्ट'),k='result:'+(x&&x.id);if(!x)throw Error('EXAMS में रिजल्ट का पेज नहीं है');if(done.includes(k)){console.log('यह सूचना पहले जा चुकी है');process.exit()}
+ const u=`https://naukritak.online/exam/${x.id}.html`,q={app_id:'6203f668-5a03-4290-9e3c-e94bef6f239d',target_channel:'push',included_segments:['Total Users'],headings:{en:'रिजल्ट आ गया: '+x.title},contents:{en:x.when+' | देखने के लिए दबाएँ'},web_url:u,ttl:172800};console.log(q.headings.en+'\n'+q.contents.en+'\n'+u);
+ if(process.argv[4]==='--send'){const r=JSON.parse(execFileSync('curl',['-sS','-m','40','https://api.onesignal.com/notifications','-H','Content-Type: application/json','-H','Authorization: Key placeholder','--data-binary','@-'],{input:JSON.stringify(q)}));console.log(JSON.stringify(r));if(!r.id)process.exit(1);fs.writeFileSync(F,JSON.stringify([...done,k],null,1)+'\n')}process.exit()}
 const test=arg==='--test',N=test?live.slice(0,1):live.filter(j=>!done.includes(j.id));if(!N.length){console.log('कोई नई भर्ती नहीं, सूचना नहीं जाएगी');process.exit()}
 const j=N[0],title=(ap(j)?'नई अप्रेंटिस ट्रेनिंग: ':'नई सरकारी भर्ती: ')+(j.short||j.title),body=[j.posts&&(+j.posts).toLocaleString('en-IN')+' पद',(e=>e[0]=='10'&&e[1]=='iti'?'10वीं और ITI':E[e[0]])(j.edu||[]),j.last&&'अंतिम तिथि '+(+j.last.slice(8))+' '+M[j.last.slice(5,7)-1]].filter(Boolean).join(' | ')+(N.length>1?`\nऔर ${N.length-1} नई भर्तियाँ`:'');
 const url=`https://naukritak.online/job/${j.id}.html`;console.log(title+'\n'+body+'\n'+url+'\nसूची: '+N.map(x=>x.id).join(', '));

@@ -4838,7 +4838,20 @@ window.SCHEMES = [
   ]
  }
 ];
-window.TILES = [];
+window.TILES = [
+ [
+  "कनिष्ठ सहायक रिजल्ट",
+  "UPSSSC टाइपिंग",
+  "exam/upsssc-junior-assistant-result.html",
+  "28 दिसंबर"
+ ],
+ [
+  "SSC GD रिजल्ट",
+  "PET/PST",
+  "exam/ssc-gd-pet-pst-result.html",
+  "24 दिसंबर"
+ ]
+];
 window.PROMO = [];
 window.UPDATES = {
  "admit": [
@@ -4895,6 +4908,11 @@ window.UPDATES = {
  ],
  "result": [
   [
+   "UPSSSC कनिष्ठ सहायक: टाइपिंग परीक्षा का रिजल्ट",
+   "28 दिसंबर 2026 को जारी",
+   "https://upsssc.gov.in/AllNotifications.aspx"
+  ],
+  [
    "UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक",
    "28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं",
    "https://upsssc.gov.in/AllNotifications.aspx"
@@ -4903,11 +4921,6 @@ window.UPDATES = {
    "SSC GD कांस्टेबल PET/PST रिजल्ट",
    "24 दिसंबर 2026",
    "https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"
-  ],
-  [
-   "UPSSSC कनिष्ठ सहायक (12-परीक्षा/2024): टाइपिंग परीक्षा का रिजल्ट",
-   "28 दिसंबर 2026",
-   "https://upsssc.gov.in/AllNotifications.aspx"
   ],
   [
    "UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी, खेल निदेशालय: मुख्य परीक्षा की सूची",
@@ -5153,6 +5166,20 @@ window.UPDATES = {
  ]
 };
 window.EXAMS = [
+ {
+  "id": "upsssc-junior-assistant-result",
+  "title": "UPSSSC कनिष्ठ सहायक टाइपिंग परीक्षा रिजल्ट",
+  "org": "उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग (UPSSSC)",
+  "kind": "रिजल्ट",
+  "when": "28 दिसंबर 2026 को जारी"
+ },
+ {
+  "id": "ssc-gd-pet-pst-result",
+  "title": "SSC GD कांस्टेबल PET/PST रिजल्ट 2026",
+  "org": "कर्मचारी चयन आयोग (SSC)",
+  "kind": "रिजल्ट",
+  "when": "24 दिसंबर 2026 को जारी"
+ },
  {
   "id": "railway-group-d",
   "title": "रेलवे ग्रुप D भर्ती (35,600 पद)",
