@@ -44,8 +44,8 @@
    "say": "तो आज ही जुड़िए, नौकरी तक से।"
   }
  ],
- "gap": 0.6,
- "speed": 0.92,
+ "gap": 0.4,
+ "speed": 1.08,
  "theme": "soft",
  "voice": "hf_alpha",
  "chips": [
