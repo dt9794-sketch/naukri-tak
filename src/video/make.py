@@ -30,7 +30,7 @@ def speak(txt):
     for z in filter(None,(x.strip() for x in re.split(r'(?<=[।?!])',txt))):
         p=ud.normalize('NFD',K.tokenizer.phonemize(z,'hi'))
         for a,b in SOUND.items():p=p.replace(a,b)
-        a,r=K.create(p,voice='hm_psi',speed=1.08,lang='hi',is_phonemes=True);k=np.where(abs(a)>.006)[0];a=a[max(0,k[0]-700):k[-1]+2600].copy();a[-1200:]*=np.linspace(1,0,1200);a[:300]*=np.linspace(0,1,300)
+        a,r=K.create(p,voice=os.environ.get('NTVOICE') or D.get('voice','hm_psi'),speed=D.get('speed',1.08),lang='hi',is_phonemes=True);k=np.where(abs(a)>.006)[0];a=a[max(0,k[0]-700):k[-1]+2600].copy();a[-1200:]*=np.linspace(1,0,1200);a[:300]*=np.linspace(0,1,300)
         o+=[a/abs(a).max()*.9,np.zeros(int(STOP*r))]
     return np.concatenate(o[:-1]),r
 K=Kokoro(str(C/'k.onnx'),str(C/'k.bin'));S=[];t=.12;A=[];GAP=D.get('gap',GAP)
