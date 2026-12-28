@@ -244,6 +244,8 @@ $('jf').onsubmit=async e=>{e.preventDefault();const v=vals(),id=editing||'j'+Dat
  const old=all().find(j=>j.id===id)||{};v.posts=v.posts?+v.posts:null;if(old.time&&old.last===v.last)v.time=old.time;for(const k of['src','mode','dates'])if(old[k])v[k]=old[k];
  $('fsave').disabled=true;$('fm').textContent='सहेज रहे हैं…';
  try{await db.doc('jobs/'+id).set(v);$('dlg').close();location.hash='job-'+id}catch{$('fm').textContent='सहेजा नहीं जा सका। इंटरनेट देखकर फिर दबाएँ।'}$('fsave').disabled=false};
+// लाइव साइट के मेन्यू में असली पेजों के पते हैं (Google के sitelinks के लिए, build.js); होम पर दबाने से पहले की तरह उसी हिस्से पर जाता है
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a[data-h]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const h='#'+a.dataset.h;if(location.hash===h)route();else location.hash=h});
 addEventListener('hashchange',route);route();
 const re=()=>{draw();if(!$('detail').hidden)detail(location.hash.slice(5))};
 const hot=window.claude?.hot;hot?.snapshot(()=>({q:$('q').value,w:$('wd').open?[$('w-url').value,$('t-url').value]:null,f:$('dlg').open?vals():null,id:editing}));

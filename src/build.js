@@ -39,6 +39,8 @@ const icon='<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" 
 const meta=(t,d,u)=>`<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website"><meta property="og:site_name" content="नौकरी तक"><meta property="og:locale" content="hi_IN"><meta property="og:image" content="${SITE}/icon-512.png">${SITE?`<link rel="canonical" href="${SITE}/${u}"><meta property="og:url" content="${SITE}/${u}">`:''}${icon}`;
 // सूचना का बटन (src/app/bell.js), उपयोगकर्ता की इजाज़त से 28-12-2026 को। केवल लाइव साइट में, artifact में नहीं
 const BELL='<div class="bl" hidden data-nosnippet><button id="bell" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span></span></button><p id="bellm" role="status"></p></div><script src="/bell.js" defer></script>';
+// मेन्यू के असली पेज: Google पेजों की बनावट इन्हीं लिंक से समझता है
+const NAV={updates:'admit-card.html',result:'result.html',key:'answer-key.html',sarkari:'sarkari-naukri.html',samvida:'samvida-naukri.html',tenth:'10th-pass-naukri.html'};
 // होम पेज
 // शीर्षक और विवरण के शब्द उपयोगकर्ता ने 27-12-2026 को चुने
 const LV=JOBS.filter(j=>!j.last||j.last>=today);
@@ -47,6 +49,7 @@ h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी
 swap('href="https://naukritak.online/yojana/','href="yojana/');swap("'#job-'+id","'job/'+id+'.html'");
 for(const k of['sarkari','samvida','tenth'])swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>(k==='tenth'?window.TENTH(j):j.type===k&&!window.TENTH(j))&&(!j.last||j.last>=today)).sort(seo.near).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
 for(const k in UPDATES)swap(`<ul id="u-${k}"></ul>`,`<ul id="u-${k}">${UPDATES[k].filter(x=>!x[3]||x[3]>=today).map(([a,b,u])=>`<li><a href="${esc(u.replace(/^#job-(.+)/,'job/$1.html'))}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>`);
+for(const[k,u]of Object.entries(NAV))swap(`<a href="#${k}">`,`<a href="${u}" data-h="${k}">`);
 swap('<div data-nosnippet class="boxes in">',BELL+'<div data-nosnippet class="boxes in">');swap('<section class="ab in">',seo.home+'<section class="ab in">');
 swap('<footer id="ft"></footer>',`<footer id="ft">${window.FOOTER('')}</footer>`);swap('https://naukritak.online/contact.html','contact.html');
 swap('<head>','<head>'+GA);fs.writeFileSync(out+'/index.html',h);fs.writeFileSync(out+'/jobs.js','// src/build.js से बनी फ़ाइल, सीधे न बदलें\n'+['CHECKED','JOBS','WHATSAPP','TELEGRAM','SOCIAL','SCHEMES','TILES','BOX','BUMPER','PROMO','UPDATES','EXAMS'].map(k=>`window.${k} = ${JSON.stringify(k==='EXAMS'?(window.EXAMS||[]).map(({id,title,org,kind,when,start,last})=>({id,title,org,kind,when,start,last})):window[k]??'',(n,v)=>n==='src'?undefined:v,1)};\n`).join(''));for(const f of['logo.svg','view.js'])fs.copyFileSync(__dirname+'/'+f,out+'/'+f);fs.writeFileSync(out+'/style.css',css);
