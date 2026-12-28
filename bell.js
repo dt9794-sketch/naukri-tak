@@ -1,10 +1,10 @@
 // "नई भर्ती की सूचना" का बटन। OneSignal की फ़ाइल तभी खुलती है जब व्यक्ति बटन दबाए या पहले से जुड़ा हो
 (()=>{const b=document.getElementById('bell'),m=document.getElementById('bellm');if(!b)return;
 const K='nt-bell',get=()=>{try{return localStorage.getItem(K)}catch(e){}},set=v=>{try{v?localStorage.setItem(K,1):localStorage.removeItem(K)}catch(e){}};
-const say=t=>{m.textContent=t||''},ui=on=>{b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'सूचना चालू है (बंद करें)':'नई सरकारी भर्ती की सूचना पाएँ'};
+const say=t=>{m.textContent=t||''},ui=on=>{b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'सूचना चालू है (बंद करें)':'भर्ती और रिजल्ट की सूचना पाएँ'};
 const can='Notification'in window&&'serviceWorker'in navigator&&'PushManager'in window;let P;
 const load=()=>P=P||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.onerror=()=>{P=null;no(Error('load'))};
- (window.OneSignalDeferred=window.OneSignalDeferred||[]).push(async O=>{try{await O.init({appId:'6203f668-5a03-4290-9e3c-e94bef6f239d',safari_web_id:'web.onesignal.auto.61cc1b76-79db-483e-a0b9-263210abb193',serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},welcomeNotification:{title:'नौकरी तक',message:'सूचना चालू हो गई। नई सरकारी भर्ती आते ही आपको ख़बर मिलेगी।'}});ok(O)}catch(e){P=null;no(e)}});document.head.append(s)});
+ (window.OneSignalDeferred=window.OneSignalDeferred||[]).push(async O=>{try{await O.init({appId:'6203f668-5a03-4290-9e3c-e94bef6f239d',safari_web_id:'web.onesignal.auto.61cc1b76-79db-483e-a0b9-263210abb193',serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},welcomeNotification:{title:'नौकरी तक',message:'सूचना चालू हो गई। नई सरकारी भर्ती या बड़ा रिजल्ट आते ही आपको ख़बर मिलेगी।'}});ok(O)}catch(e){P=null;no(e)}});document.head.append(s)});
 const lim=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('time')),30000))]);
 const on=()=>can&&Notification.permission==='granted'&&!!get();ui(on());
 // जुड़ने के बाद बटन हट जाता है (उपयोगकर्ता, 28-12-2026); बंद करने का बटन केवल गोपनीयता पेज पर (data-keep)
