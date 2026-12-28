@@ -4895,9 +4895,9 @@ window.UPDATES = {
  ],
  "result": [
   [
-   "UIIC AO मुख्य परीक्षा रिजल्ट: इंटरव्यू की सूची",
-   "25 दिसंबर 2026",
-   "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/List%20of%20candidates%20shortlisted%20for%20Interview%20AO%202026.pdf"
+   "UPSSSC खेल निदेशालय: मुख्य परीक्षा की सूची",
+   "23 दिसंबर 2026, 1,192 अभ्यर्थी",
+   "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyYdxeZZ+EQY1CIY14vO+GmKpKIsk2dNCY="
   ],
   [
    "SSC GD कांस्टेबल PET/PST रिजल्ट",
@@ -4915,14 +4915,14 @@ window.UPDATES = {
    "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyocdG0O8S2I56z/TwgfBquhltQ9wEdUEY="
   ],
   [
-   "RPSC RAS प्रारंभिक परीक्षा रिजल्ट",
-   "21 दिसंबर 2026",
-   "https://rpsc.rajasthan.gov.in/Static/Result/A17B4A5C196C4398B7AF55B72032616D.pdf"
+   "UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट",
+   "22 दिसंबर 2026, 1,852 सफल",
+   "https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo="
   ],
   [
-   "दिल्ली पुलिस कांस्टेबल अंतिम परिणाम",
-   "21 दिसंबर 2026",
-   "https://ssc.gov.in/home/notice-board"
+   "UPSSSC JE (कृषि), सीनियर इंस्ट्रक्टर: मुख्य परीक्षा की सूची",
+   "17 दिसंबर 2026",
+   "https://upsssc.gov.in/ResultsDire.aspx"
   ],
   [
    "RRB JE CBT 1 रिजल्ट (CEN 04/2026)",
@@ -4935,9 +4935,9 @@ window.UPDATES = {
    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf"
   ],
   [
-   "AIIMS CRE ग्रुप B और C रिजल्ट",
-   "21 दिसंबर 2026",
-   "https://www.aiimsexams.ac.in/landingpage/result"
+   "UPSSSC लेखपाल अंतिम परिणाम (02-परीक्षा/2025)",
+   "17 दिसंबर 2026, 7,890 चयनित",
+   "https://upsssc.gov.in/ViewPdf.aspx?VhtpomIDgByWC47UUrRc+1WdaXeFT0UZngdaHVxaiW8="
   ],
   [
    "RRB टेक्नीशियन ग्रेड 1 सिग्नल रिजल्ट (CEN 02/2026)",
