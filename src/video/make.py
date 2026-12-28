@@ -67,7 +67,8 @@ def whoosh(d=.42):
     for i in range(0,n-1024,512):c=180*(4**np.sin(np.pi*i/n*.9));o[i:i+1024]+=np.fft.irfft(np.fft.rfft(x[i:i+1024]*w)*np.exp(-((np.log2((f+1)/c))/.5)**2))
     o*=np.sin(np.pi*np.arange(n)/n)**1.5;return o/abs(o).max()
 x=q(.26);kick=np.sin(2*np.pi*(48*x+9*(1-np.exp(-x*32))))*np.exp(-x*13);B=60/108;ns=[110,110,130.81,98]
-for b in range(int(T/B)):
+SOFT=D.get('theme')=='soft'
+for b in range(0 if SOFT else int(T/B)):
     z=b*B;f=ns[(b//4)%4];add(M,kick,z,.9);add(M,noise(.04,3000,6000,90),z+B/2,.06)
     if b%2:add(M,noise(.14,500,2200,28),z,.22)
     for h in(0,.5,.75):x=q(.2);add(M,np.tanh(2*np.sin(2*np.pi*f*x))*np.exp(-x*11),z+h*B,.2)
@@ -80,7 +81,7 @@ for b in range(int(T/B)*2):
         for f in[(220,261.63,329.63),(220,261.63,349.23),(261.63,329.63,392),(196,246.94,293.66)][c]:x=q(B*4.2);add(M,(np.sin(2*np.pi*f*x)+.3*np.sin(4*np.pi*f*x))*np.sin(np.pi*np.arange(len(x))/len(x))**.6,z,.085)
     f=MEL[c][b%8];x=q(.9);add(M,(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np.exp(-x*5)+.15*np.sin(6*np.pi*f*x)*np.exp(-x*9))*np.exp(-x*5)*np.minimum(1,x/.005),z,.3)
 M[-sr//2:]*=np.linspace(1,0,len(M[-sr//2:]));env=np.convolve(np.pad(env,800,'edge'),np.ones(1601)/1601,'valid');wh=whoosh();x=q(.06);ck=(np.sin(2*np.pi*1100*x)+.6*np.sin(2*np.pi*500*x))*np.exp(-x*70)
-for s in S[1:]:add(F,wh,max(0,s-.24),.045)
+for s in S[1:]:add(F,wh,max(0,s-.24),.015 if SOFT else .045)
 for i,l in enumerate(L):
     if l['show'] in('home','bell','allow') or l['show'].startswith('link:'):add(F,ck,D['S'][i+1]-.35,.12)
 for s,l in zip(S,L):
