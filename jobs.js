@@ -4964,6 +4964,13 @@ window.TILES = [
   "2026-12-28"
  ]
 ];
+window.BOX = [
+ "रेलवे ग्रुप D",
+ "संभावित 5 जनवरी से",
+ "exam/railway-group-d.html",
+ "35,600 पद",
+ "2027-01-05"
+];
 window.PROMO = [];
 window.UPDATES = {
  "admit": [
