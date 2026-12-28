@@ -47,7 +47,7 @@
  "gap": 0.4,
  "speed": 1.08,
  "theme": "soft",
- "voice": "hf_alpha",
+ "voice": "hf_alpha+hf_beta",
  "chips": [
   "पुलिस",
   "रेलवे",
