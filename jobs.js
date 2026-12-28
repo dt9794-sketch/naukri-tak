@@ -3,6 +3,102 @@ window.CHECKED = "2026-12-28";
 window.JOBS = [
  {
   "type": "sarkari",
+  "state": "असम",
+  "basis": "नियमित",
+  "id": "csir-neist-technician-2027",
+  "kendra": 1,
+  "josh": "प्रयोगशाला की हर खोज के पीछे किसी कारीगर का सधा हुआ हाथ होता है।",
+  "short": "CSIR NEIST टेक्नीशियन",
+  "sub": "CSIR, असम",
+  "title": "CSIR NEIST जोरहाट टेक्नीशियन (17 ट्रेड)",
+  "org": "CSIR उत्तर पूर्व विज्ञान एवं प्रौद्योगिकी संस्थान (NEIST), जोरहाट",
+  "posts": 43,
+  "edu": [
+   "10",
+   "iti"
+  ],
+  "qual": "विज्ञान विषयों के साथ 10वीं में कम से कम 55% अंक और संबंधित ट्रेड में ITI। ITI की जगह ट्रेड में 2 साल की अप्रेंटिस ट्रेनिंग या सरकारी संस्था में 3 साल का अनुभव भी मान्य",
+  "start": "2026-12-28",
+  "last": "2027-01-26",
+  "time": "शाम 5 बजे तक",
+  "age": "28 वर्ष तक (26 जनवरी 2027 को)",
+  "fee": "सामान्य/OBC/EWS ₹500, SC/ST/महिला/दिव्यांग/पूर्व सैनिक शुल्क नहीं",
+  "pay": "लेवल 2, भत्तों के साथ लगभग ₹36,710 प्रति माह",
+  "note": "विज्ञापन 07/2026-REC। ट्रेड में कंप्यूटर ऑपरेटर (COPA), इलेक्ट्रीशियन, फ़िटर, वेल्डर, प्लंबिंग, इलेक्ट्रॉनिक्स और दूसरे शामिल हैं। हर ट्रेड के पद अलग हैं, विज्ञापन में देखें।",
+  "url": "https://www.neist.res.in",
+  "pdf": "https://www.neist.res.in/public/storage/documents/1798454264_TE_Advertisement_Full_Final.pdf",
+  "cat": {
+   "p": {
+    "UR": 19,
+    "EWS": 6,
+    "OBC": 9,
+    "SC": 3,
+    "ST": 6
+   },
+   "f": {
+    "UR": 500,
+    "EWS": 500,
+    "OBC": 500,
+    "SC": 0,
+    "ST": 0,
+    "W": 0,
+    "PH": 0,
+    "EX": 0
+   },
+   "a": {
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
+ },
+ {
+  "type": "sarkari",
+  "state": "गुजरात",
+  "basis": "अप्रेंटिस ट्रेनिंग",
+  "id": "iocl-gujarat-refinery-apprentice",
+  "josh": "मशीन की भाषा किताब से कम, उसके पास खड़े होकर ज़्यादा समझ आती है।",
+  "short": "IOCL गुजरात अप्रेंटिस",
+  "sub": "इंडियन ऑयल",
+  "title": "IOCL गुजरात रिफ़ाइनरी अप्रेंटिस",
+  "org": "इंडियन ऑयल, गुजरात रिफ़ाइनरी, वडोदरा",
+  "posts": 252,
+  "edu": [
+   "12",
+   "iti",
+   "grad"
+  ],
+  "qual": "ट्रेड के अनुसार 12वीं, ITI फ़िटर, इंजीनियरिंग डिप्लोमा, B.Sc, B.A. या B.Com। 12वीं, डिग्री और डिप्लोमा में कम से कम 50% अंक (SC/ST/दिव्यांग 45%)",
+  "start": "2026-12-28",
+  "last": "2027-01-11",
+  "time": "रात 11 बजे तक",
+  "age": "18 से 24 वर्ष (30 नवंबर 2026 को)",
+  "pay": "अप्रेंटिस क़ानून के अनुसार वज़ीफ़ा",
+  "dates": [
+   [
+    "दस्तावेज़ जाँच की सूची (संभावित)",
+    "18 जनवरी 2027"
+   ],
+   [
+    "दस्तावेज़ जाँच (संभावित)",
+    "25 से 29 जनवरी 2027"
+   ]
+  ],
+  "note": "विज्ञापन JR/02/2026-27। यह ट्रेनिंग है, पक्की नौकरी नहीं। पहले NAPS या NATS पोर्टल पर आवेदन, फिर विज्ञापन में दिया ऑनलाइन फ़ॉर्म भी भरना है। केवल एक ट्रेड के लिए आवेदन करें।",
+  "url": "https://www.iocl.com",
+  "pdf": "https://iocl.com/admin/img/Apprenticeships/Files/1121f9ee26b04c3f8504ea9c9d8bf136.pdf",
+  "cat": {
+   "a": {
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5,
+    "PH": 10
+   }
+  }
+ },
+ {
+  "type": "sarkari",
   "state": "पूरे भारत में",
   "basis": "नियमित",
   "id": "ntpc-assistant-officer-2027",
@@ -4762,9 +4858,9 @@ window.UPDATES = {
    "https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html"
   ],
   [
-   "CISF ASI पैरामेडिकल: एडमिट कार्ड",
-   "23 दिसंबर को जारी",
-   "https://cisfrectt.cisf.gov.in/"
+   "UP प्रिंसिपल, हेड मास्टर (UPESSC): परीक्षा शहर की सूचना",
+   "परीक्षा 7 जनवरी 2027, एडमिट कार्ड 4 जनवरी से",
+   "https://apply.upessc.org/login"
   ],
   [
    "UPSC प्रिंसिपल, वाइस प्रिंसिपल: एडमिट कार्ड",
@@ -4787,9 +4883,9 @@ window.UPDATES = {
    "https://ukmssb.org/wp-content/uploads/2026/12/DV-letter-24-Dec-2026.pdf"
   ],
   [
-   "BPSC जिला खेल पदाधिकारी: इंटरव्यू कार्यक्रम",
-   "इंटरव्यू 6 से 8 जनवरी 2027",
-   "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Interview-Program-District-Sports-Officer-902025_BPSC-20261223-tswqag.pdf"
+   "छत्तीसगढ़ वनरक्षक (फ़ॉरेस्ट गार्ड): एडमिट कार्ड",
+   "परीक्षा 3 जनवरी 2027, रायपुर",
+   "https://cgssb.cgstate.gov.in"
   ],
   [
    "RRB आइसोलेटेड कैटेगरी",
@@ -4844,8 +4940,8 @@ window.UPDATES = {
    "https://www.aiimsexams.ac.in/landingpage/result"
   ],
   [
-   "RRB NTPC स्नातक स्तर अंतिम परिणाम",
-   "18 दिसंबर 2026",
+   "RRB टेक्नीशियन ग्रेड 1 सिग्नल रिजल्ट (CEN 02/2026)",
+   "28 दिसंबर 2026, स्कोर कार्ड 11 जनवरी तक",
    "https://rrb.indianrailways.gov.in/"
   ]
  ],
@@ -4891,14 +4987,14 @@ window.UPDATES = {
    "https://upsssc.gov.in/ViewPdf.aspx?jOCV0iGyrphwmBEeI1amnxFcv2skzoZyhfZPdfBQdY8="
   ],
   [
-   "SSC CPO सब इंस्पेक्टर पेपर 1",
-   "15 दिसंबर 2026",
-   "https://ssc.gov.in"
+   "सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट",
+   "28 दिसंबर को जारी, आपत्ति 29 दिसंबर रात 11:55 तक",
+   "https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html"
   ],
   [
-   "बिहार BSSC स्टेनोग्राफर",
-   "14 दिसंबर 2026",
-   "https://bsscqrs.cbrt.co.in/"
+   "हरियाणा HTET 2026",
+   "28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक",
+   "https://bseh.org.in/"
   ]
  ],
  "admission": [
@@ -5062,7 +5158,7 @@ window.EXAMS = [
   "title": "रेलवे ग्रुप D भर्ती (35,600 पद)",
   "org": "रेलवे भर्ती बोर्ड (RRB)",
   "kind": "आने वाली भर्ती",
-  "when": "आवेदन की तारीख अभी नहीं आई"
+  "when": "फ़ॉर्म 5 जनवरी से 3 फ़रवरी 2027 (संभावित)"
  },
  {
   "id": "uptet",

@@ -7,7 +7,7 @@ const fs=require('fs'),{execFileSync}=require('child_process');global.window={};
 const F=__dirname+'/notified.json',done=fs.existsSync(F)?JSON.parse(fs.readFileSync(F)):[],arg=process.argv[2];
 const today=new Date(Date.now()+198e5).toISOString().slice(0,10),S=['पूरे भारत में','उत्तर प्रदेश','मध्य प्रदेश','दिल्ली','बिहार'];
 const ap=j=>+/अप्रेंटिस/.test(j.basis); // अप्रेंटिस ट्रेनिंग सबसे बाद में, और उसे "सरकारी भर्ती" न लिखें
-const live=window.JOBS.filter(j=>j.type==='sarkari'&&S.includes(j.state)&&(!j.last||j.last>=today)&&(!j.start||j.start<=today)).sort((a,b)=>ap(a)-ap(b)||(+b.posts||0)-(+a.posts||0));
+const live=window.JOBS.filter(j=>j.type==='sarkari'&&(S.includes(j.state)||j.kendra)&&(!j.last||j.last>=today)&&(!j.start||j.start<=today)).sort((a,b)=>ap(a)-ap(b)||(+b.posts||0)-(+a.posts||0));
 const M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],E={10:'10वीं पास',12:'12वीं पास',iti:'ITI/डिप्लोमा',grad:'स्नातक',pg:'स्नातकोत्तर'};
 if(arg==='--test'&&!process.argv[3])throw Error('subscription id दें');
 if(arg==='--seed'){fs.writeFileSync(F,JSON.stringify(window.JOBS.map(j=>j.id),null,1)+'\n');console.log('पुरानी भर्तियाँ दर्ज');process.exit()}
