@@ -12,7 +12,7 @@ const M=['जनवरी','फ़रवरी','मार्च','अप्र�
 if(arg==='--test'&&!process.argv[3])throw Error('subscription id दें');
 if(arg==='--seed'){fs.writeFileSync(F,JSON.stringify(window.JOBS.map(j=>j.id),null,1)+'\n');console.log('पुरानी भर्तियाँ दर्ज');process.exit()}
 const test=arg==='--test',N=test?live.slice(0,1):live.filter(j=>!done.includes(j.id));if(!N.length){console.log('कोई नई भर्ती नहीं, सूचना नहीं जाएगी');process.exit()}
-const j=N[0],title=(ap(j)?'नई अप्रेंटिस ट्रेनिंग: ':'नई सरकारी भर्ती: ')+(j.short||j.title),body=[j.posts&&(+j.posts).toLocaleString('en-IN')+' पद',E[(j.edu||[])[0]],j.last&&'अंतिम तिथि '+(+j.last.slice(8))+' '+M[j.last.slice(5,7)-1]].filter(Boolean).join(' | ')+(N.length>1?`\nऔर ${N.length-1} नई भर्तियाँ`:'');
+const j=N[0],title=(ap(j)?'नई अप्रेंटिस ट्रेनिंग: ':'नई सरकारी भर्ती: ')+(j.short||j.title),body=[j.posts&&(+j.posts).toLocaleString('en-IN')+' पद',(e=>e[0]=='10'&&e[1]=='iti'?'10वीं और ITI':E[e[0]])(j.edu||[]),j.last&&'अंतिम तिथि '+(+j.last.slice(8))+' '+M[j.last.slice(5,7)-1]].filter(Boolean).join(' | ')+(N.length>1?`\nऔर ${N.length-1} नई भर्तियाँ`:'');
 const url=`https://naukritak.online/job/${j.id}.html`;console.log(title+'\n'+body+'\n'+url+'\nसूची: '+N.map(x=>x.id).join(', '));
 if(arg==='--send'||test){const q=JSON.stringify({app_id:'6203f668-5a03-4290-9e3c-e94bef6f239d',target_channel:'push',...(test?{include_subscription_ids:process.argv.slice(3)}:{included_segments:['Total Users']}),headings:{en:title},contents:{en:body},web_url:url,ttl:172800});
  const r=JSON.parse(execFileSync('curl',['-sS','-m','40','https://api.onesignal.com/notifications','-H','Content-Type: application/json','-H','Authorization: Key placeholder','--data-binary','@-'],{input:q}));console.log(JSON.stringify(r));
