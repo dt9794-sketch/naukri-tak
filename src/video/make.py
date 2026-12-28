@@ -33,7 +33,7 @@ def speak(txt):
         a,r=K.create(p,voice='hm_psi',speed=1.08,lang='hi',is_phonemes=True);k=np.where(abs(a)>.006)[0];a=a[max(0,k[0]-700):k[-1]+2600].copy();a[-1200:]*=np.linspace(1,0,1200);a[:300]*=np.linspace(0,1,300)
         o+=[a/abs(a).max()*.9,np.zeros(int(STOP*r))]
     return np.concatenate(o[:-1]),r
-K=Kokoro(str(C/'k.onnx'),str(C/'k.bin'));S=[];t=.12;A=[]
+K=Kokoro(str(C/'k.onnx'),str(C/'k.bin'));S=[];t=.12;A=[];GAP=D.get('gap',GAP)
 AF='aresample=44100:resampler=swr:filter_size=64,highpass=f=70,bass=g=4:f=140,equalizer=f=350:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=4,treble=g=1.5:f=9000,acompressor=threshold=-22dB:ratio=3.2:attack=8:release=120:makeup=2,alimiter=limit=0.9'
 for i,l in enumerate(L):
     a,r=speak(l['say'])
@@ -82,7 +82,10 @@ for b in range(int(T/B)*2):
 M[-sr//2:]*=np.linspace(1,0,len(M[-sr//2:]));env=np.convolve(np.pad(env,800,'edge'),np.ones(1601)/1601,'valid');wh=whoosh();x=q(.06);ck=(np.sin(2*np.pi*1100*x)+.6*np.sin(2*np.pi*500*x))*np.exp(-x*70)
 for s in S[1:]:add(F,wh,max(0,s-.24),.045)
 for i,l in enumerate(L):
-    if l['show']=='home' or l['show'].startswith('link:'):add(F,ck,D['S'][i+1]-.35,.12)
+    if l['show'] in('home','bell','allow') or l['show'].startswith('link:'):add(F,ck,D['S'][i+1]-.35,.12)
+for s,l in zip(S,L):
+    if l['show']=='notif':
+        for j,f in enumerate((1318.5,1760)):x=q(.7);add(F,(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x))*np.exp(-x*7),s+.3+j*.13,.13)
 y=V+M*env*.17+F;y*=.9/abs(y).max();sf.write(W/'m.wav',y,sr)
 if R.wait():sys.exit('तस्वीरें नहीं बनीं')
 if os.environ.get('TEST'):   # TEST=1.5,8,20: केवल इन सेकंड की तस्वीरें, वीडियो नहीं

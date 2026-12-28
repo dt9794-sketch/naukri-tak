@@ -3,7 +3,7 @@
 const FI={},hostReady=Promise.all(Object.entries(FACE).map(async([k,v])=>{const i=new Image;i.src=v;await i.decode();FI[k]=i})),mk=()=>Object.assign(document.createElement('canvas'),{width:756,height:760}),FB=mk(),FC=mk();
 const LV=[0,.12,.25,.4,.55,.7,.85,1,1.06,1.12];
 function hostHTML(){return '<canvas width="824" height="1880"></canvas>'}
-function hostMove(e,t,o,w,pt){if(!FI.base)return;const b=FB.getContext('2d'),f=FC.getContext('2d'),s=Math.min(1.12,o*1.2);let k=0;LV.forEach((v,i)=>{if(Math.abs(v-s)<Math.abs(LV[k]-s))k=i});const r=w<.33?0:w<.7?1:2;
+function hostMove(e,t,o,w,pt){if(Object.keys(FI).length<Object.keys(FACE).length)return;const b=FB.getContext('2d'),f=FC.getContext('2d'),s=Math.min(1.12,o*1.2);let k=0;LV.forEach((v,i)=>{if(Math.abs(v-s)<Math.abs(LV[k]-s))k=i});const r=w<.33?0:w<.7?1:2;
 b.clearRect(0,0,756,760);b.drawImage(FI.base,0,0);b.clearRect(226,486,304,254);b.drawImage(FI.mouth,k*304,r*254,304,254,226,486,304,254);
 const q=(t+.6)%3.4,c=q<.05||q>.13&&q<.19?0:q<.13?1:-1;if(c>=0)b.drawImage(FI.eyes,c*232,0,232,64,262,378,232,64);
 b.globalCompositeOperation='destination-in';b.drawImage(FI.mask,0,0);b.globalCompositeOperation='source-over';
