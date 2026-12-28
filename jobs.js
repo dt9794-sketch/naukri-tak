@@ -5041,7 +5041,7 @@ window.UPDATES = {
  "result": [
   [
    "UPSSSC कनिष्ठ सहायक: टाइपिंग परीक्षा का रिजल्ट",
-   "28 दिसंबर 2026 को जारी",
+   "28 दिसंबर 2026 को जारी, 22,906 सफल",
    "https://upsssc.gov.in/ViewPdf.aspx?OTdWNDySAIEM1Pa15RG8IUmsRRlSXK1TTkfNH9YuHeE="
   ],
   [
