@@ -35,7 +35,7 @@ def speak(txt):
     return np.concatenate(o[:-1]),r
 K=Kokoro(str(C/'k.onnx'),str(C/'k.bin'));VO=os.environ.get('NTVOICE') or D.get('voice','hm_psi')
 if '+' in VO:VO=sum(K.get_voice_style(v) for v in VO.split('+'))/len(VO.split('+'))   # दो आवाज़ों का मेल: hf_alpha+hf_beta
-S=[];t=.12;A=[];GAP=D.get('gap',GAP)
+S=[];t=.6 if D.get('theme')=='rail' else .12;A=[];GAP=D.get('gap',GAP)
 AF='aresample=44100:resampler=swr:filter_size=64,highpass=f=70,bass=g=4:f=140,equalizer=f=350:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=4,treble=g=1.5:f=9000,acompressor=threshold=-22dB:ratio=3.2:attack=8:release=120:makeup=2,alimiter=limit=0.9'
 # महिला आवाज़ के लिए अलग सफ़ाई: भारी bass नहीं, साफ़ और मीठी
 if D.get('voice','').startswith('hf') or os.environ.get('WAVS'):AF='aresample=44100:resampler=swr:filter_size=64,highpass=f=110,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=450:t=q:w=1.2:g=-2,equalizer=f=2600:t=q:w=1.3:g=2.5,equalizer=f=6800:t=q:w=2:g=-2,treble=g=2:f=11000,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160:makeup=1.6,alimiter=limit=0.9'
@@ -88,6 +88,10 @@ for b in range(int(T/B)*2):
     f=MEL[c][b%8];x=q(.9);add(M,(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np.exp(-x*5)+.15*np.sin(6*np.pi*f*x)*np.exp(-x*9))*np.exp(-x*5)*np.minimum(1,x/.005),z,.3)
 M[-sr//2:]*=np.linspace(1,0,len(M[-sr//2:]));env=np.convolve(np.pad(env,800,'edge'),np.ones(1601)/1601,'valid');wh=whoosh();x=q(.06);ck=(np.sin(2*np.pi*1100*x)+.6*np.sin(2*np.pi*500*x))*np.exp(-x*70)
 for s in S[1:]:add(F,wh,max(0,s-.24),.015 if SOFT else .045)
+if D.get('theme')=='rail':   # शुरू में रेल का हॉर्न और पहियों की आवाज़
+    for z,d in((.05,.38),(.5,.9)):x=q(d);add(F,sum(np.sin(2*np.pi*f*x+.02*np.sin(2*np.pi*6*x)) for f in(311,370,466,622))*np.minimum(1,x/.04)*np.minimum(1,(d-x)/.12),z,.035)
+    for z in np.arange(.2,S[1]-.2,.36):
+        for o_ in(0,.09):add(F,noise(.05,300,1400,70),z+o_,.05)
 for i,l in enumerate(L):
     if l['show'] in('home','bell','allow') or l['show'].startswith('link:'):add(F,ck,D['S'][i+1]-.35,.12)
 for s,l in zip(S,L):
