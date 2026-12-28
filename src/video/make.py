@@ -17,7 +17,7 @@ if os.environ.get('NTV')!='1':
 import numpy as np,soundfile as sf,tempfile,re,unicodedata as ud
 from scipy.signal import butter,sosfilt
 from kokoro_onnx import Kokoro
-D=json.load(open(sys.argv[1]));OUT=sys.argv[2];L=D['lines'];W=pathlib.Path(tempfile.mkdtemp(prefix='ntv'));sr=44100
+D=json.load(open(sys.argv[1]));D['wide']=bool(os.environ.get('WIDE'));OUT=sys.argv[2];L=D['lines'];W=pathlib.Path(tempfile.mkdtemp(prefix='ntv'));sr=44100
 # उच्चारण की सुधार सूची: पहले लिखावट, फिर ध्वनि। नया गलत शब्द मिले तो यहीं जोड़ें
 WORD={'आख़िर':'आखिर','प्रमाणपत्र':'प्रमाण पत्र','यू पी ':'यूपी ','तारीख़':'तारीख'}
 SOUND={'ˈaːkʰɪɾˌi':'aːkʰˈɪɾiː','nˈɪjmˌɪt':'nˈɪjəmˌɪt','ɟˈʌnəʋɾi':'ɟˈʌnʋəɾˌi','fˈʌɾʋəɾi':'fˈʌɾʋəɾˌi','ɾˌoːɖʋˈeːɟ':'ɾˈoːɖʋeːz','fˈɔrm':'fˈɔːɾm','sˈʌnʋɪd':'sˈʌmʋɪd','bˈaːɾəhˌəʋĩ':'bˈaːɾəʋˌĩː'}
