@@ -5023,7 +5023,7 @@ window.UPDATES = {
   [
    "UPSSSC कनिष्ठ सहायक: टाइपिंग परीक्षा का रिजल्ट",
    "28 दिसंबर 2026 को जारी",
-   "https://upsssc.gov.in/AllNotifications.aspx"
+   "https://upsssc.gov.in/ViewPdf.aspx?OTdWNDySAIEM1Pa15RG8IUmsRRlSXK1TTkfNH9YuHeE="
   ],
   [
    "UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक",
