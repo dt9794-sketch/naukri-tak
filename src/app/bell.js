@@ -1,0 +1,16 @@
+// "नई भर्ती की सूचना" का बटन। OneSignal की फ़ाइल तभी खुलती है जब व्यक्ति बटन दबाए या पहले से जुड़ा हो
+(()=>{const b=document.getElementById('bell'),m=document.getElementById('bellm');if(!b)return;
+const K='nt-bell',get=()=>{try{return localStorage.getItem(K)}catch(e){}},set=v=>{try{v?localStorage.setItem(K,1):localStorage.removeItem(K)}catch(e){}};
+const say=t=>{m.textContent=t||''},ui=on=>{b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'सूचना चालू है (बंद करें)':'नई सरकारी भर्ती की सूचना पाएँ'};
+const can='Notification'in window&&'serviceWorker'in navigator&&'PushManager'in window;let P;
+const load=()=>P=P||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.onerror=()=>{P=null;no(Error('load'))};
+ (window.OneSignalDeferred=window.OneSignalDeferred||[]).push(async O=>{try{await O.init({appId:'6203f668-5a03-4290-9e3c-e94bef6f239d',safari_web_id:'web.onesignal.auto.61cc1b76-79db-483e-a0b9-263210abb193',serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},welcomeNotification:{title:'नौकरी तक',message:'सूचना चालू हो गई। नई सरकारी भर्ती आते ही आपको ख़बर मिलेगी।'}});ok(O)}catch(e){P=null;no(e)}});document.head.append(s)});
+const on=()=>can&&Notification.permission==='granted'&&!!get();ui(on());b.parentNode.hidden=false;
+if(on())load().catch(()=>{});
+b.onclick=async()=>{if(!can){say(/iPhone|iPad/.test(navigator.userAgent)?'iPhone में पहले Safari के Share बटन से "Add to Home Screen" चुनें, फिर वहाँ से साइट खोलकर यह बटन दबाएँ।':'इस ब्राउज़र में सूचना नहीं चलती। साइट को Chrome में खोलकर यह बटन दबाएँ।');return}
+ b.disabled=true;say('थोड़ा रुकें...');
+ try{if(on()){const O=await load();await O.User.PushSubscription.optOut();set(0);ui(false);say('सूचना बंद हो गई।');return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){say(p==='denied'?'सूचना ब्लॉक है। ब्राउज़र में पते के पास वाले निशान से Notifications को Allow करें।':'सूचना चालू करने के लिए Allow दबाएँ।');return}
+  const O=await load();await O.User.PushSubscription.optIn();set(1);ui(true);say('सूचना चालू हो गई।')
+ }catch(e){say('अभी सूचना चालू नहीं हो पाई। इंटरनेट देखकर दोबारा दबाएँ।')}finally{b.disabled=false}}})();

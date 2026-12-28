@@ -1,0 +1,18 @@
+// नई सरकारी भर्ती की सूचना (OneSignal)। अपडेट लाइव होने के बाद:
+//   node src/notify.js         सिर्फ़ दिखाता है कि क्या जाएगा
+//   node src/notify.js --send  भेजता है और src/notified.json में लिखता है (फिर commit करें)
+//   node src/notify.js --test  सबसे नई भर्ती की जाँच सूचना केवल "Test Users" समूह को
+// API key यहाँ कभी न लिखें: network proxy खुद लगाता है। केवल केंद्र, UP, MP, दिल्ली, बिहार की सरकारी भर्तियाँ जाती हैं
+const fs=require('fs'),{execFileSync}=require('child_process');global.window={};eval(fs.readFileSync(__dirname+'/jobs.js','utf8'));
+const F=__dirname+'/notified.json',done=fs.existsSync(F)?JSON.parse(fs.readFileSync(F)):[],arg=process.argv[2];
+const today=new Date(Date.now()+198e5).toISOString().slice(0,10),S=['पूरे भारत में','उत्तर प्रदेश','मध्य प्रदेश','दिल्ली','बिहार'];
+const live=window.JOBS.filter(j=>j.type==='sarkari'&&S.includes(j.state)&&(!j.last||j.last>=today)&&(!j.start||j.start<=today)).sort((a,b)=>(+b.posts||0)-(+a.posts||0));
+const M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],E={10:'10वीं पास',12:'12वीं पास',iti:'ITI/डिप्लोमा',grad:'स्नातक',pg:'स्नातकोत्तर'};
+if(arg==='--seed'){fs.writeFileSync(F,JSON.stringify(window.JOBS.map(j=>j.id),null,1)+'\n');console.log('पुरानी भर्तियाँ दर्ज');process.exit()}
+const test=arg==='--test',N=test?live.slice(0,1):live.filter(j=>!done.includes(j.id));if(!N.length){console.log('कोई नई भर्ती नहीं, सूचना नहीं जाएगी');process.exit()}
+const j=N[0],title='नई सरकारी भर्ती: '+(j.short||j.title),body=[j.posts&&(+j.posts).toLocaleString('en-IN')+' पद',E[(j.edu||[])[0]],j.last&&'अंतिम तिथि '+(+j.last.slice(8))+' '+M[j.last.slice(5,7)-1]].filter(Boolean).join(' | ')+(N.length>1?`\nऔर ${N.length-1} नई भर्तियाँ`:'');
+const url=`https://naukritak.online/job/${j.id}.html`;console.log(title+'\n'+body+'\n'+url+'\nसूची: '+N.map(x=>x.id).join(', '));
+if(arg==='--send'||test){const q=JSON.stringify({app_id:'6203f668-5a03-4290-9e3c-e94bef6f239d',target_channel:'push',included_segments:[test?'Test Users':'Total Subscriptions'],headings:{en:title},contents:{en:body},web_url:url,ttl:172800});
+ const r=JSON.parse(execFileSync('curl',['-sS','-m','40','https://api.onesignal.com/notifications','-H','Content-Type: application/json','-H','Authorization: Key placeholder','--data-binary','@-'],{input:q}));console.log(JSON.stringify(r));
+ if(!r.id){console.log('नहीं गई, notified.json नहीं बदला');process.exit(1)}
+ if(!test)fs.writeFileSync(F,JSON.stringify([...new Set([...done,...N.map(x=>x.id)])],null,1)+'\n')}
