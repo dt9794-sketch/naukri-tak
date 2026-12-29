@@ -13,16 +13,17 @@ const scene=`<svg viewBox="0 0 1080 660" style="position:absolute;left:0;top:548
 <g transform="translate(388 330)"><path d="M190 34Q100-10 6 22L-22 122Q90 92 190 128Q290 92 402 122L374 22Q280-10 190 34Z" fill="#c8102e"/><path d="M190 30Q100-14 14 14L-8 108Q96 80 190 116Z" fill="url(#b)"/><path d="M190 30Q280-14 366 14L388 108Q284 80 190 116Z" fill="url(#b)"/><path d="M190 30V116" stroke="#d9b877" stroke-width="4"/><g stroke="#8b7a55" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"><path d="M36 32Q100 14 166 40M30 54Q98 36 166 62M24 76Q96 58 166 84"/><path d="M344 32Q280 14 214 40M350 54Q282 36 214 62M356 76Q284 58 214 84"/></g></g>
 <g transform="rotate(-24 660 430)"><rect x="596" y="432" width="150" height="13" rx="4" fill="#1f6bff"/><path d="M596 432 568 438.500 596 445Z" fill="#f6dcae"/></g>
 <g transform="translate(196 366)"><path d="M0 0H98L88 88Q86 94 78 94H20Q12 94 10 88Z" fill="#fff"/><path d="M94 18Q136 18 128 50Q122 72 90 68" fill="none" stroke="#fff" stroke-width="12"/><rect x="5" y="30" width="88" height="13" fill="#f26a00"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"><path d="M30-16Q18-34 32-50T30-82"/><path d="M62-16Q50-34 64-50T62-82"/></g></g></svg>`;
-// [सफ़ेद पंक्तियाँ, पीली पंक्ति, नीचे की लाल पंक्ति]
-const T=[['सपना छात्र का<br>मेहनत आपकी','ख़बर हमारी','गुरुजी, अपने छात्रों को भेजिए'],
-['एक छात्र की नौकरी','पूरे घर की<br>मुस्कान','गुरुजी, उसे यह लिंक भेज दीजिए'],
-['हर छात्र के पीछे','एक माँ की<br>दुआ है','गुरुजी, उसे सही ख़बर दीजिए']];
-const H=([w,y,c])=>`<!DOCTYPE html><meta charset=utf-8><style>${ff('B','baloo-2',800)+ff('B','baloo-2',700)+ff('A','anek-devanagari',600)+ff('A','anek-devanagari',800)}
+// [सफ़ेद पंक्तियाँ, पीली पंक्ति]
+const T=[['सपना छात्र का<br>मेहनत आपकी','ख़बर हमारी'],
+['एक छात्र की नौकरी','पूरे घर की<br>मुस्कान'],
+['हर छात्र के पीछे','एक माँ की<br>दुआ है']];
+const H=([w,y])=>`<!DOCTYPE html><meta charset=utf-8><style>${ff('B','baloo-2',800)+ff('B','baloo-2',700)+ff('A','anek-devanagari',600)+ff('A','anek-devanagari',800)}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;position:relative;overflow:hidden;font:600 34px/1.35 A;color:#fff;background:linear-gradient(#061540,#13296b 56%,#2b2a63 80%)}</style>
 <div style="position:absolute;left:60px;top:40px;display:flex;align-items:center;gap:18px"><img src="${logo}" style="width:104px"><div><b style="font:800 48px/1 B;display:block">NAUKRITAK</b><span style="font:700 29px/1.1 B;color:#ffc04d">नौकरी तक</span></div></div>
 <h1 style="position:absolute;left:60px;right:40px;top:176px;font:800 112px/1.12 B;white-space:nowrap">${w}<br><span style="color:#ffd35c">${y}</span></h1>
 ${scene}
 <div style="position:absolute;left:0;right:0;bottom:0;height:262px;background:#fffaf0;border-radius:50px 50px 0 0"></div>
-<div style="position:absolute;left:60px;bottom:34px;color:#021a4a"><div style="font:800 47px/1.25 A;color:#c8102e">${c}</div><div style="font:800 80px/1.1 B;margin-top:4px">naukritak.online</div><div style="font:600 34px/1.3 A;color:#3b4766;margin-top:2px">भर्ती, एडमिट कार्ड, रिजल्ट। मुफ़्त</div></div>
+<div style="position:absolute;left:60px;top:1108px;color:#021a4a"><div style="font:800 80px/1.05 B">naukritak.online</div><div style="font:600 34px/1.3 A;color:#3b4766;margin-top:-4px">भर्ती, एडमिट कार्ड, रिजल्ट। मुफ़्त</div>
+<div style="display:inline-flex;align-items:center;gap:14px;background:#c8102e;color:#fff;border-radius:20px;padding:9px 26px 9px 18px;margin-top:12px"><svg viewBox="0 0 24 24" width="50" height="50"><path d="M12 2.500a1.500 1.500 0 0 1 1.500 1.500v.7A6 6 0 0 1 18 10.500V15l2 2.500V18.500H4V17.500L6 15v-4.500A6 6 0 0 1 10.500 4.700V4A1.500 1.500 0 0 1 12 2.500zM9.800 19.500h4.400a2.200 2.200 0 0 1-4.400 0z" fill="#ffd35c"/></svg><span style="font:800 38px/1.2 A;padding-top:9px">सूचना के लिए घंटी दबाकर Allow करें</span></div></div>
 <div style="position:absolute;right:52px;bottom:22px;width:194px;background:#fff;border-radius:24px;padding:10px 10px 2px;text-align:center;box-shadow:0 0 0 5px #f26a00"><div style="width:164px;margin:auto">${qr}</div><p style="font:800 24px/1.2 A;color:#021a4a;padding-top:4px">स्कैन कीजिए</p></div>`;
 const q=await(await b.newContext({viewport:{width:1080,height:1350},deviceScaleFactor:2})).newPage();for(const[i,t]of T.entries()){await q.setContent(H(t));await q.evaluate(()=>document.fonts.ready);await q.screenshot({path:`naukritak-teachers-${i+1}.png`})}await b.close()})()
