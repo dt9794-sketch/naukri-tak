@@ -70,8 +70,7 @@ window.JOBS = [
   "fee": "सामान्य और दूसरे राज्य ₹1,000। हरियाणा के आरक्षित वर्ग और सभी महिलाएँ ₹500",
   "pay": "लेवल J-5, शुरुआत ₹1,44,840",
   "note": "विज्ञापन 255 Gaz.I/VI.F.2, 28 दिसंबर 2026। फ़ॉर्म 5 जनवरी से खुलेगा। परीक्षा की तारीख बाद में आएगी।",
-  "url": "https://www.highcourtchd.gov.in",
-  "pdf": "https://highcourtchd.gov.in/sub_pages/left_menu/recruitments/judicialofficers/openings/advts_hsjs_28122026_ae710.pdf"
+  "url": "https://www.highcourtchd.gov.in"
  },
  {
   "type": "sarkari",
