@@ -74,7 +74,7 @@ window.JOBS = [
   "sel": "कंप्यूटर परीक्षा, दस्तावेज़ जाँच",
   "note": "विज्ञापन 5074, 29 दिसंबर 2026। फ़ॉर्म एम.पी. ऑनलाइन की वेबसाइट पर 11 जनवरी सुबह 10:30 बजे से 31 जनवरी रात 11:55 बजे तक। कुल 28 तरह के पद। प्लांट असिस्टेंट के 124 और फ़ायरमैन के 4 पद केवल पुरुषों के लिए हैं। उम्र की छूट केवल MP के मूल निवासियों को मिलेगी। परीक्षा MP के शहरों में होगी। कई पदों में अंकों का प्रतिशत भी तय है।",
   "url": "https://mppgcl.mp.gov.in/",
-  "apply": "https://chayan.mponline.gov.in/",
+  "apply": "https://chayan.mponline.gov.in/Portal/Services/MPPGCL/MPPGCLHome.aspx",
   "pdf": "https://mppgcl.mp.gov.in/CAREER/5074/Advertisement_2026-27_Phase-I_5074_29122026.pdf",
   "cat": {
    "p": {
