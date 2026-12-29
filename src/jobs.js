@@ -193,7 +193,7 @@ window.JOBS = [
 {"type":"private","state":"तेलंगाना","edu":["grad"],"id":"deloitte-talent","josh":"आज अपनी नौकरी के लिए बात कीजिए, कल दूसरों को नौकरी आप दिलाएँगे।","title":"टैलेंट एक्विज़िशन एसोसिएट","org":"Deloitte","qual":"स्नातक। 0 से 3 साल अनुभव","note":"कार्यस्थल हैदराबाद।","url":"https://www.deloitte.com/in/en/careers.html","apply":"https://usijobs.deloitte.com/en_US/careersUSI/JobDetail/USI-EH27-Talent-Acquisition-Associate-Hyderabad/368302","src":"https://freshersdunia.in/deloitte-hiring-freshers-2026/","basis":"प्राइवेट कंपनी"},
 ];
 // चैनल के लिंक, खाली हों तो बटन नहीं दिखता
-window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
+window.WHATSAPP = "https://chat.whatsapp.com/CJ5o1QRlWh33H8YddFRDCy";
 window.TELEGRAM = "";
 window.SOCIAL = {x:"",instagram:"https://www.instagram.com/naukaritak78",facebook:"",youtube:"https://www.youtube.com/@Naukaritak78"};
 // ऊपर के 8 रंगीन बटन अपने आप बनते हैं (उपयोगकर्ता का नियम, 27-12-2026): 2 UP संविदा (ज़्यादा पद और वेतन), 2 UP सरकारी, 2 दूसरे राज्य/केंद्र की सरकारी, 2 बची हुई सबसे ज़्यादा पद वाली सरकारी। अप्रेंटिस कभी नहीं।

@@ -6997,7 +6997,7 @@ window.JOBS = [
   "basis": "प्राइवेट कंपनी"
  }
 ];
-window.WHATSAPP = "https://chat.whatsapp.com/LgV85gKrsNyA3TOS9UgZzO";
+window.WHATSAPP = "https://chat.whatsapp.com/CJ5o1QRlWh33H8YddFRDCy";
 window.TELEGRAM = "";
 window.SOCIAL = {
  "x": "",
