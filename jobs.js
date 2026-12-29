@@ -19,7 +19,7 @@ window.JOBS = [
   "pay": "₹14,507 प्रति माह",
   "note": "केवल गोरखपुर ज़िले के स्थायी निवासी आवेदन कर सकते हैं, स्थायी निवास प्रमाण पत्र ज़रूरी है। चयन के बाद नाम UIDAI की मंज़ूरी के लिए जाता है। आउटसोर्स नौकरी, नियुक्ति सेवा देने वाली कंपनी के ज़रिए होगी। NSEIT प्रमाण पत्र न होने पर क्या होगा, यह विवरण में दो तरह से लिखा है, इसलिए आवेदन से पहले पूछ लें।",
   "url": "https://sewayojan.up.nic.in",
-  "apply": "https://sewayojan.up.nic.in/jobs.aspx",
+  "apply": "https://sewayojan.up.nic.in/IEP/Login.aspx?query=J",
   "basis": "संविदा",
   "posts": 25,
   "pdf": "https://sewayojan.up.nic.in/JobdescriptionOutsource.aspx?id=fRunqCAq0DKeNlxJ12voiw=="
