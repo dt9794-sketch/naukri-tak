@@ -1,5 +1,5 @@
 // src/build.js से बनी फ़ाइल, सीधे न बदलें
-window.CHECKED = "2026-12-29";
+window.CHECKED = "2026-12-30";
 window.JOBS = [
  {
   "type": "sarkari",
@@ -14765,13 +14765,13 @@ window.UPDATES = {
    "info/admit-306634ce.html"
   ],
   [
-   "RRB आइसोलेटेड कैटेगरी",
-   "तारीख 16 दिसंबर को घोषित, परीक्षा 11 और 12 जनवरी 2027",
-   "https://rrb.indianrailways.gov.in/",
+   "ISRO URSC टेक्नीशियन, ड्राइवर: एडमिट कार्ड",
+   "28 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026",
+   "https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/login.html",
    "",
-   "2026-12-16",
+   "2026-12-28",
    "",
-   "info/admit-eaf184e3.html"
+   "info/admit-cceef377.html"
   ]
  ],
  "result": [
@@ -14779,6 +14779,11 @@ window.UPDATES = {
    "RRB ALP (असिस्टेंट लोको पायलट): CBT 1 रिजल्ट",
    "29 दिसंबर 2026 से ज़ोन के अनुसार जारी",
    "https://naukritak.online/exam/rrb-alp-cbt-1-result.html"
+  ],
+  [
+   "ISRO ISTRAC टेक्नीशियन, असिस्टेंट व अन्य: रिजल्ट",
+   "29 दिसंबर 2026 को जारी",
+   "https://www.isro.gov.in/ISTRACRecruitment4.html"
   ],
   [
    "SBI PO: अंतिम रिजल्ट",
@@ -14931,13 +14936,13 @@ window.UPDATES = {
    "info/key-6914fd4f.html"
   ],
   [
-   "सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट",
-   "28 दिसंबर को जारी, आपत्ति 29 दिसंबर रात 11:55 तक",
-   "https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html",
+   "MP प्राथमिक, माध्यमिक शिक्षक पात्रता (MSTET, PSTET)",
+   "27 दिसंबर 2026 को जारी",
+   "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
    "",
    "",
    "",
-   "info/key-9706c27a.html"
+   "info/key-52c6aef1.html"
   ],
   [
    "हरियाणा HTET 2026",
