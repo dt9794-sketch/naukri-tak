@@ -5071,7 +5071,24 @@ window.UPDATES = {
    "https://hprca.hp.gov.in/latest-notifications",
    "",
    "2026-12-24",
-   "",
+   [
+    [
+     "गणित",
+     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103974/vhP829mACEPr2v9vtY/Index.html"
+    ],
+    [
+     "अंग्रेज़ी",
+     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103941/u1WmEquDl0jc4OEVoo/Index.html"
+    ],
+    [
+     "कॉमर्स",
+     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103975/AV9SV0ajQyilsrNgZ5/Index.html"
+    ],
+    [
+     "इकोनॉमिक्स",
+     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103942/vogl8fgo6lVUU7ey37/Index.html"
+    ]
+   ],
    "info/admit-4068ace9.html"
   ],
   [
@@ -5104,7 +5121,7 @@ window.UPDATES = {
   [
    "SSC CHSL टियर 1: एडमिट कार्ड",
    "1 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक",
-   "https://ssc.gov.in",
+   "https://ssc.gov.in/login",
    "",
    "2026-12-01",
    "",
@@ -5113,7 +5130,7 @@ window.UPDATES = {
   [
    "RRB NTPC स्नातक स्तर: एडमिट कार्ड",
    "19 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक",
-   "https://rrb.indianrailways.gov.in/",
+   "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
    "",
    "2026-12-19",
    "",
@@ -5131,10 +5148,19 @@ window.UPDATES = {
   [
    "छत्तीसगढ़ वनरक्षक (फ़ॉरेस्ट गार्ड): एडमिट कार्ड",
    "28 दिसंबर को जारी, परीक्षा 3 जनवरी 2027, रायपुर",
-   "https://cgssb.cgstate.gov.in",
+   "https://vyapamprofile.cgstate.gov.in/online/",
    "",
    "2026-12-28",
-   "",
+   [
+    [
+     "एडमिट कार्ड (लॉगिन)",
+     "https://vyapamprofile.cgstate.gov.in/online/"
+    ],
+    [
+     "मंडल की सूचना",
+     "https://cgssb.cgstate.gov.in/uploads/pdfs/1798433566416-78330991.pdf"
+    ]
+   ],
    "info/admit-306634ce.html"
   ],
   [
@@ -5174,9 +5200,14 @@ window.UPDATES = {
    "https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"
   ],
   [
-   "UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी, खेल निदेशालय: मुख्य परीक्षा की सूची",
+   "UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी: मुख्य परीक्षा की सूची",
    "23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं",
-   "https://upsssc.gov.in/ResultsDire.aspx"
+   "https://upsssc.gov.in/Online_App/Results.aspx?ID=180&Result_Type=P&Exam_Code=7&Advt_Code=738&Dept_Code=672&Post_Code=1&OnlyIntview=No"
+  ],
+  [
+   "UPSSSC खेल निदेशालय: मुख्य परीक्षा की सूची",
+   "23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं",
+   "https://upsssc.gov.in/Online_App/Results.aspx?ID=179&Result_Type=P&Exam_Code=7&Advt_Code=737&Dept_Code=670&Post_Code=1&OnlyIntview=No"
   ],
   [
    "UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट",
@@ -5186,7 +5217,7 @@ window.UPDATES = {
   [
    "RRB JE CBT 1 रिजल्ट (CEN 04/2026)",
    "21 दिसंबर 2026, स्कोर कार्ड 5 जनवरी तक",
-   "https://rrb.indianrailways.gov.in/"
+   "https://rrb.digialm.com/EForms/configuredHtml/33244/102815/9hhNyUtYzKG0WENxBk/login.html"
   ],
   [
    "SSC स्टेनोग्राफर ग्रेड C और D रिजल्ट",
@@ -5196,7 +5227,7 @@ window.UPDATES = {
   [
    "RRB टेक्नीशियन ग्रेड 1 सिग्नल रिजल्ट (CEN 02/2026)",
    "28 दिसंबर 2026, स्कोर कार्ड 11 जनवरी तक",
-   "https://rrb.indianrailways.gov.in/"
+   "https://rrb.digialm.com/EForms/configuredHtml/33128/102593/W0Bq2R5HxK9c3BqWQc/login.html"
   ]
  ],
  "key": [
@@ -5251,7 +5282,16 @@ window.UPDATES = {
    "https://ugcnet.nta.nic.in/",
    "",
    "",
-   "",
+   [
+    [
+     "उत्तर कुंजी (लॉगिन)",
+     "https://examinationservices.nic.in/examsys27/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFV/yIzhTZHBze3wooSg9DjjOvzupXmjixBOc0vZyJQ9v"
+    ],
+    [
+     "NTA की सूचना",
+     "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/202612271409987623.pdf"
+    ]
+   ],
    "info/key-995a6095.html"
   ],
   [
@@ -5301,10 +5341,27 @@ window.UPDATES = {
   [
    "हरियाणा HTET 2026",
    "28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक",
-   "https://bseh.org.in/",
+   "https://bseh.org.in/levelwise",
    "",
    "",
-   "",
+   [
+    [
+     "लेवल 1",
+     "https://bseh.org.in/uploads/files/4dca0f1d93fb801dcfd377ef4ad55043.pdf"
+    ],
+    [
+     "लेवल 2",
+     "https://bseh.org.in/answerkeyl2"
+    ],
+    [
+     "लेवल 3",
+     "https://bseh.org.in/answerkeyl3"
+    ],
+    [
+     "आपत्ति दर्ज करें",
+     "https://bseh.org.in/levelanswerkey26"
+    ]
+   ],
    "info/key-015f1adc.html"
   ]
  ],

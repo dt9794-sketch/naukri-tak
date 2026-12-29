@@ -211,14 +211,14 @@ window.PROMO = [];
 window.UPDATES = {
 admit:[
 ["RRB NTPC 12वीं स्तर: परीक्षा शहर की सूचना","25 दिसंबर को जारी, परीक्षा 2 से 11 जनवरी 2027","https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html","","2026-12-25"],
-["HPRCA शिक्षक (गणित, अंग्रेज़ी, कॉमर्स, इकोनॉमिक्स): एडमिट कार्ड","24 दिसंबर को जारी, परीक्षा 28 और 29 दिसंबर 2026","https://hprca.hp.gov.in/latest-notifications","","2026-12-24"],
+["HPRCA शिक्षक (गणित, अंग्रेज़ी, कॉमर्स, इकोनॉमिक्स): एडमिट कार्ड","24 दिसंबर को जारी, परीक्षा 28 और 29 दिसंबर 2026","https://hprca.hp.gov.in/latest-notifications","","2026-12-24",[["गणित","https://cdn3.digialm.com/EForms/configuredHtml/33096/103974/vhP829mACEPr2v9vtY/Index.html"],["अंग्रेज़ी","https://cdn3.digialm.com/EForms/configuredHtml/33096/103941/u1WmEquDl0jc4OEVoo/Index.html"],["कॉमर्स","https://cdn3.digialm.com/EForms/configuredHtml/33096/103975/AV9SV0ajQyilsrNgZ5/Index.html"],["इकोनॉमिक्स","https://cdn3.digialm.com/EForms/configuredHtml/33096/103942/vogl8fgo6lVUU7ey37/Index.html"]]],
 ["इलाहाबाद हाई कोर्ट निजी सचिव: परीक्षा शहर की सूचना","24 दिसंबर को जारी, स्टेज 2 परीक्षा 3 जनवरी 2027","https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html","","2026-12-24"],
 ["UP प्रिंसिपल, हेड मास्टर (UPESSC): परीक्षा शहर की सूचना","28 दिसंबर को जारी, परीक्षा 7 जनवरी 2027, एडमिट कार्ड 4 जनवरी से","https://apply.upessc.org/login","","2026-12-28"],
 ["UPSC प्रिंसिपल, वाइस प्रिंसिपल: एडमिट कार्ड","24 दिसंबर को जारी, परीक्षा 9 जनवरी 2027","https://upsconline.nic.in/","","2026-12-24"],
-["SSC CHSL टियर 1: एडमिट कार्ड","1 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक","https://ssc.gov.in","","2026-12-01"],
-["RRB NTPC स्नातक स्तर: एडमिट कार्ड","19 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक","https://rrb.indianrailways.gov.in/","","2026-12-19"],
+["SSC CHSL टियर 1: एडमिट कार्ड","1 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक","https://ssc.gov.in/login","","2026-12-01"],
+["RRB NTPC स्नातक स्तर: एडमिट कार्ड","19 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक","https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html","","2026-12-19"],
 ["उत्तराखंड नर्सिंग अधिकारी: दस्तावेज़ जाँच की सूची","24 दिसंबर को सूची जारी, जाँच 4 से 12 जनवरी 2027","https://ukmssb.org/wp-content/uploads/2026/12/DV-letter-24-Dec-2026.pdf","","2026-12-24"],
-["छत्तीसगढ़ वनरक्षक (फ़ॉरेस्ट गार्ड): एडमिट कार्ड","28 दिसंबर को जारी, परीक्षा 3 जनवरी 2027, रायपुर","https://cgssb.cgstate.gov.in","","2026-12-28"],
+["छत्तीसगढ़ वनरक्षक (फ़ॉरेस्ट गार्ड): एडमिट कार्ड","28 दिसंबर को जारी, परीक्षा 3 जनवरी 2027, रायपुर","https://vyapamprofile.cgstate.gov.in/online/","","2026-12-28",[["एडमिट कार्ड (लॉगिन)","https://vyapamprofile.cgstate.gov.in/online/"],["मंडल की सूचना","https://cgssb.cgstate.gov.in/uploads/pdfs/1798433566416-78330991.pdf"]]],
 ["RRB आइसोलेटेड कैटेगरी","तारीख 16 दिसंबर को घोषित, परीक्षा 11 और 12 जनवरी 2027","https://rrb.indianrailways.gov.in/","","2026-12-16"]
 ],
 result:[
@@ -227,11 +227,12 @@ result:[
 ["BSF, CRPF, CISF ASI (स्टेनो): CBT रिजल्ट","28 दिसंबर 2026 को जारी, 4,534 स्किल टेस्ट के लिए चुने","https://d3t79nicn48uzj.cloudfront.net/bsf/custom/1798462643.pdf"],
 ["UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक","28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं","https://upsssc.gov.in/"],
 ["SSC GD कांस्टेबल PET/PST रिजल्ट","24 दिसंबर 2026","https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"],
-["UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी, खेल निदेशालय: मुख्य परीक्षा की सूची","23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं","https://upsssc.gov.in/ResultsDire.aspx"],
+["UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी: मुख्य परीक्षा की सूची","23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं","https://upsssc.gov.in/Online_App/Results.aspx?ID=180&Result_Type=P&Exam_Code=7&Advt_Code=738&Dept_Code=672&Post_Code=1&OnlyIntview=No"],
+["UPSSSC खेल निदेशालय: मुख्य परीक्षा की सूची","23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं","https://upsssc.gov.in/Online_App/Results.aspx?ID=179&Result_Type=P&Exam_Code=7&Advt_Code=737&Dept_Code=670&Post_Code=1&OnlyIntview=No"],
 ["UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट","22 दिसंबर 2026, 1,852 सफल","https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo="],
-["RRB JE CBT 1 रिजल्ट (CEN 04/2026)","21 दिसंबर 2026, स्कोर कार्ड 5 जनवरी तक","https://rrb.indianrailways.gov.in/"],
+["RRB JE CBT 1 रिजल्ट (CEN 04/2026)","21 दिसंबर 2026, स्कोर कार्ड 5 जनवरी तक","https://rrb.digialm.com/EForms/configuredHtml/33244/102815/9hhNyUtYzKG0WENxBk/login.html"],
 ["SSC स्टेनोग्राफर ग्रेड C और D रिजल्ट","23 दिसंबर 2026","https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf"],
-["RRB टेक्नीशियन ग्रेड 1 सिग्नल रिजल्ट (CEN 02/2026)","28 दिसंबर 2026, स्कोर कार्ड 11 जनवरी तक","https://rrb.indianrailways.gov.in/"]
+["RRB टेक्नीशियन ग्रेड 1 सिग्नल रिजल्ट (CEN 02/2026)","28 दिसंबर 2026, स्कोर कार्ड 11 जनवरी तक","https://rrb.digialm.com/EForms/configuredHtml/33128/102593/W0Bq2R5HxK9c3BqWQc/login.html"]
 ],
 key:[
 ["SSC हिंदी अनुवादक (JHT): अंतिम उत्तर कुंजी और अंक","28 दिसंबर को जारी, 27 जनवरी 2027 तक देख सकते हैं","https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_CHTE2026_28122026.pdf"],
@@ -239,11 +240,11 @@ key:[
 ["झारखंड JTET","24 दिसंबर 2026","https://jac.jharkhand.gov.in/jac/jhtet.html"],
 ["सुप्रीम कोर्ट कोर्ट असिस्टेंट (टेक्निकल)","24 दिसंबर 2026","https://cdn.digialm.com/EForms/configuredHtml/32912/103177/qFQ6pc28SKg3N2aijS/login.html"],
 ["UPSSSC ऑडिटर, सहायक लेखाकार मुख्य परीक्षा","23 दिसंबर 2026","https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik="],
-["UGC NET दिसंबर 2026","27 दिसंबर 2026","https://ugcnet.nta.nic.in/"],
+["UGC NET दिसंबर 2026","27 दिसंबर 2026","https://ugcnet.nta.nic.in/","","",[["उत्तर कुंजी (लॉगिन)","https://examinationservices.nic.in/examsys27/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFV/yIzhTZHBze3wooSg9DjjOvzupXmjixBOc0vZyJQ9v"],["NTA की सूचना","https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/202612271409987623.pdf"]]],
 ["RPSC RAS प्रारंभिक परीक्षा: अंतिम","22 दिसंबर 2026","https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"],
 ["UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक","24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक","https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8=","","",[["कंप्यूटर संवर्ग", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8="], ["वेटनरी फार्मासिस्ट", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANrQY4YdCS9+D6y9T6X3jtJrNwtdOWaFQM="], ["पशुधन प्रसार अधिकारी", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAAOlgTi2f550rirUU4davUkit4daQa7wDYI="], ["विधान भवन रक्षक", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANziXfoK896tDfbpgmCcJuN14xBHGpA1wk="]]],
 ["सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट","28 दिसंबर को जारी, आपत्ति 29 दिसंबर रात 11:55 तक","https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html"],
-["हरियाणा HTET 2026","28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक","https://bseh.org.in/"]
+["हरियाणा HTET 2026","28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक","https://bseh.org.in/levelwise","","",[["लेवल 1","https://bseh.org.in/uploads/files/4dca0f1d93fb801dcfd377ef4ad55043.pdf"],["लेवल 2","https://bseh.org.in/answerkeyl2"],["लेवल 3","https://bseh.org.in/answerkeyl3"],["आपत्ति दर्ज करें","https://bseh.org.in/levelanswerkey26"]]]
 ],
 // [नाम, जानकारी, "info/<id>.html", "YYYY-MM-DD" = इस दिन के बाद अपने आप हटे]  पेज का ब्योरा और सरकारी लिंक src/guides.js में, तारीख दोनों जगह बदलें।  तारीख विभाग के नोटिस से मिलाएँ, पक्की न हो तो "संभावित" लिखें
 admission:[
