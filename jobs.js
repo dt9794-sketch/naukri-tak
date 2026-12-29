@@ -5061,70 +5061,90 @@ window.UPDATES = {
    "25 दिसंबर को जारी, परीक्षा 2 से 11 जनवरी 2027",
    "https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html",
    "",
-   "2026-12-25"
+   "2026-12-25",
+   "",
+   "info/admit-6018be40.html"
   ],
   [
    "HPRCA शिक्षक (गणित, अंग्रेज़ी, कॉमर्स, इकोनॉमिक्स): एडमिट कार्ड",
    "24 दिसंबर को जारी, परीक्षा 28 और 29 दिसंबर 2026",
    "https://hprca.hp.gov.in/latest-notifications",
    "",
-   "2026-12-24"
+   "2026-12-24",
+   "",
+   "info/admit-4068ace9.html"
   ],
   [
    "इलाहाबाद हाई कोर्ट निजी सचिव: परीक्षा शहर की सूचना",
    "24 दिसंबर को जारी, स्टेज 2 परीक्षा 3 जनवरी 2027",
    "https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html",
    "",
-   "2026-12-24"
+   "2026-12-24",
+   "",
+   "info/admit-1a9d9af4.html"
   ],
   [
    "UP प्रिंसिपल, हेड मास्टर (UPESSC): परीक्षा शहर की सूचना",
    "28 दिसंबर को जारी, परीक्षा 7 जनवरी 2027, एडमिट कार्ड 4 जनवरी से",
    "https://apply.upessc.org/login",
    "",
-   "2026-12-28"
+   "2026-12-28",
+   "",
+   "info/admit-7d6d7bf0.html"
   ],
   [
    "UPSC प्रिंसिपल, वाइस प्रिंसिपल: एडमिट कार्ड",
    "24 दिसंबर को जारी, परीक्षा 9 जनवरी 2027",
    "https://upsconline.nic.in/",
    "",
-   "2026-12-24"
+   "2026-12-24",
+   "",
+   "info/admit-9fd4876a.html"
   ],
   [
    "SSC CHSL टियर 1: एडमिट कार्ड",
    "1 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक",
    "https://ssc.gov.in",
    "",
-   "2026-12-01"
+   "2026-12-01",
+   "",
+   "info/admit-f977f323.html"
   ],
   [
    "RRB NTPC स्नातक स्तर: एडमिट कार्ड",
    "19 दिसंबर को जारी, परीक्षा 31 दिसंबर 2026 तक",
    "https://rrb.indianrailways.gov.in/",
    "",
-   "2026-12-19"
+   "2026-12-19",
+   "",
+   "info/admit-e52a3789.html"
   ],
   [
    "उत्तराखंड नर्सिंग अधिकारी: दस्तावेज़ जाँच की सूची",
    "24 दिसंबर को सूची जारी, जाँच 4 से 12 जनवरी 2027",
    "https://ukmssb.org/wp-content/uploads/2026/12/DV-letter-24-Dec-2026.pdf",
    "",
-   "2026-12-24"
+   "2026-12-24",
+   "",
+   "info/admit-b7cf14d5.html"
   ],
   [
    "छत्तीसगढ़ वनरक्षक (फ़ॉरेस्ट गार्ड): एडमिट कार्ड",
    "28 दिसंबर को जारी, परीक्षा 3 जनवरी 2027, रायपुर",
    "https://cgssb.cgstate.gov.in",
    "",
-   "2026-12-28"
+   "2026-12-28",
+   "",
+   "info/admit-306634ce.html"
   ],
   [
    "RRB आइसोलेटेड कैटेगरी",
    "तारीख 16 दिसंबर को घोषित, परीक्षा 11 और 12 जनवरी 2027",
    "https://rrb.indianrailways.gov.in/",
    "",
-   "2026-12-16"
+   "2026-12-16",
+   "",
+   "info/admit-eaf184e3.html"
   ]
  ],
  "result": [
@@ -5183,52 +5203,92 @@ window.UPDATES = {
   [
    "SSC हिंदी अनुवादक (JHT): अंतिम उत्तर कुंजी और अंक",
    "28 दिसंबर को जारी, 27 जनवरी 2027 तक देख सकते हैं",
-   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_CHTE2026_28122026.pdf"
+   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_CHTE2026_28122026.pdf",
+   "",
+   "",
+   "",
+   "info/key-7ef746d3.html"
   ],
   [
    "UP TGT शिक्षक",
    "25 दिसंबर को जारी, आपत्ति 1 जनवरी तक",
-   "https://www.upessc.net/upesscdec2026tgtQC/Login.aspx"
+   "https://www.upessc.net/upesscdec2026tgtQC/Login.aspx",
+   "",
+   "",
+   "",
+   "info/key-6a62dbf3.html"
   ],
   [
    "झारखंड JTET",
    "24 दिसंबर 2026",
-   "https://jac.jharkhand.gov.in/jac/jhtet.html"
+   "https://jac.jharkhand.gov.in/jac/jhtet.html",
+   "",
+   "",
+   "",
+   "info/key-378a3426.html"
   ],
   [
    "सुप्रीम कोर्ट कोर्ट असिस्टेंट (टेक्निकल)",
    "24 दिसंबर 2026",
-   "https://cdn.digialm.com/EForms/configuredHtml/32912/103177/qFQ6pc28SKg3N2aijS/login.html"
+   "https://cdn.digialm.com/EForms/configuredHtml/32912/103177/qFQ6pc28SKg3N2aijS/login.html",
+   "",
+   "",
+   "",
+   "info/key-096c785f.html"
   ],
   [
    "UPSSSC ऑडिटर, सहायक लेखाकार मुख्य परीक्षा",
    "23 दिसंबर 2026",
-   "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik="
+   "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik=",
+   "",
+   "",
+   "",
+   "info/key-746fe657.html"
   ],
   [
    "UGC NET दिसंबर 2026",
    "27 दिसंबर 2026",
-   "https://ugcnet.nta.nic.in/"
+   "https://ugcnet.nta.nic.in/",
+   "",
+   "",
+   "",
+   "info/key-995a6095.html"
   ],
   [
    "RPSC RAS प्रारंभिक परीक्षा: अंतिम",
    "22 दिसंबर 2026",
-   "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"
+   "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf",
+   "",
+   "",
+   "",
+   "info/key-06a28d76.html"
   ],
   [
    "UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक",
    "24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक",
-   "https://upsssc.gov.in/AllNotifications.aspx"
+   "https://upsssc.gov.in/AllNotifications.aspx",
+   "",
+   "",
+   "",
+   "info/key-6914fd4f.html"
   ],
   [
    "सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट",
    "28 दिसंबर को जारी, आपत्ति 29 दिसंबर रात 11:55 तक",
-   "https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html"
+   "https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html",
+   "",
+   "",
+   "",
+   "info/key-9706c27a.html"
   ],
   [
    "हरियाणा HTET 2026",
    "28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक",
-   "https://bseh.org.in/"
+   "https://bseh.org.in/",
+   "",
+   "",
+   "",
+   "info/key-015f1adc.html"
   ]
  ],
  "admission": [
@@ -5236,54 +5296,125 @@ window.UPDATES = {
    "बिहार D.El.Ed 2027: प्रवेश परीक्षा फ़ॉर्म",
    "बढ़ी हुई अंतिम तिथि 31 दिसंबर 2026",
    "info/bihar-deled-2027.html",
-   "2026-12-31"
+   "2026-12-31",
+   "",
+   [
+    [
+     "अंतिम",
+     "2026-12-31"
+    ]
+   ]
   ],
   [
    "UP RTE: निजी स्कूल में मुफ़्त दाख़िला",
    "फ़ॉर्म 1 से 12 जनवरी, लॉटरी 24 जनवरी 2027। दूसरा चरण 1 फ़रवरी से, तीसरा 1 मार्च से",
    "info/up-rte-2027.html",
    "2027-03-12",
-   "2026-12-27"
+   "2026-12-27",
+   [
+    [
+     "शुरू",
+     "2027-01-01"
+    ],
+    [
+     "अंतिम",
+     "2027-01-12"
+    ]
+   ]
   ],
   [
    "CUET PG 2027: फ़ॉर्म चालू",
    "अंतिम तिथि 11 जनवरी 2027",
    "info/cuet-pg-2027.html",
    "2027-01-15",
-   "2026-12-21"
+   "2026-12-21",
+   [
+    [
+     "शुरू",
+     "2026-12-21"
+    ],
+    [
+     "अंतिम",
+     "2027-01-11"
+    ]
+   ]
   ],
   [
    "केंद्रीय विद्यालय (KVS): कक्षा 1 और बालवाटिका",
    "फ़ॉर्म 4 से 23 जनवरी 2027 (संभावित)",
    "info/kvs-admission-2027.html",
    "2027-01-23",
-   "2026-12-27"
+   "2026-12-27",
+   [
+    [
+     "शुरू",
+     "2027-01-04"
+    ],
+    [
+     "अंतिम",
+     "2027-01-23"
+    ]
+   ]
   ],
   [
    "JEE Main 2027 सत्र 1",
    "एडमिट कार्ड 13 जनवरी, परीक्षा 20 से 28 जनवरी 2027",
    "info/jee-main-2027-session-1.html",
-   "2027-01-28"
+   "2027-01-28",
+   "",
+   [
+    [
+     "परीक्षा",
+     "2027-01-20"
+    ]
+   ]
   ],
   [
    "सैनिक स्कूल AISSEE 2027",
    "परीक्षा 31 जनवरी 2027",
    "info/aissee-2027.html",
-   "2027-01-31"
+   "2027-01-31",
+   "",
+   [
+    [
+     "परीक्षा",
+     "2027-01-31"
+    ]
+   ]
   ],
   [
    "CMAT 2027 (MBA प्रवेश)",
    "फ़ॉर्म में सुधार 29 से 31 दिसंबर, परीक्षा 11 फ़रवरी 2027",
    "info/cmat-2027.html",
    "2027-02-11",
-   "2026-12-25"
+   "2026-12-25",
+   [
+    [
+     "सुधार शुरू",
+     "2026-12-29"
+    ],
+    [
+     "अंतिम",
+     "2026-12-31"
+    ]
+   ]
   ],
   [
    "UP पॉलिटेक्निक JEECUP 2027: फ़ॉर्म चालू",
    "अंतिम तिथि 20 अप्रैल 2027",
    "info/jeecup-2027.html",
    "2027-04-20",
-   "2026-12-01"
+   "2026-12-01",
+   [
+    [
+     "शुरू",
+     "2026-12-01"
+    ],
+    [
+     "अंतिम",
+     "2027-04-20"
+    ]
+   ]
   ]
  ],
  "documents": [

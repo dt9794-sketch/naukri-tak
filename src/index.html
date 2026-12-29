@@ -173,6 +173,7 @@ const all=()=>{const m=new Map(base.map(j=>[j.id,j]));for(const[id,j]of Object.e
 // क्रम: आज के बाद जो तारीख सबसे पहले है (शुरू न हुई हो तो शुरू की, वरना अंतिम तिथि), वह ऊपर। बिना तारीख वाली आखिर में
 const nd=j=>isD(j.last)?j.last:'9',near=(a,b)=>nd(a).localeCompare(nd(b))||String(b.start||'').localeCompare(a.start||'')||(b.posts||0)-(a.posts||0);
 const dy=d=>dt(d).replace(/ (\d{4})$/,'<u> $1</u>');
+const upw=(k,x)=>(window.UPD(k,x)||[]).map(([n,d])=>{const l=Math.round((Date.parse(d)-Date.parse(today()))/864e5);return n==='अंतिम'?l<0?'':`<span class="dl nx${l<6?' hot':''}${l<3?' now':''}"><i>अंतिम:</i> ${dy(d)}</span>`:`<span class="dl${n==='परीक्षा'?'':l>0?' up':l>-3?' fr':''}"><i>${n}:</i> ${dy(d)}</span>`}).join('');
 const more={};
 const yst=(n=-1)=>new Date(Date.parse(today())+n*864e5).toISOString().slice(0,10);
 const when=j=>{const s=isD(j.start),f=j.start>today(),l=left(j),w=j.mode==='walkin';return(s?`<span class="dl${f?' up':j.type!=='private'&&j.start>=yst(-2)?' fr':''}"><i>${j.type==='private'?'निकली':'शुरू'}:</i> ${dy(j.start)}</span>`:w||j.type==='private'||l===null?'':'<span class="dl"><i>शुरू:</i> आवेदन चालू</span>')+(l!==null?`<span class="dl${f?'':' nx'}${l<6?' hot':''}${l<3?' now':''}"><i>${w?'इंटरव्यू':'अंतिम'}:</i> ${l===0?(w?'आज':'आज आखिरी दिन'):dy(j.last)}</span>`:f?'':'<span class="dl">जल्दी आवेदन करें</span>')};
@@ -244,7 +245,7 @@ const vals=()=>{const o={edu:[...$('f-edu').querySelectorAll('input:checked')].m
 function form(j,id){editing=id!==undefined?id:j?.id||null;$('dh').textContent=editing?'नौकरी बदलें':'नई नौकरी जोड़ें';for(const k of F)$('f-'+k).value=j?.[k]??(k==='type'?'sarkari':'');$('f-edu').querySelectorAll('input').forEach(e=>e.checked=(j?.edu||[]).includes(e.value));$('fm').textContent='';if(!$('dlg').open)$('dlg').showModal()}
 $('f-edu').insertAdjacentHTML('beforeend',['10','12','iti','grad','pg'].map(k=>`<label><input type="checkbox" id="fe-${k}" value="${k}">${E[k]}</label>`).join(''));
 $('fe').innerHTML='<option value="">सभी योग्यता</option>'+['10','12','iti','grad','pg'].map(k=>`<option value="${k}">${E[k]}</option>`).join('');
-for(const k of['admit','result','key','admission','documents','syllabus'])$('u-'+k).innerHTML=(up[k]||[]).filter(x=>!x[3]||x[3]>=today()).map(([a,b,u])=>`<li><a href="${esc(go(u))}"${tgt(go(u))}>${esc(a)}</a>${esc(b)}</li>`).join('');fill();
+for(const k of['admit','result','key','admission','documents','syllabus'])$('u-'+k).innerHTML=(up[k]||[]).filter(x=>!x[3]||x[3]>=today()).map(x=>{const[a,b,u]=x;return`<li><a href="${esc(go(x[6]||u))}"${tgt(go(x[6]||u))}>${esc(a)}</a>${upw(k,x)||esc(b)}</li>`}).join('');fill();
 {const L=window.JOSH;$('josh').textContent=L[Math.floor(Date.parse(today())/864e5)%L.length]}if(!$('ft').innerHTML)$('ft').innerHTML=FOOTER('https://naukritak.online/');
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw();$('tabs').querySelector(`[data-t=${tab}]`).focus()}};
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const i=b.dataset.s;save(i);$('list').querySelector(`[data-s="${CSS.escape(i)}"]`)?.focus()}};
