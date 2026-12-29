@@ -2487,6 +2487,7 @@ window.JOBS = [
   "pay": "₹27,850 से ₹67,820",
   "note": "तय अवधि की नौकरी: पहले 5 साल, काम के आधार पर आगे बढ़ सकती है। आवेदन 5 जनवरी 2027 से शुरू होगा।",
   "url": "https://www.nmdc.co.in/careers",
+  "pdf": "https://www.nmdc.co.in/cms-admin/Upload/Media_Gallery/be91f1b725934ac5aa6f11507b37e8f0_20261224143419179.pdf",
   "sel": "कंप्यूटर या टैब पर परीक्षा और ट्रेड टेस्ट",
   "basis": "तय अवधि",
   "cat": {
