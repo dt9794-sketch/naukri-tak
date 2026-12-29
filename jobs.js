@@ -2,6 +2,163 @@
 window.CHECKED = "2026-12-29";
 window.JOBS = [
  {
+  "type": "sarkari",
+  "state": "छत्तीसगढ़",
+  "basis": "नियमित",
+  "id": "cgpsc-state-service-2027",
+  "josh": "तहसील की जिस कुर्सी के सामने लोग उम्मीद लेकर खड़े होते हैं, उस पर बैठने वाला भी कभी आपकी तरह तैयारी कर रहा था।",
+  "short": "CGPSC राज्य सेवा",
+  "sub": "छत्तीसगढ़ PSC",
+  "title": "CGPSC राज्य सेवा परीक्षा 2026",
+  "org": "छत्तीसगढ़ लोक सेवा आयोग",
+  "posts": 143,
+  "edu": [
+   "grad"
+  ],
+  "qual": "किसी भी विषय में स्नातक",
+  "start": "2027-01-04",
+  "last": "2027-02-02",
+  "age": "21 से 30 वर्ष, DSP के लिए 21 से 28 वर्ष (1 जनवरी 2026 को)। छत्तीसगढ़ के मूल निवासियों के लिए DSP छोड़कर बाकी पदों पर 35 वर्ष तक",
+  "fee": "सामान्य और दूसरे राज्य ₹400, छत्तीसगढ़ के SC/ST/OBC और दिव्यांग ₹300, पोर्टल शुल्क अलग",
+  "pay": "पद के अनुसार मूल वेतन ₹25,300 से ₹56,100",
+  "sel": "प्रारंभिक परीक्षा, मुख्य परीक्षा, इंटरव्यू",
+  "dates": [
+   [
+    "फ़ॉर्म शुरू",
+    "4 जनवरी 2027, दोपहर 12 बजे"
+   ],
+   [
+    "फ़ॉर्म में मुफ़्त सुधार",
+    "3 से 5 फ़रवरी 2027"
+   ],
+   [
+    "प्रारंभिक परीक्षा",
+    "25 अप्रैल 2027"
+   ],
+   [
+    "मुख्य परीक्षा (संभावित)",
+    "3 से 6 अगस्त 2027"
+   ]
+  ],
+  "note": "विज्ञापन 06/2026। नायब तहसीलदार 25, अधीनस्थ लेखा सेवा 21, सहायक अधीक्षक भू-अभिलेख 18, DSP 16, डिप्टी कलेक्टर 10 और दूसरे पद। शुल्क जल्दी भर दें: कुछ जगह शुल्क की आखिरी तारीख 28 जनवरी भी बताई गई है। आरक्षण और उम्र में छूट केवल छत्तीसगढ़ के मूल निवासियों को।",
+  "url": "https://psc.cg.gov.in/",
+  "apply": "https://psc.cg.gov.in/",
+  "pdf": "https://psc.cg.gov.in/PDFs/advertisement/STATE_SERVICE_EXAMINATION-2026_ADVERTISEMENT%20(29-12-2026).pdf"
+ },
+ {
+  "type": "sarkari",
+  "state": "पूरे भारत में",
+  "basis": "नियमित",
+  "id": "assam-rifles-technical-tradesman-2026",
+  "josh": "जिस औज़ार पर आपका हाथ बैठ चुका है, वही अब सरहद की हिफ़ाज़त में काम आ सकता है।",
+  "short": "असम राइफल्स ट्रेड्समैन",
+  "sub": "असम राइफल्स",
+  "title": "असम राइफल्स टेक्निकल और ट्रेड्समैन रैली भर्ती",
+  "org": "महानिदेशालय असम राइफल्स (गृह मंत्रालय)",
+  "posts": 354,
+  "edu": [
+   "10",
+   "iti",
+   "12"
+  ],
+  "qual": "पद के अनुसार 10वीं, 10वीं के साथ ITI, या 12वीं के साथ ITI/डिप्लोमा",
+  "start": "2026-12-29",
+  "last": "2027-01-18",
+  "time": "रात 11:59 तक",
+  "age": "18 से 23 वर्ष, कुछ पदों पर 25 वर्ष (1 जुलाई 2026 को)",
+  "fee": "₹100, SC/ST और पूर्व सैनिक को छूट",
+  "sel": "शारीरिक माप और दौड़, कंप्यूटर परीक्षा, ट्रेड टेस्ट, दस्तावेज़ जाँच, मेडिकल",
+  "dates": [
+   [
+    "पहली बार फ़ॉर्म",
+    "15 नवंबर से 14 दिसंबर 2026"
+   ],
+   [
+    "दोबारा खुला",
+    "29 दिसंबर 2026 से 18 जनवरी 2027"
+   ]
+  ],
+  "note": "फ़ॉर्म दोबारा खुला है। केवल पुरुषों के लिए। सबसे ज़्यादा 124 पद वारंट ऑफ़िसर (साइफर) के हैं, जिनमें 12वीं के साथ ITI या संबंधित डिग्री चाहिए। आर्मरर और मेसन के लिए 10वीं काफ़ी है। अपने राज्य का मूल निवास प्रमाण पत्र ज़रूरी है। रैली की तारीख बाद में बताई जाएगी।",
+  "url": "https://www.assamrifles.gov.in/",
+  "apply": "https://assamrifles.mha.gov.in/onlineapp/Default.aspx",
+  "pdf": "https://www.assamrifles.gov.in/ar-recruitment-pdf-viewer/9464",
+  "cat": {
+   "p": {
+    "UR": 145,
+    "EWS": 34,
+    "OBC": 97,
+    "SC": 53,
+    "ST": 25
+   },
+   "f": {
+    "UR": 100,
+    "EWS": 100,
+    "OBC": 100,
+    "SC": 0,
+    "ST": 0,
+    "EX": 0
+   },
+   "a": {
+    "UR": 0,
+    "EWS": 0,
+    "OBC": 3,
+    "SC": 5,
+    "ST": 5
+   }
+  }
+ },
+ {
+  "type": "samvida",
+  "state": "हरियाणा",
+  "basis": "संविदा",
+  "id": "hppa-crid-haryana-2027",
+  "josh": "हर परिवार का सही रिकॉर्ड ही उसे उसकी योजना तक पहुँचाता है। वह रिकॉर्ड सँभालने वाला दिमाग़ आपका हो सकता है।",
+  "short": "हरियाणा HPPA मैनेजर",
+  "sub": "परिवार पहचान",
+  "title": "हरियाणा परिवार पहचान प्राधिकरण: जिला मैनेजर, ज़ोनल मैनेजर, फ़ील्ड कोऑर्डिनेटर",
+  "org": "हरियाणा परिवार पहचान प्राधिकरण (HPPA)",
+  "posts": 275,
+  "edu": [
+   "grad"
+  ],
+  "qual": "कंप्यूटर साइंस या IT में B.E/B.Tech। फ़ील्ड कोऑर्डिनेटर के लिए B.E/B.Tech, M.Sc या MBA। अनुभव: जिला मैनेजर 7 साल, बाकी 4 साल",
+  "start": "2026-12-29",
+  "last": "2027-01-07",
+  "pay": "जिला मैनेजर ₹39,200, बाकी ₹25,200 प्रति माह",
+  "sel": "स्किल टेस्ट, जिला मैनेजर के लिए इंटरव्यू भी",
+  "note": "यह संविदा पैनल है। जिला मैनेजर 25, ज़ोनल मैनेजर 200, फ़ील्ड कोऑर्डिनेटर (प्रोग्रामर) 50। विज्ञापन में आवेदन शुल्क नहीं लिखा है।",
+  "url": "https://hppa.haryana.gov.in/",
+  "apply": "https://hppa.haryana.gov.in/Advertisement_Technical.aspx",
+  "pdf": "https://hppa.haryana.gov.in/Docs/Detail_Document.pdf"
+ },
+ {
+  "type": "samvida",
+  "state": "उत्तराखंड",
+  "basis": "संविदा",
+  "id": "esic-haridwar-faculty-2026",
+  "josh": "नए मेडिकल कॉलेज की पहली पीढ़ी के शिक्षक उसकी पहचान गढ़ते हैं। उस पहचान में आपका नाम भी हो सकता है।",
+  "short": "ESIC हरिद्वार फैकल्टी",
+  "sub": "ESIC मेडिकल",
+  "title": "ESIC मेडिकल कॉलेज हरिद्वार: प्रोफ़ेसर और सीनियर रेजिडेंट (वॉक-इन)",
+  "org": "ESIC मेडिकल कॉलेज और अस्पताल, हरिद्वार",
+  "posts": 140,
+  "edu": [
+   "pg"
+  ],
+  "qual": "NMC के नियम के अनुसार पद की मेडिकल योग्यता और चालू पंजीकरण",
+  "start": "2026-12-29",
+  "last": "2026-12-31",
+  "time": "सुबह 9 से 10 बजे के बीच पहुँचें",
+  "mode": "walkin",
+  "age": "प्रोफ़ेसर वर्ग अधिकतम 69 वर्ष, सीनियर रेजिडेंट अधिकतम 45 वर्ष",
+  "fee": "सामान्य ₹500 (डिमांड ड्राफ़्ट), SC/ST, महिला और दिव्यांग को शुल्क नहीं",
+  "pay": "प्रोफ़ेसर ₹2,67,336, एसोसिएट प्रोफ़ेसर ₹1,77,773, असिस्टेंट प्रोफ़ेसर और सीनियर रेजिडेंट ₹1,52,731 प्रति माह",
+  "sel": "दस्तावेज़ जाँच और इंटरव्यू",
+  "note": "इंटरव्यू 31 दिसंबर को हरिद्वार में। प्रोफ़ेसर 14, एसोसिएट प्रोफ़ेसर 20, असिस्टेंट प्रोफ़ेसर 33, सीनियर रेजिडेंट 73। संविदा 1 साल की, 3 साल तक बढ़ सकती है। भरा हुआ फ़ॉर्म और दस्तावेज़ साथ ले जाएँ।",
+  "url": "https://www.esic.gov.in",
+  "pdf": "https://esic.gov.in/attachments/recruitmentfile/Walk_in_Interview_on_31_12_2026_for_recruitment_of_Faculty_and_Senior_Residents_on_a_contract_basis_at_ESIC_Medical_College_amp_Hospital_Haridwar_1798533280.pdf"
+ },
+ {
   "type": "samvida",
   "state": "गुजरात",
   "id": "bisag-n-young-professional-2027",
@@ -5057,39 +5214,22 @@ window.PROMO = [];
 window.UPDATES = {
  "admit": [
   [
+   "CPRI टेक्नीशियन, असिस्टेंट, MTS: परीक्षा शहर की सूचना",
+   "28 दिसंबर को जारी, परीक्षा 9 या 10 जनवरी 2027 (संभावित)",
+   "https://cpri-admin.onlineapplication.org.in/#/app/exam-city",
+   "",
+   "2026-12-28",
+   "",
+   "info/admit-05afc418.html"
+  ],
+  [
    "RRB NTPC 12वीं स्तर: परीक्षा शहर की सूचना",
-   "25 दिसंबर को जारी, परीक्षा 2 से 11 जनवरी 2027",
+   "25 दिसंबर को जारी, परीक्षा 2 से 11 जनवरी 2027, एडमिट कार्ड परीक्षा से 4 दिन पहले",
    "https://rrb.digialm.com/EForms/configuredHtml/33244/103752/mU0yirEpuSEcHMuZRp/login.html",
    "",
    "2026-12-25",
    "",
    "info/admit-6018be40.html"
-  ],
-  [
-   "HPRCA शिक्षक (गणित, अंग्रेज़ी, कॉमर्स, इकोनॉमिक्स): एडमिट कार्ड",
-   "24 दिसंबर को जारी, परीक्षा 28 और 29 दिसंबर 2026",
-   "https://hprca.hp.gov.in/latest-notifications",
-   "",
-   "2026-12-24",
-   [
-    [
-     "गणित",
-     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103974/vhP829mACEPr2v9vtY/Index.html"
-    ],
-    [
-     "अंग्रेज़ी",
-     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103941/u1WmEquDl0jc4OEVoo/Index.html"
-    ],
-    [
-     "कॉमर्स",
-     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103975/AV9SV0ajQyilsrNgZ5/Index.html"
-    ],
-    [
-     "इकोनॉमिक्स",
-     "https://cdn3.digialm.com/EForms/configuredHtml/33096/103942/vogl8fgo6lVUU7ey37/Index.html"
-    ]
-   ],
-   "info/admit-4068ace9.html"
   ],
   [
    "इलाहाबाद हाई कोर्ट निजी सचिव: परीक्षा शहर की सूचना",
@@ -5175,6 +5315,11 @@ window.UPDATES = {
  ],
  "result": [
   [
+   "UP सहकारी बैंक असिस्टेंट/कैशियर: अंतिम रिजल्ट",
+   "28 दिसंबर 2026 को जारी, 66 चुने गए",
+   "https://upcisb.upsdc.gov.in/Home/DownloadResultDoc/33"
+  ],
+  [
    "UPSSSC कनिष्ठ सहायक: टाइपिंग परीक्षा का रिजल्ट",
    "28 दिसंबर 2026 को जारी, 22,906 सफल",
    "https://naukritak.online/pdf/upsssc-junior-assistant-typing-result-2026.pdf"
@@ -5192,7 +5337,7 @@ window.UPDATES = {
   [
    "UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक",
    "28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं",
-   "https://upsssc.gov.in/"
+   "https://upsssc.gov.in/online_app/Applicant_Login_MainExamResult.aspx"
   ],
   [
    "SSC GD कांस्टेबल PET/PST रिजल्ट",
@@ -5210,16 +5355,6 @@ window.UPDATES = {
    "https://upsssc.gov.in/Online_App/Results.aspx?ID=179&Result_Type=P&Exam_Code=7&Advt_Code=737&Dept_Code=670&Post_Code=1&OnlyIntview=No"
   ],
   [
-   "UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट",
-   "22 दिसंबर 2026, 1,852 सफल",
-   "https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo="
-  ],
-  [
-   "RRB JE CBT 1 रिजल्ट (CEN 04/2026)",
-   "21 दिसंबर 2026, स्कोर कार्ड 5 जनवरी तक",
-   "https://rrb.digialm.com/EForms/configuredHtml/33244/102815/9hhNyUtYzKG0WENxBk/login.html"
-  ],
-  [
    "SSC स्टेनोग्राफर ग्रेड C और D रिजल्ट",
    "23 दिसंबर 2026",
    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf"
@@ -5231,6 +5366,15 @@ window.UPDATES = {
   ]
  ],
  "key": [
+  [
+   "CISF ASI पैरामेडिकल (फार्मासिस्ट, एक्स-रे, लैब टेक्नीशियन)",
+   "29 दिसंबर को जारी, आपत्ति की अंतिम तारीख लॉगिन के बाद दिखेगी",
+   "https://cdn.digialm.com/EForms/configuredHtml/1258/103754/Jl4uak86Bzlhg8POR0/login.html",
+   "",
+   "",
+   "",
+   "info/key-a3e2a5ca.html"
+  ],
   [
    "SSC हिंदी अनुवादक (JHT): अंतिम उत्तर कुंजी और अंक",
    "28 दिसंबर को जारी, 27 जनवरी 2027 तक देख सकते हैं",
@@ -5293,15 +5437,6 @@ window.UPDATES = {
     ]
    ],
    "info/key-995a6095.html"
-  ],
-  [
-   "RPSC RAS प्रारंभिक परीक्षा: अंतिम",
-   "22 दिसंबर 2026",
-   "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf",
-   "",
-   "",
-   "",
-   "info/key-06a28d76.html"
   ],
   [
    "UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक",
