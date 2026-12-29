@@ -5166,7 +5166,7 @@ window.UPDATES = {
   [
    "UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक",
    "28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं",
-   "https://upsssc.gov.in/AllNotifications.aspx"
+   "https://upsssc.gov.in/"
   ],
   [
    "SSC GD कांस्टेबल PET/PST रिजल्ट",
@@ -5266,10 +5266,27 @@ window.UPDATES = {
   [
    "UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक",
    "24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक",
-   "https://upsssc.gov.in/AllNotifications.aspx",
+   "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8=",
    "",
    "",
-   "",
+   [
+    [
+     "कंप्यूटर संवर्ग",
+     "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8="
+    ],
+    [
+     "वेटनरी फार्मासिस्ट",
+     "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANrQY4YdCS9+D6y9T6X3jtJrNwtdOWaFQM="
+    ],
+    [
+     "पशुधन प्रसार अधिकारी",
+     "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAAOlgTi2f550rirUU4davUkit4daQa7wDYI="
+    ],
+    [
+     "विधान भवन रक्षक",
+     "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANziXfoK896tDfbpgmCcJuN14xBHGpA1wk="
+    ]
+   ],
    "info/key-6914fd4f.html"
   ],
   [

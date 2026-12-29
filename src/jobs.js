@@ -225,7 +225,7 @@ result:[
 ["UPSSSC कनिष्ठ सहायक: टाइपिंग परीक्षा का रिजल्ट","28 दिसंबर 2026 को जारी, 22,906 सफल","https://naukritak.online/pdf/upsssc-junior-assistant-typing-result-2026.pdf"],
 ["MP पुलिस सूबेदार (स्टेनो), ASI: पहले चरण का रिजल्ट","28 दिसंबर 2026 को जारी","https://esb.mp.gov.in/results/RESULT_26/Subedar_Steno_ASI_RES26/default_Results.htm"],
 ["BSF, CRPF, CISF ASI (स्टेनो): CBT रिजल्ट","28 दिसंबर 2026 को जारी, 4,534 स्किल टेस्ट के लिए चुने","https://d3t79nicn48uzj.cloudfront.net/bsf/custom/1798462643.pdf"],
-["UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक","28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं","https://upsssc.gov.in/AllNotifications.aspx"],
+["UPSSSC कनिष्ठ विश्लेषक (खाद्य): मुख्य परीक्षा के अंक","28 दिसंबर 2026, 4 जनवरी तक देख सकते हैं","https://upsssc.gov.in/"],
 ["SSC GD कांस्टेबल PET/PST रिजल्ट","24 दिसंबर 2026","https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_ctgd2026_24122026.pdf"],
 ["UPSSSC व्यायाम प्रशिक्षक, युवा कल्याण अधिकारी, खेल निदेशालय: मुख्य परीक्षा की सूची","23 दिसंबर 2026, 11 जनवरी तक देख सकते हैं","https://upsssc.gov.in/ResultsDire.aspx"],
 ["UPSSSC फार्मासिस्ट मुख्य परीक्षा रिजल्ट","22 दिसंबर 2026, 1,852 सफल","https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo="],
@@ -241,7 +241,7 @@ key:[
 ["UPSSSC ऑडिटर, सहायक लेखाकार मुख्य परीक्षा","23 दिसंबर 2026","https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik="],
 ["UGC NET दिसंबर 2026","27 दिसंबर 2026","https://ugcnet.nta.nic.in/"],
 ["RPSC RAS प्रारंभिक परीक्षा: अंतिम","22 दिसंबर 2026","https://rpsc.rajasthan.gov.in/Static/AnswerKeys/FEE41C1F-E870-453E-8E71-1CDC58C6DE14.pdf"],
-["UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक","24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक","https://upsssc.gov.in/AllNotifications.aspx"],
+["UPSSSC कंप्यूटर संवर्ग, वेटनरी फार्मासिस्ट, पशुधन प्रसार अधिकारी, विधान भवन रक्षक","24 दिसंबर को जारी, आपत्ति की सूचना 30 दिसंबर तक","https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8=","","",[["कंप्यूटर संवर्ग", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8="], ["वेटनरी फार्मासिस्ट", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANrQY4YdCS9+D6y9T6X3jtJrNwtdOWaFQM="], ["पशुधन प्रसार अधिकारी", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAAOlgTi2f550rirUU4davUkit4daQa7wDYI="], ["विधान भवन रक्षक", "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANziXfoK896tDfbpgmCcJuN14xBHGpA1wk="]]],
 ["सुप्रीम कोर्ट जूनियर कोर्ट अटेंडेंट","28 दिसंबर को जारी, आपत्ति 29 दिसंबर रात 11:55 तक","https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html"],
 ["हरियाणा HTET 2026","28 दिसंबर को जारी, आपत्ति 30 दिसंबर शाम 5 बजे तक","https://bseh.org.in/"]
 ],
