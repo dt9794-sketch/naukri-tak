@@ -53,6 +53,8 @@ const LV=JOBS.filter(j=>!j.last||j.last>=today);
 const HT=`Naukri Tak: Latest Government Jobs in UP ${seo.Y} | Sarkari Naukri`,HD=`Sarkari Naukri ${seo.Y}: ${LV.length} चालू भर्तियाँ, ${num(LV.reduce((a,j)=>a+(+j.posts||0),0))} पद। UP Govt Jobs, Police, Railway, Bank, संविदा और प्राइवेट नौकरी के फ़ॉर्म, अंतिम तिथि, Admit Card, Result, Answer Key।`;
 h=h.replace(/<meta name="claude:search".*\n/,'').replace('<title>नौकरी तक</title>',`<title>${HT}</title>`).replace(/<meta name="description".*\n/,`<meta name="description" content="${HD}"><meta name="google-site-verification" content="6b9ykwkblBIXDNpa5RpwGgQE7W3C4XmyvTzMVndr6GI" />${meta(HT,HD,'')}${seo.homeLd}\n`);
 swap('href="https://naukritak.online/yojana/','href="yojana/');swap("'#job-'+id","'job/'+id+'.html'");swap(GF,PF);swap('<style>','<style>'+FC+'\n');
+// पहली झलक पूरे पेज की ही दिखे, ताकि ऊपर के डिब्बे बाद में आकर सूची को नीचे न धकेलें
+{const sc='<script src="jobs.js"></script><script src="view.js"></script>';swap(sc,'');swap('</head>',sc+'<link rel="expect" href="#rdy" blocking="render"></head>');swap('</script></body>','</script><i id="rdy" hidden></i></body>')}
 // होम पर भर्ती का पूरा ब्योरा नहीं भेजते (jobs.js छोटी): पुराना #job- लिंक सीधे भर्ती के पेज पर जाता है
 swap("const j=all().find(j=>j.id===id),D=$('detail');","const j=all().find(j=>j.id===id),D=$('detail');if(j){location.replace('job/'+id+'.html');return}");
 for(const k of['sarkari','samvida','tenth'])swap(`<ul id="b-${k}"></ul>`,`<ul id="b-${k}">${JOBS.filter(j=>(k==='tenth'?window.TENTH(j):j.type===k&&!window.TENTH(j))&&(!j.last||j.last>=today)).sort(seo.near).map(j=>`<li><a href="job/${j.id}.html">${esc(j.title)}</a></li>`).join('')}</ul>`);
