@@ -17,3 +17,6 @@ b.onclick=async()=>{if(!can){say(/iPhone|iPad/.test(navigator.userAgent)?'iPhone
   if(p!=='granted'){say(p==='denied'?'सूचना ब्लॉक है। ब्राउज़र में पते के पास वाले निशान से Notifications को Allow करें।':'सूचना चालू करने के लिए Allow दबाएँ।');return}
   const O=await lim(load());await lim(O.User.PushSubscription.optIn());set(1);ui(true);say('सूचना चालू हो गई।');if(!keep)setTimeout(()=>{W.hidden=true},4000)
  }catch(e){say('अभी सूचना चालू नहीं हो पाई। इंटरनेट देखकर दोबारा दबाएँ।')}finally{b.disabled=false}}})();
+// लिंक पर उँगली या माउस आते ही पेज पहले से मँगाना, ताकि दबाते ही खुले; धीमे नेटवर्क पर ताज़ा कॉपी आए तो ऊपर वाले पेज को बदलना
+{const s=navigator.serviceWorker,d=new Set,g=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!s||!s.controller||a.origin!==location.origin||(navigator.connection||{}).saveData)return;const p=a.pathname;if(p===location.pathname||!/(\/|\.html)$/.test(p)||d.has(p))return;d.add(p);setTimeout(()=>d.delete(p),15000);s.controller.postMessage({nt:'lao',u:p})};
+addEventListener('touchstart',g,{passive:true});addEventListener('mouseover',g,{passive:true});if(s)s.addEventListener('message',e=>{if(e.data==='nt-naya'&&scrollY<200)location.reload()})}
