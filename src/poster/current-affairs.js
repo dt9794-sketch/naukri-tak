@@ -19,7 +19,7 @@ const foot=(t)=>`<div style="position:absolute;left:0;right:0;bottom:0;height:18
 <div class="qr" style="position:absolute;right:40px;bottom:24px;width:228px;padding:12px;box-shadow:0 0 0 5px #ff8a0c"><div style="width:204px;margin:auto">${qr}</div><p style="font-size:30px;margin-top:6px">चैनल खोलें</p></div>`;
 // नीचे QR के बगल में केवल एक भर्ती (उपयोगकर्ता, 29-12-2026)। दिखाई गई भर्ती कम से कम 7 दिन बाद ही दोबारा; बीच में केवल तब, जब उसकी अंतिम तारीख आज या कल हो। jobs-shown.json में हिसाब; उसी दिन दोबारा चलाने पर वही भर्ती रहती है
 global.window={};eval(fs.readFileSync(R+'src/jobs.js','utf8'));const day=n=>new Date(Date.now()+5.5*36e5+n*864e5).toISOString().slice(0,10),MM='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(','),SF=__dirname+'/jobs-shown.json',SH=fs.existsSync(SF)?JSON.parse(fs.readFileSync(SF)):[];
-const open=window.JOBS.filter(j=>j.type!=='private'&&j.posts&&j.start&&j.start<=day(0)&&j.last>=day(0)&&!/अप्रेंटिस/.test(j.title)).sort((a,b)=>b.posts-a.posts),sd=j=>SH.filter(x=>x[0]===j.id).map(x=>x[1]).sort().pop()||'',t0=SH.find(x=>x[1]===day(0));
+const open=window.JOBS.filter(j=>j.type!=='private'&&j.posts&&j.start&&j.start<=day(0)&&j.last>=day(0)&&!/अप्रेंटिस/.test(j.title)).sort((a,b)=>b.posts-a.posts),sd=j=>SH.filter(x=>x[0]===j.id).map(x=>x[1]).sort().pop()||'',PM=new Date(Date.now()+5.5*36e5).getUTCHours()>=14,/* शाम के पोस्टर में सुबह वाली भर्ती नहीं */t0=SH.filter(x=>x[1]===day(0))[PM?1:0];
 const J=(t0&&open.find(j=>j.id===t0[0]))||open.find(j=>sd(j)&&sd(j)<day(-1)&&j.last<=day(1))||open.find(j=>sd(j)<=day(-7)&&j.last>=day(2));if(!J)throw Error('दिखाने लायक भर्ती नहीं मिली');
 if(!t0){SH.push([J.id,day(0)]);fs.writeFileSync(SF,JSON.stringify(SH)+'\n')}console.log('भर्ती:',J.id,J.posts,J.last);
 const lastD=`${+J.last.slice(8)} ${MM[+J.last.slice(5,7)-1]}`,jobBox=`<div style="position:absolute;left:40px;top:1021px;width:752px;height:126px;background:#fff;border:5px solid #0a7d3e;border-radius:24px;overflow:hidden;display:flex;box-shadow:0 6px 18px #0b21462e"><div style="background:#0a7d3e;color:#fff;width:126px;flex:none;display:grid;place-items:center;text-align:center;font:800 33px/1.15 A;padding-top:8px">${J.last<=day(1)?'आखिरी<br>मौका':'आज की<br>भर्ती'}</div><div style="flex:1;min-width:0;padding:15px 16px 0;white-space:nowrap"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b style="font:800 38px/1.1 A;color:#0b2f8a">${J.short||J.title}</b><b style="font:800 40px/1 B;color:#d14a00">${J.posts.toLocaleString('en-IN')} पद</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:7px;font:600 29px/1.2 A;color:#33475f"><span style="overflow:hidden;text-overflow:ellipsis;padding-top:3px">${J.qual.split('।')[0]+(/CCC/.test(J.qual)&&!/CCC/.test(J.qual.split('।')[0])?', CCC':'')}</span><b style="font:800 29px/1.2 A;color:#c01010;padding-top:3px">अंतिम: ${lastD}</b></div></div></div>`;
@@ -33,15 +33,17 @@ const A=`<style>${css}body{background:linear-gradient(#e6f4ff,#c9e6ff)}.g{color:
 <div style="position:absolute;left:40px;right:40px;top:746px;display:flex;gap:20px">${card('UP: उत्तरी क्षेत्र में प्रथम','#d14a00','<span class="sm">जिले</span><br>ललितपुर, अलीगढ़, चित्रकूट<br><span class="sm">नगर निगम</span><br>गोरखपुर, गाज़ियाबाद')}${card('UP: उत्तरी क्षेत्र में द्वितीय','#0a63c2','<span class="sm">जिले</span><br>मुज़फ़्फ़रनगर<br>जालौन')}</div>
 ${jobBox}${foot('करेंट अफेयर्स और नौकरी की खबर')}`;
 const it=(n,c,q2,a,m)=>`<div style="display:flex;background:#fff;border-radius:24px;overflow:hidden;margin-bottom:11px;box-shadow:0 6px 18px #0b21461c"><div style="background:${c};color:#fff;width:84px;flex:none;display:grid;place-items:center;font:800 58px/1 B;padding-top:12px">${n}</div><div style="padding:11px 22px 4px"><div style="font:600 32px/1.2 A;color:#33475f">${q2}</div><div style="font:800 40px/1.18 A;color:${c}">${a}</div><div style="font:600 28px/1.2 A;color:#33475f">${m}</div></div></div>`;
-const B=`<style>${css}body{background:#fff6ec}</style>${top('linear-gradient(120deg,#c22c00,#ff8a0c)','29 दिसंबर 2026')}
-<h1 style="position:absolute;left:40px;top:194px;font:800 72px/1.1 B;color:#021a4a;white-space:nowrap">परीक्षा के 5 ज़रूरी सवाल</h1>
+// P: UPPSC/UPSSSC स्तर के पुराने प्रश्नों जैसे सवाल का निशान (उपयोगकर्ता, 30-12-2026: उस दिन के करेंट अफेयर्स + PYQ टाइप सवाल)
+const P='<b style="background:#021a4a;color:#ffd35c;border-radius:9px;padding:4px 10px 0;margin-right:10px;font:800 24px/1 A;display:inline-block;vertical-align:4px;height:30px">PYQ टाइप</b>';
+const B=`<style>${css}body{background:#fff6ec}</style>${top('linear-gradient(120deg,#c22c00,#ff8a0c)','30 दिसंबर 2026')}
+<h1 style="position:absolute;left:40px;top:194px;font:800 72px/1.1 B;color:#021a4a;white-space:nowrap">आज के 5 ज़रूरी सवाल</h1>
 <div style="position:absolute;left:40px;right:40px;top:286px">
-${it(1,'#0a63c2','7वें राष्ट्रीय जल पुरस्कार में जल संसाधन प्रबंधन में पहला राज्य?','उत्तर प्रदेश','हरियाणा दूसरे और गुजरात तीसरे स्थान पर')}
-${it(2,'#c2185b','एक साल में 1,000 महिला T20I रन बनाने वाली पहली खिलाड़ी?','शेफाली वर्मा','26 दिसंबर को दक्षिण अफ़्रीका के ख़िलाफ़, बेनोनी में')}
-${it(3,'#0a7d3e','28 दिसंबर को राज्यसभा ने रेलवे का कौन सा विधेयक पास किया?','रेलवे (संशोधन) विधेयक, 2026','रेल अधिनियम, 1989 में बदलाव के लिए')}
-${it(4,'#7b1fa2','2026 की आखिरी "मन की बात" कौन सी कड़ी थी?','141वीं कड़ी','27 दिसंबर 2026 को प्रसारित')}
-${it(5,'#c24400','भारत में अब कुल कितने रामसर स्थल हैं?','103 रामसर स्थल','2026 में 7 नए जुड़े, सुखना और सौज झील भी शामिल')}</div>
+${it(1,'#0a63c2','FIDE विश्व रैपिड शतरंज चैंपियनशिप 2026 किसने जीती?','प्रणव वी (भारत)','विश्वनाथन आनंद के बाद ओपन खिताब जीतने वाले दूसरे भारतीय')}
+${it(2,'#0a7d3e','29 दिसंबर को राष्ट्रपति ने "राष्ट्रपति उद्यान" का उद्घाटन कहाँ किया?','देहरादून, उत्तराखंड','करीब 132 एकड़ में, 1 जनवरी 2027 से आम लोगों के लिए खुलेगा')}
+${it(3,'#c2185b','विक्रम मिस्री की जगह भारत का नया विदेश सचिव किसे नियुक्त किया गया?','पवन कपूर','1990 बैच के IFS अधिकारी, 30 दिसंबर से पद संभालने का आदेश')}
+${it(4,'#7b1fa2',P+'कांग्रेस के 1916 के लखनऊ अधिवेशन के अध्यक्ष कौन थे?','अंबिका चरण मजूमदार','इसी साल कांग्रेस और मुस्लिम लीग का लखनऊ समझौता हुआ')}
+${it(5,'#c24400',P+'ग्राम पंचायतों के गठन की बात संविधान के किस अनुच्छेद में है?','अनुच्छेद 40','राज्य के नीति निदेशक तत्व, भाग 4')}</div>
 ${jobBox}${foot('करेंट अफेयर्स और नौकरी की खबर')}`;
 const q=await(await b.newContext({viewport:{width:1080,height:1350},deviceScaleFactor:2})).newPage();
-for(const[n,h]of[['current-affairs-1',A],['current-affairs-2',B]]){await q.setContent('<!DOCTYPE html><meta charset=utf-8>'+h);await q.evaluate(()=>document.fonts.ready);await q.screenshot({path:n+'.png'})}
+for(const[n,h]of[['current-affairs-2',B]]){await q.setContent('<!DOCTYPE html><meta charset=utf-8>'+h);await q.evaluate(()=>document.fonts.ready);await q.screenshot({path:n+'.png'})}
 await b.close()})()
