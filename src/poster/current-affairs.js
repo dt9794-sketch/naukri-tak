@@ -1,49 +1,36 @@
+// रोज़ का करंट अफेयर्स पोस्टर, 1080x1350. नया सादा डिज़ाइन (उपयोगकर्ता, 30-12-2026: "attractive और simple look")
+// रोज़ केवल D बदलें। photo.jpg काम वाले फ़ोल्डर में रखें: उसी खबर की PIB फ़ोटो, नीचे "फ़ोटो: PIB"
+const D={date:'30 दिसंबर 2026',pos:'50% 14%',
+hero:['29 दिसंबर को पिनाका के उन्नत लंबी दूरी के रॉकेट का परीक्षण कहाँ हुआ?','चांदीपुर, ओडिशा'],
+news:[['FIDE विश्व रैपिड शतरंज चैंपियनशिप 2026 किसने जीती?','प्रणव वी (भारत)'],['"राष्ट्रपति उद्यान" का उद्घाटन कहाँ हुआ?','देहरादून, उत्तराखंड']],
+pyq:[['कांग्रेस के 1916 के लखनऊ अधिवेशन के अध्यक्ष कौन थे?','अंबिका चरण मजूमदार'],['ग्राम पंचायतों के गठन की बात किस अनुच्छेद में है?','अनुच्छेद 40']]};
 const{chromium}=require('playwright'),fs=require('fs'),QR=require('qrcode');const R=require('path').join(__dirname,'../../');
-(async()=>{const b=await chromium.launch();
-const c=await b.newContext({viewport:{width:390,height:800},deviceScaleFactor:2,serviceWorkers:'block',reducedMotion:'reduce'});
-await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='naukritak.online')return r.abort();const f=R+(u.pathname==='/'?'index.html':u.pathname.slice(1));fs.existsSync(f)?r.fulfill({path:f}):r.abort()});
-const p=await c.newPage();await p.goto('https://naukritak.online/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(800);await p.screenshot({path:'site.png'});
-const logo='data:image/svg+xml;base64,'+fs.readFileSync(R+'src/logo.svg').toString('base64'),site='data:image/png;base64,'+fs.readFileSync('site.png').toString('base64');
+(async()=>{const logo='data:image/svg+xml;base64,'+fs.readFileSync(R+'src/logo.svg').toString('base64'),photo='data:image/jpeg;base64,'+fs.readFileSync('photo.jpg').toString('base64');
 const qr=await QR.toString('https://www.youtube.com/@Naukaritak78',{type:'svg',margin:1,errorCorrectionLevel:'M',color:{dark:'#021a4a'}});
 const ff=(n,d,w)=>['devanagari','latin'].map(s=>`@font-face{font-family:'${n}';font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`node_modules/@fontsource/${d}/files/${d}-${s}-${w}-normal.woff2`).toString('base64')});unicode-range:${s==='latin'?'U+0000-00FF,U+20B9,U+2013':'U+0900-097F,U+200C-200D,U+25CC'}}`).join('');
-const css=ff('B','baloo-2',800)+ff('B','baloo-2',700)+ff('A','anek-devanagari',600)+ff('A','anek-devanagari',800)+`
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;position:relative;overflow:hidden;font:600 36px/1.35 A;color:#0b2146}
-.hd{display:flex;align-items:center;gap:22px}.hd img{width:128px}.hd b{font:800 60px/1 B;letter-spacing:1px;display:block}.hd span{font:700 32px/1.2 B}
-.qr{background:#fff;border-radius:26px;padding:16px;text-align:center}.qr svg{display:block;width:100%}.qr p{font:800 27px/1.25 A;margin-top:8px;color:#021a4a}
-.url{font:800 62px/1 B}`;
-const wave=(a,b2)=>`<svg viewBox="0 0 1080 260" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:1080px;height:215px"><path d="M0 36Q270 -26 540 26T1080 10V260H0Z" fill="${a}"/><path d="M0 62Q270 14 540 56T1080 40V260H0Z" fill="${b2}"/></svg>`;
-const ic={s:'M4 21V10l8-6 8 6v11h-5v-6H9v6z',c:'M6 2h9l5 5v15H6zM9 12h8v2H9zM9 16h8v2H9z',t:'M12 3 1 9l11 6 9-5v7h2V9zM5 13v4l7 4 7-4v-4l-7 4z',r:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',a:'M3 5h18v14H3zM6 8v5h4V8zM12 9h6v2h-6zM12 13h6v2h-6z',k:'M9 16 5 12l-2 2 6 6L21 8l-2-2z'};
-
-const yt='<svg viewBox="0 0 24 17" style="width:62px;flex:none"><rect width="24" height="17" rx="4.6" fill="#f00"/><path d="M9.6 4.8v7.4l6.3-3.7z" fill="#fff"/></svg>';
-const foot=(t)=>`<div style="position:absolute;left:0;right:0;bottom:0;height:184px;background:#021a4a;border-top:9px solid #ff8a0c"></div><div style="position:absolute;left:40px;bottom:14px;color:#fff"><div style="font:800 32px/1.3 A;color:#ffd35c">${t}</div><div style="display:flex;align-items:center;gap:18px;margin-top:6px">${yt}<b style="font:800 46px/1.1 B;padding-top:6px">youtube.com/@Naukaritak78</b></div><div style="font:700 30px/1.2 B;margin-top:4px;color:#bcd4ff">naukritak.online</div></div>
-<div class="qr" style="position:absolute;right:40px;bottom:24px;width:228px;padding:12px;box-shadow:0 0 0 5px #ff8a0c"><div style="width:204px;margin:auto">${qr}</div><p style="font-size:30px;margin-top:6px">चैनल खोलें</p></div>`;
 // नीचे QR के बगल में केवल एक भर्ती (उपयोगकर्ता, 29-12-2026)। दिखाई गई भर्ती कम से कम 7 दिन बाद ही दोबारा; बीच में केवल तब, जब उसकी अंतिम तारीख आज या कल हो। jobs-shown.json में हिसाब; उसी दिन दोबारा चलाने पर वही भर्ती रहती है
 global.window={};eval(fs.readFileSync(R+'src/jobs.js','utf8'));const day=n=>new Date(Date.now()+5.5*36e5+n*864e5).toISOString().slice(0,10),MM='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(','),SF=__dirname+'/jobs-shown.json',SH=fs.existsSync(SF)?JSON.parse(fs.readFileSync(SF)):[];
 const open=window.JOBS.filter(j=>j.type!=='private'&&j.posts&&j.start&&j.start<=day(0)&&j.last>=day(0)&&!/अप्रेंटिस/.test(j.title)).sort((a,b)=>b.posts-a.posts),sd=j=>SH.filter(x=>x[0]===j.id).map(x=>x[1]).sort().pop()||'',PM=new Date(Date.now()+5.5*36e5).getUTCHours()>=14,/* शाम के पोस्टर में सुबह वाली भर्ती नहीं */t0=SH.filter(x=>x[1]===day(0))[PM?1:0];
 const J=(t0&&open.find(j=>j.id===t0[0]))||open.find(j=>sd(j)&&sd(j)<day(-1)&&j.last<=day(1))||open.find(j=>sd(j)<=day(-7)&&j.last>=day(2));if(!J)throw Error('दिखाने लायक भर्ती नहीं मिली');
 if(!t0){SH.push([J.id,day(0)]);fs.writeFileSync(SF,JSON.stringify(SH)+'\n')}console.log('भर्ती:',J.id,J.posts,J.last);
-const lastD=`${+J.last.slice(8)} ${MM[+J.last.slice(5,7)-1]}`,jobBox=`<div style="position:absolute;left:40px;top:1021px;width:752px;height:126px;background:#fff;border:5px solid #0a7d3e;border-radius:24px;overflow:hidden;display:flex;box-shadow:0 6px 18px #0b21462e"><div style="background:#0a7d3e;color:#fff;width:126px;flex:none;display:grid;place-items:center;text-align:center;font:800 33px/1.15 A;padding-top:8px">${J.last<=day(1)?'आखिरी<br>मौका':'आज की<br>भर्ती'}</div><div style="flex:1;min-width:0;padding:15px 16px 0;white-space:nowrap"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b style="font:800 38px/1.1 A;color:#0b2f8a">${J.short||J.title}</b><b style="font:800 40px/1 B;color:#d14a00">${J.posts.toLocaleString('en-IN')} पद</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:7px;font:600 29px/1.2 A;color:#33475f"><span style="overflow:hidden;text-overflow:ellipsis;padding-top:3px">${J.qual.split('।')[0]+(/CCC/.test(J.qual)&&!/CCC/.test(J.qual.split('।')[0])?', CCC':'')}</span><b style="font:800 29px/1.2 A;color:#c01010;padding-top:3px">अंतिम: ${lastD}</b></div></div></div>`;
-const top=(bg,d)=>`<div style="position:absolute;inset:0 0 auto;height:182px;background:${bg}"></div><div style="position:absolute;left:52px;top:30px;color:#fff" class="hd"><img src="${logo}" style="width:120px"><div><b style="font-size:58px">NAUKRITAK</b><span style="font-size:34px;color:#ffd35c">करेंट अफेयर्स</span></div></div><div style="position:absolute;right:48px;top:58px;background:#fff;color:#021a4a;border-radius:18px;padding:17px 26px 6px;font:800 36px/1.2 A">${d}</div>`;
-const card=(t,c,l)=>`<div style="flex:1;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 18px #0b21461f"><div style="background:${c};color:#fff;font:800 33px/1.2 A;padding:15px 24px 5px">${t}</div><div style="padding:10px 24px 4px;font:800 34px/1.3 A">${l}</div></div>`;
-const A=`<style>${css}body{background:linear-gradient(#e6f4ff,#c9e6ff)}.g{color:#0a63c2}.sm{font:600 29px/1.35 A;color:#33475f}</style>${top('linear-gradient(120deg,#053a8f,#0a86d1)','28 दिसंबर 2026')}
-<h1 style="position:absolute;left:40px;right:40px;top:196px;font:800 84px/1.12 B;color:#0a3f9c">7वाँ राष्ट्रीय <span style="color:#d14a00">जल पुरस्कार</span></h1>
-<div style="position:absolute;left:40px;right:40px;top:298px;font:600 34px/1.3 A">राष्ट्रपति द्रौपदी मुर्मू ने नई दिल्ली के विज्ञान भवन में पुरस्कार दिए। वर्ष 2025 के लिए कुल <b style="color:#d14a00;font-weight:800">69 विजेता</b>।</div>
-<div style="position:absolute;left:40px;right:40px;top:398px;background:#0a3f9c;color:#fff;border-radius:28px;padding:16px 26px 20px"><div style="font:800 37px/1.2 A;color:#ffd35c;padding-top:4px">जल संसाधन प्रबंधन: सबसे अच्छे राज्य</div><div style="display:flex;gap:16px;margin-top:12px">${[['1','उत्तर प्रदेश','#ffc21f'],['2','हरियाणा','#dfe6ee'],['3','गुजरात','#e9a56b']].map(([n,s,k])=>`<div style="flex:${n==='1'?1.45:1};background:${k};color:#0b2146;border-radius:20px;display:flex;align-items:center;gap:14px;padding:12px 16px"><b style="font:800 62px/1 B;padding-top:12px">${n}</b><span style="font:800 ${n==='1'?43:38}px/1.1 A;padding-top:9px">${s}</span></div>`).join('')}</div></div>
-<div style="position:absolute;left:40px;right:40px;top:610px;display:flex;gap:20px">${card('जल जीवन मिशन','#0a7d3e','प्रथम: तमिलनाडु')}${card('जल संचय जनभागीदारी','#8425b5','प्रथम: आंध्र प्रदेश')}</div>
-<div style="position:absolute;left:40px;right:40px;top:746px;display:flex;gap:20px">${card('UP: उत्तरी क्षेत्र में प्रथम','#d14a00','<span class="sm">जिले</span><br>ललितपुर, अलीगढ़, चित्रकूट<br><span class="sm">नगर निगम</span><br>गोरखपुर, गाज़ियाबाद')}${card('UP: उत्तरी क्षेत्र में द्वितीय','#0a63c2','<span class="sm">जिले</span><br>मुज़फ़्फ़रनगर<br>जालौन')}</div>
-${jobBox}${foot('करेंट अफेयर्स और नौकरी की खबर')}`;
-const it=(n,c,q2,a,m)=>`<div style="display:flex;background:#fff;border-radius:24px;overflow:hidden;margin-bottom:11px;box-shadow:0 6px 18px #0b21461c"><div style="background:${c};color:#fff;width:84px;flex:none;display:grid;place-items:center;font:800 58px/1 B;padding-top:12px">${n}</div><div style="padding:11px 22px 4px"><div style="font:600 32px/1.2 A;color:#33475f">${q2}</div><div style="font:800 40px/1.18 A;color:${c}">${a}</div><div style="font:600 28px/1.2 A;color:#33475f">${m}</div></div></div>`;
-// P: UPPSC/UPSSSC स्तर के पुराने प्रश्नों जैसे सवाल का निशान (उपयोगकर्ता, 30-12-2026: उस दिन के करेंट अफेयर्स + PYQ टाइप सवाल)
-const P='<b style="background:#021a4a;color:#ffd35c;border-radius:9px;padding:4px 10px 0;margin-right:10px;font:800 24px/1 A;display:inline-block;vertical-align:4px;height:30px">PYQ टाइप</b>';
-const B=`<style>${css}body{background:#fff6ec}</style>${top('linear-gradient(120deg,#c22c00,#ff8a0c)','30 दिसंबर 2026')}
-<h1 style="position:absolute;left:40px;top:194px;font:800 72px/1.1 B;color:#021a4a;white-space:nowrap">आज के 5 ज़रूरी सवाल</h1>
-<div style="position:absolute;left:40px;right:40px;top:286px">
-${it(1,'#0a63c2','FIDE विश्व रैपिड शतरंज चैंपियनशिप 2026 किसने जीती?','प्रणव वी (भारत)','विश्वनाथन आनंद के बाद ओपन खिताब जीतने वाले दूसरे भारतीय')}
-${it(2,'#0a7d3e','29 दिसंबर को राष्ट्रपति ने "राष्ट्रपति उद्यान" का उद्घाटन कहाँ किया?','देहरादून, उत्तराखंड','करीब 132 एकड़ में, 1 जनवरी 2027 से आम लोगों के लिए खुलेगा')}
-${it(3,'#c2185b','विक्रम मिस्री की जगह भारत का नया विदेश सचिव किसे नियुक्त किया गया?','पवन कपूर','1990 बैच के IFS अधिकारी, 30 दिसंबर से पद संभालने का आदेश')}
-${it(4,'#7b1fa2',P+'कांग्रेस के 1916 के लखनऊ अधिवेशन के अध्यक्ष कौन थे?','अंबिका चरण मजूमदार','इसी साल कांग्रेस और मुस्लिम लीग का लखनऊ समझौता हुआ')}
-${it(5,'#c24400',P+'ग्राम पंचायतों के गठन की बात संविधान के किस अनुच्छेद में है?','अनुच्छेद 40','राज्य के नीति निदेशक तत्व, भाग 4')}</div>
-${jobBox}${foot('करेंट अफेयर्स और नौकरी की खबर')}`;
-const q=await(await b.newContext({viewport:{width:1080,height:1350},deviceScaleFactor:2})).newPage();
-for(const[n,h]of[['current-affairs-2',B]]){await q.setContent('<!DOCTYPE html><meta charset=utf-8>'+h);await q.evaluate(()=>document.fonts.ready);await q.screenshot({path:n+'.png'})}
-await b.close()})()
+const lastD=`${+J.last.slice(8)} ${MM[+J.last.slice(5,7)-1]}`;
+const yt='<svg viewBox="0 0 24 17" style="width:50px;flex:none"><rect width="24" height="17" rx="4.6" fill="#f00"/><path d="M9.6 4.8v7.4l6.3-3.7z" fill="#fff"/></svg>';
+const row=([q,a])=>`<div class="r"><p>${q}</p><b>${a}</b></div>`;
+const H=`<!DOCTYPE html><meta charset=utf-8><style>${ff('B','baloo-2',800)+ff('B','baloo-2',700)+ff('A','anek-devanagari',600)+ff('A','anek-devanagari',800)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;background:#fff;font:600 30px/1.25 A;color:#0b2146;display:flex;flex-direction:column}
+.top{height:118px;flex:none;display:flex;align-items:center;gap:18px;padding:0 48px}.top img{width:92px}.top b{font:800 50px/1 B;padding-top:12px;flex:1}.top span{font:800 34px/1 A;color:#c24400;padding-top:8px}
+.ph{height:410px;flex:none;position:relative;background:url(${photo}) ${D.pos}/cover}.ph i{position:absolute;right:14px;top:12px;font:600 20px/1 A;color:#fff;background:#021a4ab3;padding:8px 10px 4px}
+.h{background:#021a4a;color:#fff;padding:20px 48px 12px;flex:none}.h p{font-size:33px;color:#c9dcff}.h b{font:800 70px/1.12 A;color:#ffd35c}
+.l{flex:1;display:flex;flex-direction:column}.r{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 48px 0}.r p{font-size:31px;color:#3d4f66}.r b{font:800 45px/1.16 A;color:#0a3f9c}.n .r+.r{border-top:2px solid #dde5ef}.n,.y{flex:1;display:flex;flex-direction:column;position:relative}
+.y{background:#fff1cc}.y .r b{color:#a83200}.y .r+.r{border-top:2px solid #ecd48f}.y em{position:absolute;right:48px;top:0;background:#a83200;color:#fff;font:800 25px/1 A;padding:12px 16px 7px}
+.j{flex:none;height:84px;background:#0a7d3e;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 48px 0;font:800 36px/1 A;white-space:nowrap}
+.f{flex:none;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 48px}.f div.q{width:128px}</style>
+<div class="top"><img src="${logo}"><b><span style="color:#c24400;font:inherit">नौकरी तक</span> करंट अफेयर्स</b><span>${D.date}</span></div>
+<div class="ph"><i>फ़ोटो: PIB</i></div><div class="h"><p>${D.hero[0]}</p><b>${D.hero[1]}</b></div>
+<div class="l"><div class="n">${D.news.map(row).join('')}</div><div class="y"><em>PYQ टाइप</em>${D.pyq.map(row).join('')}</div></div>
+<div class="j"><span>${J.last<=day(1)?'आखिरी मौका: ':'भर्ती: '}${J.short||J.title}, ${J.posts.toLocaleString('en-IN')} पद</span><span style="color:#ffe28a">अंतिम तारीख ${lastD}</span></div>
+<div class="f"><div><div style="font:800 46px/1.1 B;color:#021a4a">naukritak.online</div><div style="display:flex;align-items:center;gap:14px;font:700 31px/1 B;color:#3d4f66">${yt}<span style="padding-top:8px">youtube.com/@Naukaritak78</span></div></div><div class="q">${qr}</div></div>`;
+const b=await chromium.launch(),q=await(await b.newContext({viewport:{width:1080,height:1350},deviceScaleFactor:2})).newPage();
+await q.setContent(H);await q.evaluate(()=>document.fonts.ready);
+console.log('जाँच:',await q.evaluate(()=>({h:document.body.scrollHeight,over:[...document.querySelectorAll('p,.j,.r b,.h b')].filter(e=>e.scrollWidth>e.clientWidth+1).length,rows:[...document.querySelectorAll('.r')].map(e=>e.offsetHeight)})));
+await q.screenshot({path:'current-affairs-2.png'});await b.close()})()
