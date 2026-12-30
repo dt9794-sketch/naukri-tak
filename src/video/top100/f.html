@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="hi"><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(anek-dev.woff2);font-weight:100 800;unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:A;src:url(anek-lat.woff2);font-weight:100 800;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#04123d;color:#fff;font:600 40px/1.3 A;position:relative}
+canvas{position:absolute;inset:0}.a{position:absolute}
+.top{left:56px;right:56px;top:32px;height:78px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:42px}.top img{width:74px}.top b{color:#ffc928}.top .r{margin-left:auto;font-size:32px;font-weight:700;background:#ffc928;color:#04123d;border-radius:99px;padding:13px 30px 5px}
+.bot{left:0;right:0;bottom:0;height:62px;background:#020b2a;display:flex;align-items:center;justify-content:space-between;padding:8px 56px 0;font-size:30px;font-weight:700}.bot b{color:#ffc928}.pr{left:0;bottom:62px;height:6px;background:#ffc928}
+#in{left:110px;top:210px;width:1000px}#in .s{display:inline-block;background:#fff;color:#04123d;font-weight:800;font-size:50px;border-radius:14px;padding:16px 34px 6px}#in .t{font-weight:800;font-size:236px;line-height:1;color:#ffc928;margin-top:44px;white-space:nowrap}#in .c{font-weight:800;font-size:92px;line-height:1.15;margin-top:6px}#in .w{font-size:46px;margin-top:30px;color:#cfdcff}
+#q{left:110px;right:110px;top:158px}.n{display:inline-block;background:#e0261c;border-radius:12px;font-weight:800;font-size:40px;padding:12px 30px 4px}#q h1{font-weight:800;font-size:75px;line-height:1.2;margin-top:26px}
+#q h1 i{font-style:normal;color:#ffc928}
+.o{width:826px;height:178px;border-radius:24px;background:#0f2f8f;border:4px solid #5b86ff;display:flex;align-items:center;gap:32px;padding:0 36px;font-weight:800;font-size:62px}.o u,.bd u{text-decoration:none;flex:none;width:100px;height:100px;border-radius:50%;background:#ffc928;color:#04123d;display:grid;place-items:center;padding-top:12px;font-size:58px;line-height:1}.o span{padding-top:10px}
+.o.ok{background:#0b8a3e;border-color:#b6ffce}.o.ok u{background:#fff;color:#0b8a3e}.o svg{margin-left:auto;width:96px;height:96px}
+#tm{left:1624px;top:176px;width:200px;height:200px}#tm b{position:absolute;inset:0;display:grid;place-items:center;font-size:108px;font-weight:800;padding-top:18px}
+#d{left:940px;top:158px;width:870px}.bd{display:inline-flex;align-items:center;gap:20px;font-weight:800;font-size:44px;border-radius:99px;padding:10px 40px 10px 12px;background:#0f2f8f;border:3px solid #5b86ff}.bd u{width:70px;height:70px;font-size:42px;padding-top:9px}.bd span{padding-top:9px}.bd.ok{background:#0b8a3e;border-color:#b6ffce}
+#d h2{font-weight:800;font-size:104px;line-height:1.1;margin-top:26px;color:#fff}#d h3{font-size:46px;font-weight:600;color:#cfdcff;line-height:1.2}
+.rw{display:flex;margin-top:18px;background:#fff;color:#0a1c55;border-radius:18px;overflow:hidden;font-size:42px;font-weight:700;line-height:1.28}.rw em{font-style:normal;flex:0 0 208px;background:#ffc928;color:#04123d;font-weight:800;font-size:36px;display:grid;place-items:center;padding-top:8px;text-align:center}.rw p{padding:22px 26px 12px}
+#md{left:940px;top:300px;width:880px}#md h2{font-size:92px;font-weight:800;line-height:1.2}#md h2 i{font-style:normal;color:#ffc928}
+#rv{left:0;right:0;top:158px;text-align:center}#rv h2{font-size:84px;font-weight:800}.tl{position:absolute;top:560px;left:240px;height:10px;border-radius:9px;background:#ffc928}.p{width:400px;text-align:center}.p i{font-style:normal;display:block;font-size:52px;font-weight:800;color:#ffc928;line-height:1.1}.p s{text-decoration:none;display:block;width:46px;height:46px;border-radius:50%;background:#fff;border:10px solid #e0261c;margin:20px auto 24px}.p b{display:block;font-size:58px;font-weight:800;line-height:1.15}.p span{font-size:36px;color:#cfdcff}.p.ok s{border-color:#13b856}.p.ok b{color:#7dffa9}
+#en{left:0;right:0;top:220px;text-align:center}#en img{width:250px}#en h2{font-size:128px;font-weight:800;line-height:1.2;color:#ffc928}#en p{font-size:52px;margin-top:6px}#en div{display:inline-block;background:#e0261c;border-radius:18px;font-weight:800;font-size:50px;padding:22px 46px 10px;margin-top:34px}
+</style><canvas id="c" width="1920" height="1080"></canvas>
+<div class="a top"><img src="logo.svg"><span>नौकरी <b>तक</b></span><span class="r">करंट अफेयर्स 2026-27 | टॉप 100</span></div>
+<div class="a" id="in"><div class="s">सत्र 2026-27</div><div class="t">TOP 100</div><div class="c">करंट अफेयर्स MCQ</div><div class="w">नौकरी तक चैनल पर आपका स्वागत है</div></div>
+<div class="a" id="q"><div class="n">प्रश्न 1 / 100</div><h1>वर्ष 2026 में <i>21वाँ G20 शिखर सम्मेलन</i> कहाँ हुआ?</h1></div><div id="os"></div>
+<div class="a" id="tm"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#04123d"/><circle cx="100" cy="100" r="84" fill="none" stroke="#23408f" stroke-width="16"/><circle id="ar" cx="100" cy="100" r="84" fill="none" stroke="#ffc928" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)"/></svg><b id="tn"></b></div>
+<div class="a" id="d"></div>
+<div class="a" id="md"><h2>अब बाकी <i>तीनों विकल्प</i> भी समझ लीजिए</h2></div>
+<div class="a" id="rv"><h2>याद रखिए: G20 का क्रम</h2></div><div id="tl"></div>
+<div class="a" id="en"><img src="logo.svg"><h2>naukritak.online</h2><p>सरकारी नौकरी, रिजल्ट और एडमिट कार्ड</p><div>चैनल को Subscribe करें</div></div>
+<div class="a pr" id="pr"></div><div class="a bot"><span><b>naukritak</b>.online</span><span>UPSC | UPPCS | UPSSSC | SSC</span></div>
+<script src="lib.out.js"></script><script>
+const $=i=>document.getElementById(i),O=[['क','जोहान्सबर्ग',[28.05,-26.2]],['ख','मियामी',[-80.2,25.8]],['ग','रियो डी जनेरियो',[-43.2,-22.9]],['घ','नई दिल्ली',[77.2,28.6]]];
+const D={d1:[1,'अमेरिका',[['सम्मेलन','21वाँ G20 शिखर सम्मेलन',.02],['तारीख','14 और 15 दिसंबर 2026',.16],['घोषणापत्र','डोरल घोषणापत्र',.47],['अगला','2027 की अध्यक्षता: ब्रिटेन',.68]]],
+d0:[0,'दक्षिण अफ्रीका',[['सम्मेलन','20वाँ G20 शिखर सम्मेलन',.2],['तारीख','22 और 23 नवंबर 2025',.38],['खास बात','अफ्रीका की धरती पर पहला G20 सम्मेलन',.62]]],
+d2:[2,'ब्राज़ील',[['सम्मेलन','19वाँ G20 शिखर सम्मेलन',.2],['तारीख','18 और 19 नवंबर 2024',.38],['खास बात','भूख और गरीबी के खिलाफ वैश्विक गठबंधन की शुरुआत',.58]]],
+d3:[3,'भारत',[['सम्मेलन','18वाँ G20 शिखर सम्मेलन',.17],['तारीख','9 और 10 सितंबर 2023, भारत मंडपम',.33],['खास बात','अफ्रीकी संघ G20 का स्थायी सदस्य बना',.62]]]};
+const TL=[['2023','नई दिल्ली','18वाँ'],['2024','रियो','19वाँ'],['2025','जोहान्सबर्ग','20वाँ'],['2026','मियामी','21वाँ']];
+let S,T,c0;const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-(1-cl(x))**3,bk=x=>{x=cl(x)-1;return 1+2.4*x*x*x+1.4*x*x},io=x=>{x=cl(x);return x<.5?4*x*x*x:1-(2-2*x)**3/2};
+const show=(e,o,x=0,y=0,s=1)=>{e.style.visibility=o>.003?'visible':'hidden';e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+O.forEach((o,i)=>{$('os').insertAdjacentHTML('beforeend',`<div class="a o" id="o${i}" style="left:${i%2?984:110}px;top:${i<2?452:654}px"><u>${o[0]}</u><span>${o[1]}</span>${i===1?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path id="ck" pathLength="1" stroke-dasharray="1" d="M4 13l5 5L20 6"/></svg>':''}</div>`)});
+$('tl').innerHTML='<div class="tl" id="ln"></div>'+TL.map((p,i)=>`<div class="a p${i===3?' ok':''}" id="p${i}" style="left:${100+i*440}px;top:452px"><i>${p[0]}</i><s></s><b>${p[1]}</b><span>${p[2]} सम्मेलन</span></div>`).join('');
+const X=$('c').getContext('2d'),st=[...Array(90)].map((_,i)=>[(i*733)%1920,(i*397)%1080,1+(i%3)*.8,.15+(i%5)*.07]);
+let P=null,cur='';
+// ग्लोब कहाँ और किस ओर देख रहा है
+function cam(t){const k=[[0,[-60,10],1480,560,400,.95]];const go=(id,ll,x,y,r,o,d=1.5)=>k.push([S[id][0]-.35,ll,x,y,r,o,d]);
+go('q1',[-20,5],960,1180,760,.3);go('d1',O[1][2],480,570,370,1,1.6);go('md',[0,5],480,570,370,1);go('d0',O[0][2],480,570,370,1,1.4);go('d2',O[2][2],480,570,370,1,1.4);go('d3',O[3][2],480,570,370,1,1.6);go('rv',[20,5],960,1250,760,.25);go('en',[80,10],960,1250,760,.3);
+let a=k[0],b=k[0];for(let i=1;i<k.length;i++)if(t>=k[i][0]){a=k[i-1];b=k[i]}
+const e=a===b?1:io((t-b[0])/b[6]),L=(x,y)=>x+(y-x)*e;let ll=a===b?b[1]:G.geoInterpolate(a[1],b[1])(e);const drift=['q1','rv','en'].some(z=>b[0]===S[z][0]-.35)||a===b?(t-b[0])*5:0;return{ll:[ll[0]+drift,ll[1]],x:L(a[2],b[2]),y:L(a[3],b[3]),r:L(a[4],b[4])*(a===b?1:1-.16*Math.sin(Math.PI*e)*(b[4]<400?1:0)),o:L(a[5],b[5])}}
+function globe(t){X.globalAlpha=1;const g=X.createLinearGradient(0,0,1920,1080);g.addColorStop(0,'#071d63');g.addColorStop(.55,'#04123d');g.addColorStop(1,'#0a1246');X.fillStyle=g;X.fillRect(0,0,1920,1080);
+for(const[x,y,r,o]of st){X.globalAlpha=o*(.7+.3*Math.sin(t*1.5+x));X.fillStyle='#9db8ff';X.beginPath();X.arc((x+t*8*r)%1920,y,r,0,7);X.fill()}
+const c=cam(t),pj=G.geoOrthographic().scale(c.r).translate([c.x,c.y]).rotate([-c.ll[0],-c.ll[1]*.75]).clipAngle(90),p=G.geoPath(pj,X);X.globalAlpha=c.o;
+let h=X.createRadialGradient(c.x,c.y,c.r*.95,c.x,c.y,c.r*1.16);h.addColorStop(0,'#4d8bff99');h.addColorStop(1,'#4d8bff00');X.fillStyle=h;X.beginPath();X.arc(c.x,c.y,c.r*1.16,0,7);X.fill();
+h=X.createRadialGradient(c.x-c.r*.35,c.y-c.r*.4,c.r*.1,c.x,c.y,c.r);h.addColorStop(0,'#2f7bf0');h.addColorStop(1,'#0a2c94');X.fillStyle=h;X.beginPath();X.arc(c.x,c.y,c.r,0,7);X.fill();
+X.lineWidth=1;X.strokeStyle='#ffffff26';X.beginPath();p(G.grat);X.stroke();X.fillStyle='#58c26a';X.strokeStyle='#d9ffd0';X.lineWidth=1.3;X.beginPath();p(G.land);X.fill();X.stroke();
+h=X.createRadialGradient(c.x-c.r*.4,c.y-c.r*.45,c.r*.2,c.x,c.y,c.r);h.addColorStop(0,'#fff0');h.addColorStop(.7,'#00103000');h.addColorStop(1,'#000c2ea0');X.fillStyle=h;X.beginPath();X.arc(c.x,c.y,c.r,0,7);X.fill();
+const sc=Object.keys(S).filter(k=>S[k][0]-.3<=t).pop();const pin=(i,big)=>{const ll=O[i][2];if(G.geoDistance(ll,[c.ll[0],c.ll[1]*.75])>1.45)return;const[x,y]=pj(ll),z=big?1.5:.8,ok=i===1,u=(t*1.1)%1;X.globalAlpha=(1-u)*.8;X.strokeStyle='#ffc928';X.lineWidth=5;X.beginPath();X.arc(x,y,10+u*60*z,0,7);X.stroke();X.globalAlpha=1;X.fillStyle=ok?'#13b856':'#e0261c';X.strokeStyle='#fff';X.lineWidth=4;X.beginPath();const b=big?Math.abs(Math.sin(t*2.4))*9:0,q=26*z;X.moveTo(x,y-b);X.bezierCurveTo(x-q*1.3,y-b-q*1.5,x-q,y-b-q*2.9,x,y-b-q*2.9);X.bezierCurveTo(x+q,y-b-q*2.9,x+q*1.3,y-b-q*1.5,x,y-b);X.fill();X.stroke();X.fillStyle='#fff';X.beginPath();X.arc(x,y-b-q*1.9,q*.38,0,7);X.fill()};
+if(D[sc]&&t>S[sc][0]+.75)pin(D[sc][0],1);if(sc==='md')[0,1,2,3].forEach(i=>pin(i,0));X.globalAlpha=1}
+window.R=t=>{globe(t);const inn=(k,d=.4)=>eo((t-S[k][0]+.25)/d),ou=(k,d=.3)=>1-cl((t-S[k][0]+.4)/d);$('pr').style.width=t/T*1920+'px';
+{const o=ou('q1'),e=$('in').children;show($('in'),o,(1-o)*-160);[[.0,0],[.4,1],[.8,2],[4.6,3]].forEach(([z,i])=>{const x=(t-.4-z)/.5;show(e[i],cl(x*2),0,(1-eo(x))*50,i===1?.6+.4*bk(x):1);e[i].style.transformOrigin='0 50%'})}
+{const o=inn('q1')*ou('d1');show($('q'),o,(1-inn('q1'))*200)}
+O.forEach((_,i)=>{const x=(t-S['o'+i][0]+.12)/.42,o=cl(x*2.5)*ou('d1'),an=t>=S.an[0]-.32,y=an?eo((t-S.an[0]+.32)/.35):0,ok=i===1,say=t>=S['o'+i][0]&&t<S['o'+i][1]+.15,e=$('o'+i);e.className='a o'+(an&&ok?' ok':'');show(e,o*(ok?1:1-.5*y),0,(1-bk(x))*70,ok&&an?1+.05*Math.sin(Math.PI*cl((t-S.an[0]+.32)/.5))+.02*y:say?1.03:1);e.style.borderColor=an?'':say?'#ffc928':''});
+{const y=eo((t-S.an[0]+.2)/.4);$('ck').style.strokeDashoffset=1-y;$('ck').style.opacity=y>0?1:0}
+{const x=t-c0,o=cl((t-S.th[0])/.25)*(1-cl((x-5)/.15)),n=5-Math.floor(cl(x,0,4.99));show($('tm'),o,0,0,(.6+.4*bk((t-S.th[0])/.4))*(x>0?1+.08*(1-cl((x%1)*4)):1));$('tn').textContent=n;const c=2*Math.PI*84;$('ar').style.strokeDasharray=c;$('ar').style.strokeDashoffset=c*cl(x/5);$('ar').style.stroke=n<3?'#ff5a4a':'#ffc928'}
+{const k=Object.keys(D).filter(k=>t>=S[k][0]-.3&&t<S[k][1]+.35).pop();if(k){if(cur!==k){cur=k;const[i,c,r]=D[k];$('d').innerHTML=`<div class="bd${i===1?' ok':''}"><u>${O[i][0]}</u><span>${i===1?'सही जवाब':'विकल्प '+O[i][0]}</span></div><h2>${O[i][1]}</h2><h3>${c}</h3>`+r.map(x=>`<div class="rw"><em>${x[0]}</em><p>${x[1]}</p></div>`).join('')}
+const o=1-cl((t-S[k][1]-.1)/.25),e=[...$('d').children],L=S[k][1]-S[k][0];show($('d'),o);e.forEach((x,i)=>{const s=i<3?S[k][0]+.05+i*.12:S[k][0]+D[k][2][i-3][2]*L-.1,z=(t-s)/.45;show(x,cl(z*2),(1-eo(z))*110)})}else show($('d'),0)}
+show($('md'),inn('md')*ou('d0'),(1-inn('md'))*120);
+{const o=inn('rv')*ou('en'),L=S.rv[1]-S.rv[0];show($('rv'),o);[.24,.42,.58,.84].forEach((f,i)=>{const z=(t-S.rv[0]-f*L+.15)/.4;show($('p'+i),cl(z*2)*ou('en'),0,(1-bk(z))*60)});const w=cl((t-S.rv[0]-.24*L)/(.62*L));show($('ln'),o);$('ln').style.width=60+w*1320+'px';$('ln').style.opacity=o*.9}
+{const x=(t-S.en[0]+.2)/.5;[...$('en').children].forEach((e,i)=>{const z=x-i*.55;show(e,cl(z*2),0,(1-eo(z))*50,i===3?1+.03*Math.sin(t*5):1)});show($('en'),t>S.en[0]-.2?1:0)}};
+window.go=async(o)=>{({S,T,c0}=o);await document.fonts.load('800 60px A','नौ');await document.fonts.load('800 60px A','N');await document.fonts.ready;R(0)};
+</script></html>
