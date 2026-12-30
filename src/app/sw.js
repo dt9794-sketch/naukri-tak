@@ -5,18 +5,21 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(C
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C&&k!==P&&k.startsWith('nt-'))await caches.delete(k);await self.clients.claim();const p=await caches.open(P);if(!await p.match('/'))await get('/').catch(()=>{})})()));
 const wait=ms=>new Promise(k=>setTimeout(k,ms)),live={};
 const key=u=>{const x=new URL(u,location.origin);return x.pathname==='/index.html'?'/':x.pathname};
-// एक पेज लाना: झटका लगे या सर्वर 5xx दे तो 3 बार और कोशिश; एक ही पेज दो बार नहीं मँगाता
-const get=u=>{const k=key(u);if(live[k]&&Date.now()-live[k].t<20000)return live[k].p.then(x=>x.clone());
- const p=(async()=>{for(const[i,ms]of[300,800,1500,0].entries()){try{const x=await fetch(i<2?k:k+'?t='+Date.now(),{cache:i<2?'no-cache':'no-store',signal:AbortSignal.timeout(i<3?8000:20000)});if(x.status<500){if(x.ok&&!x.redirected){try{const y=x.clone(),c=await caches.open(P);await c.put(k,y);c.keys().then(a=>a.length>160&&Promise.all(a.filter(r=>key(r.url)!=='/').slice(0,a.length-160).map(r=>c.delete(r))))}catch(e){}}return x}}catch(e){if(!ms)throw e}if(ms)await wait(ms)}throw Error('server')})();
- const o=live[k]={t:Date.now(),p};p.catch(()=>{if(live[k]===o)delete live[k]});setTimeout(()=>{if(live[k]===o)delete live[k]},20000);return p.then(x=>x.clone())};
-const page=async e=>{const k=key(e.request.url),old=await caches.open(P).then(c=>c.match(k)).catch(()=>{}),net=get(e.request.url);
- if(!old)return Promise.race([net,wait(15000).then(()=>{throw Error('dheema')})]).catch(()=>caches.match('/offline.html')).then(x=>x||Response.error());
- const x=await Promise.race([net.catch(()=>old),wait(1500)]);if(x)return x;
+// एक पेज लाना: झटका लगे, सर्वर 5xx दे या पेज अधूरा आए तो फिर कोशिश। पेज पूरा पढ़कर सादे रूप में रखते हैं और हर बार नया Response बनाते हैं:
+// पहले वही Response दोबारा दिया जाता था और 8 सेकंड के timeout के बाद टूटकर ERR_FAILED देता था (31-12-2026 को ठीक किया)
+const full=async x=>{const b=await x.arrayBuffer(),h={'content-type':x.headers.get('content-type')||'text/html; charset=utf-8'},g=x.headers.get('etag');if(g)h.etag=g;return{b,h,s:x.status,ok:x.ok&&!x.redirected}},mk=o=>new Response(o.b.slice(0),{status:o.s,headers:o.h});
+const load=async k=>{for(const[i,ms]of[300,800,1500,0].entries()){const a=new AbortController,t=setTimeout(()=>a.abort(),i<3?8000:20000);try{const x=await fetch(i<2?k:k+'?t='+Date.now(),{cache:i<2?'no-cache':'no-store',signal:a.signal});if(x.status<500){const o=await full(x);clearTimeout(t);if(o.ok)try{const c=await caches.open(P);await c.put(k,mk(o));c.keys().then(a=>a.length>160&&Promise.all(a.filter(r=>key(r.url)!=='/').slice(0,a.length-160).map(r=>c.delete(r)))).catch(()=>{})}catch(e){}return o}}catch(e){}clearTimeout(t);if(ms)await wait(ms)}throw Error('net')};
+const get=u=>{const k=key(u);if(live[k]&&Date.now()-live[k].t<20000)return live[k].p;const p=load(k),o=live[k]={t:Date.now(),p},z=()=>{if(live[k]===o)delete live[k]};p.catch(z);setTimeout(z,20000);return p};
+// कुछ भी बिगड़े तो भी ब्राउज़र का ERR_FAILED पेज न आए
+const last=()=>caches.match('/offline.html').catch(()=>{}).then(x=>x||new Response('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="3"><h2>पेज खुल रहा है...</h2>',{headers:{'content-type':'text/html; charset=utf-8'}}));
+const page=async e=>{const k=key(e.request.url),net=get(e.request.url);net.catch(()=>{});let old;try{const h=await(await caches.open(P)).match(k);if(h)old=await full(h)}catch(x){}
+ if(!old)return mk(await Promise.race([net,wait(15000).then(()=>{throw Error('dheema')})]));
+ const x=await Promise.race([net.catch(()=>old),wait(1500)]);if(x)return mk(x);
  // नेटवर्क धीमा: सहेजी कॉपी तुरंत, ताज़ा पेज आते ही खुले पेज को ख़बर
- e.waitUntil(net.then(async n=>{if(n.ok&&n.headers.get('etag')!==old.headers.get('etag'))(await self.clients.get(e.resultingClientId))?.postMessage('nt-naya')}).catch(()=>{}));return old.clone()};
+ e.waitUntil(net.then(async n=>{if(n.ok&&n.h.etag!==old.h.etag)(await self.clients.get(e.resultingClientId))?.postMessage('nt-naya')}).catch(()=>{}));return mk(old)};
 const file=async(e,r,u)=>{let c,h;try{c=await caches.open(C);h=await c.match(r)}catch(x){return fetch(r)}if(h&&u.searchParams.has('v'))return h;
  const n=fetch(r).then(x=>{if(x.ok&&!x.redirected&&x.status===200)e.waitUntil(c.put(r,x.clone()).catch(()=>{}));return x});if(h){e.waitUntil(n.catch(()=>{}));return h}
  return n.catch(async()=>await caches.match(r,{ignoreSearch:true})||wait(500).then(()=>fetch(r)))};
 self.addEventListener('message',e=>{const d=e.data||{};if(d.nt==='lao')e.waitUntil(get(d.u).catch(()=>{}));if(d.nt==='sab')e.waitUntil((async()=>{const c=await caches.open(P);for(const u of d.u)if(!await c.match(key(u))){try{await get(u)}catch(x){return}await wait(150)}})().catch(()=>{}))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||/\.pdf$|^\/push\/|^\/sw\.js|\.apk$/.test(u.pathname))return;
- e.respondWith(r.mode==='navigate'?page(e):file(e,r,u))});
+ e.respondWith(r.mode==='navigate'?page(e).catch(last):file(e,r,u))});
