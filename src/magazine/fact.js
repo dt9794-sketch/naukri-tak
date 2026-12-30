@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path');
 const N={p:'परिचय',a:'आँकड़े',v:'प्रावधान',l:'लाभ',r:'महत्व',c:'चुनौती'},K='pavlrc';
 const SDG={1:'गरीबी खत्म',2:'भूख खत्म',3:'अच्छा स्वास्थ्य',4:'अच्छी शिक्षा',5:'लैंगिक समानता',6:'स्वच्छ जल',7:'स्वच्छ ऊर्जा',8:'रोज़गार और विकास',9:'उद्योग और नवाचार',10:'असमानता में कमी',11:'टिकाऊ शहर',12:'टिकाऊ खपत',13:'जलवायु',14:'समुद्री जीवन',15:'थल जीवन',16:'शांति और न्याय',17:'साझेदारी'};
 const ST=['केवल 1','केवल 2','1 और 2 दोनों','न तो 1, न ही 2'];
-module.exports=(id,D,X)=>{const T=D.sec.flatMap(s=>s.i),V=D.sec.flatMap(s=>s.i.map(()=>/रक्षा|विज्ञान/.test(s.t)?'खासियत':/दुनिया|उत्तर प्रदेश/.test(s.t)?'मुख्य बातें':N.v)),R=fs.readFileSync(path.join(__dirname,id+'-fact.txt'),'utf8').split(/^@/m).slice(1),bad=(m)=>{throw Error('fact: '+m)};
+module.exports=(id,D,X)=>{const T=D.sec.flatMap(s=>s.i),V=D.sec.flatMap(s=>s.i.map(()=>/रक्षा|विज्ञान/.test(s.t)?'खासियत':/दुनिया|उत्तर प्रदेश/.test(s.t)?'मुख्य बातें':/संस्कृति|नियुक्ति/.test(s.t)?'खास बात':N.v)),R=(D.fact||fs.readFileSync(path.join(__dirname,id+'-fact.txt'),'utf8')).split(/^@/m).slice(1),bad=(m)=>{throw Error('fact: '+m)};
 if(R.length!==T.length)bad('विषय '+T.length+', शीट '+R.length);
 const key=(o,t)=>{const k=Object.keys(o).find(k=>t.startsWith(k));return(k&&o[k])||[]};let seed=7;const cnt=[0,0,0,0],rnd=n=>(seed=(seed*1103515245+12345)%2147483648)%n;
 const out=new Map(),qs=[];R.forEach((b,i)=>{const L=b.trim().split('\n'),H=L.shift(),big=/^\d+!/.test(H),h=H.replace(/^\d+!? /,''),t=T[i];if(!t[0].startsWith(h))bad(`"${h}" की जगह "${t[0]}"`);

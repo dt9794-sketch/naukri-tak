@@ -1,0 +1,16 @@
+# फ़ोटो की फ़ाइल और PIB का असली पता
+45260_2.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image003_20261203173255_768192.jpg
+45493_1.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image002_20261204114109_c8b151.jpg
+45856_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261204203320_3d6544.jpg
+45879_2.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image003_20261204213816_2de22f.png
+46163_1.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image002_20261206104922_b6f7ad.jpg
+46487_2.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/PIC1_20261207131905_eb88aa.jpg
+47044_1.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/Pic(2)_20261208165530_ead855.jpeg
+47608_2.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image003_20261209174827_541b66.png
+47897_1.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image002_20261210183226_3da27c.jpg
+48000_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261210202824_46e9dc.jpg
+48283_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261211144354_9aa54f.png
+48461_3.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image004_20261211174338_6bf304.jpg
+48740_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261212133632_0d9fa6.jpg
+48833_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image003_20261212182832_525d2a.jpg
+49045_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261213145013_feaece.jpg
