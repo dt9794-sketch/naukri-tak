@@ -162,9 +162,10 @@ const T={sarkari:'सरकारी',samvida:'संविदा',private:'प�
 const F=['type','state','title','org','posts','pay','start','last','qual','age','fee','sel','note','apply','pdf','url'];const jl=id=>'job/'+id+'.html',go=u=>/^#job-[a-z0-9-]+$/.test(u||'')?jl(u.slice(5)):/^(yojana|exam|info)\/[a-z0-9-]+\.html$/.test(u||'')?(window.claude?'https://naukritak.online/':'')+u:safe(u),tgt=u=>/^https:/.test(u)?' target="_blank" rel="noopener"':'';
 const M='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(',');
 const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),dt=s=>{const[y,m,d]=s.split('-');return +d+' '+M[m-1]+' '+y};
-const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+// भारत का समय UTC से 5:30 आगे। Intl का औज़ार हर बार बनाना फ़ोन पर बहुत धीमा था
+const today=()=>new Date(Date.now()+198e5).toISOString().slice(0,10);
 const left=j=>isD(j.last)?Math.round((Date.parse(j.last)-Date.parse(today()))/864e5):null;
-const num=n=>Number(n).toLocaleString('en-IN'),safe=u=>/^https:\/\//.test(u||'')?u:'';
+const nf=new Intl.NumberFormat('en-IN'),num=n=>nf.format(Number(n)),safe=u=>/^https:\/\//.test(u||'')?u:'';
 const base=window.JOBS||[],up=window.UPDATES||{};
 // एडमिट कार्ड, एडमिशन: जानकारी में लिखी पहली तारीख के बढ़ते क्रम में, रिजल्ट और उत्तर कुंजी घटते क्रम में, बिना तारीख वाली सबसे नीचे
 window.UPSORT(up);
@@ -185,7 +186,7 @@ const exams=()=>(window.EXAMS||[]).filter(e=>e.kind!=='रिजल्ट'&&(!e.
 function draw(){
  const js=all(),live=js.filter(open);
  $('tabs').innerHTML=[['all','सभी'],...Object.entries(T)].map(([k,v])=>`<button data-t="${k}" aria-pressed="${tab===k}">${v} (${live.filter(j=>k==='all'||j.type===k).length})</button>`).join('');
- const st=$('fs').value;$('fs').innerHTML='<option value="">सभी राज्य</option>'+[...new Set(js.map(j=>j.state))].sort((a,b)=>String(a).localeCompare(b,'hi')).map(s=>`<option>${esc(s)}</option>`).join('');$('fs').value=st;if($('fs').selectedIndex<0)$('fs').value='';
+ const st=$('fs').value;$('fs').innerHTML='<option value="">सभी राज्य</option>'+[...new Set(js.map(j=>j.state))].sort(new Intl.Collator('hi').compare).map(s=>`<option>${esc(s)}</option>`).join('');$('fs').value=st;if($('fs').selectedIndex<0)$('fs').value='';
  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),x=$('fx').value,o=$('fo').value;
  const r=js.filter(j=>(x==='saved'?saved.includes(j.id):x==='closed'?!open(j):open(j))&&(tab==='all'||j.type===tab)&&(!$('fs').value||j.state===$('fs').value)&&(!$('fe').value||(j.edu||[]).includes($('fe').value))&&q.every(w=>[j.title,j.org,j.state,j.qual,T[j.type],j.id].join(' ').toLowerCase().includes(w)));
  r.sort((a,b)=>o==='posts'?(b.posts||0)-(a.posts||0):o==='new'?window.NEWF(today())(a,b):near(a,b));
