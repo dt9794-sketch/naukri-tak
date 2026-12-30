@@ -114,6 +114,7 @@ page('/','offline.html','इंटरनेट नहीं है | नौक�
 const root=new URL(SITE+'/').pathname;page(root,'404.html','पेज नहीं मिला | नौकरी तक','यह पेज नहीं मिला',`<h1>यह पेज नहीं मिला</h1><p><a href="${root}index.html">होम पेज पर जाएँ</a></p>`);
 // अपना डोमेन हो तो GitHub Pages के लिए CNAME फ़ाइल
 const host=new URL(SITE).hostname;if(!host.endsWith('.github.io'))fs.writeFileSync(out+'/CNAME',host+'\n');
+{const m=require('./patrika.js');page('../',m.u,m.t,m.d,m.body,m.css)}
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\n'+(SITE?`Sitemap: ${SITE}/sitemap.xml\n`:''));
 if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...seo.pages.map(p=>p.u),'app.html','about.html','disclaimer.html','privacy.html','contact.html',...(window.SCHEMES||[]).map(s=>`yojana/${s.id}.html`),...(window.EXAMS||[]).map(s=>`exam/${s.id}.html`),...GD.map(g=>`info/${g.id}.html`),...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc>${!u||seo.pages.some(p=>p.u===u)?`<lastmod>${CHECKED}</lastmod>`:''}</url>`).join('')+'</urlset>\n');
 console.log('वेबसाइट तैयार:',JOBS.length,'भर्ती पेज');
