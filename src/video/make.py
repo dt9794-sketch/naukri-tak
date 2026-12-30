@@ -88,7 +88,7 @@ for b in range(int(T/B)*2):
     f=MEL[c][b%8];x=q(.9);add(M,(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np.exp(-x*5)+.15*np.sin(6*np.pi*f*x)*np.exp(-x*9))*np.exp(-x*5)*np.minimum(1,x/.005),z,.3)
 M[-sr//2:]*=np.linspace(1,0,len(M[-sr//2:]));env=np.convolve(np.pad(env,800,'edge'),np.ones(1601)/1601,'valid');wh=whoosh();x=q(.06);ck=(np.sin(2*np.pi*1100*x)+.6*np.sin(2*np.pi*500*x))*np.exp(-x*70)
 for s in S[1:]:add(F,wh,max(0,s-.24),.015 if SOFT else .045)
-if D.get('theme')=='rail':   # शुरू में रेल का हॉर्न और पहियों की आवाज़
+if D.get('theme')=='rail' and not D.get('art'):   # शुरू में रेल का हॉर्न और पहियों की आवाज़
     for z,d in((.05,.38),(.5,.9)):x=q(d);add(F,sum(np.sin(2*np.pi*f*x+.02*np.sin(2*np.pi*6*x)) for f in(311,370,466,622))*np.minimum(1,x/.04)*np.minimum(1,(d-x)/.12),z,.035)
     for z in np.arange(.2,S[1]-.2,.36):
         for o_ in(0,.09):add(F,noise(.05,300,1400,70),z+o_,.05)
