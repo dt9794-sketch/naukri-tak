@@ -2,7 +2,7 @@
 // adm (src/admin.json) = admin panel के settings/site {wa,tg,fb,email,phone,key} और settings/reviews {list:[{n,s,t,d}]} -> reviews
 // key = Web3Forms की access key (यह गुप्त नहीं होती, पेज में दिखती है)। खाली हो तो फ़ॉर्म आगंतुक के ईमेल ऐप से मैसेज भेजता है
 module.exports=({page,text,esc,adm,WA,TG,S})=>{
-const mail=adm.email||'NaukriTak25@gmail.com',ph=String(adm.phone||'').replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),key=adm.key||'',fb=adm.fb||S.facebook||'';
+const mail=adm.email||'Sarkarinaukritop1@gmail.com',ph=String(adm.phone||'').replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),key=adm.key||'',fb=adm.fb||S.facebook||'';
 if(!/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(mail))throw Error('गलत ईमेल: '+mail);if(ph&&!/^[6-9]\d{9}$/.test(ph))throw Error('गलत मोबाइल नंबर');if(key&&!/^[0-9a-f-]{36}$/i.test(key))throw Error('गलत फ़ॉर्म key');if(fb&&!/^https:\/\/([\w-]+\.)*facebook\.com\//.test(fb))throw Error('गलत Facebook लिंक');
 S.facebook=fb;
 const I={mail:'<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>',tel:'<path d="M6 3h3l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',flag:'<path d="M5 21V4h13l-3 4 3 4H5"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.700l6.200-.9z"/>'},
