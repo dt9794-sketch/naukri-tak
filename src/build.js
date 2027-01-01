@@ -14,7 +14,7 @@ const T={sarkari:'सरकारी',samvida:'संविदा',private:'प�
 for(const j of JOBS)if(!/^[a-z0-9-]+$/.test(j.id)||!T[j.type]||[j.url,j.apply||j.url,j.pdf||j.url].some(u=>!/^https:\/\//.test(u)))throw Error('गलत डेटा: '+j.id);
 fs.rmSync(out+'/job',{recursive:true,force:true});fs.mkdirSync(out+'/job',{recursive:true});
 // हर भर्ती सही हिस्से में है या नहीं
-{const B={sarkari:['नियमित','शॉर्ट सर्विस कमीशन','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि','मानदेय'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
+{const B={sarkari:['नियमित','अग्निपथ योजना (4 साल)','शॉर्ट सर्विस कमीशन','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','सीधी भर्ती या प्रतिनियुक्ति'],samvida:['संविदा','तय अवधि','मानदेय'],private:['प्राइवेट कंपनी','अप्रेंटिस ट्रेनिंग']},gov=/\.(gov|nic|ac|edu|bank)\.in\b/;
 {const seen={};for(const j of JOBS){if((adm.jobs||{})[j.id])continue;if(!j.josh)throw Error('josh की पंक्ति नहीं है: '+j.id);if(seen[j.josh])throw Error('josh की पंक्ति दोहराई गई: '+j.id+', '+seen[j.josh]);seen[j.josh]=j.id}}
 // डिज़ाइन लॉक (उपयोगकर्ता, 28-12-2026: "बस इसी को लॉक कर दो"): रंग और बनावट उनके कहे बिना न बदलें। उनके कहने पर बदलें तो node src/build.js --lock
 {const x=fs.readFileSync(__dirname+'/index.html','utf8'),k=require('crypto').createHash('sha256').update((x.match(/<style>[\s\S]*?<\/style>/)||[''])[0]+(x.match(/const C=\[[^\]]*\]/)||[''])[0]).digest('hex'),L=__dirname+'/design.lock';if(process.argv.includes('--lock'))fs.writeFileSync(L,k+'\n');else if(fs.readFileSync(L,'utf8').trim()!==k)throw Error('डिज़ाइन लॉक है: रंग या बनावट बदली गई है। उपयोगकर्ता से पूछे बिना न बदलें')}
