@@ -3,19 +3,31 @@ name: google
 on:
   push: {branches: [main], paths: ['job/**', '.github/google/**', '.github/workflows/google.yml']}
   workflow_dispatch:
-permissions: {contents: read}
+permissions: {contents: write, pages: write}
 concurrency: {group: google, cancel-in-progress: false}
 jobs:
   bhejo:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 50}
+      - name: साइट का मालिक होने की पुष्टि (एक बार)
+        run: |
+          [ -z "$GOOGLE_INDEXING_KEY" ] && { echo "चाबी अभी नहीं लगी"; exit 0; }
+          node .github/google/malik.mjs file
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Google की पुष्टि वाली फ़ाइल"
+            git pull -q --rebase origin main && git push -q origin HEAD:main && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          fi
+          node .github/google/malik.mjs pakka
       - name: पेज लाइव होने तक रुको
         run: sleep 100
       - run: node .github/google/suchna.mjs
         env:
           BEFORE: ${{ github.event.before }}
           ALL: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
-          GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
