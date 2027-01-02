@@ -1,0 +1,29 @@
+# आयोगों की साइटों की निगरानी: नया नोटिस दिखे तो issue बनता है। साइट पर अपने आप कुछ नहीं छपता।
+name: nigrani
+on:
+  schedule: [{cron: '7,37 * * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['.github/nigrani/**', '.github/workflows/nigrani.yml']}
+permissions: {contents: write, issues: write}
+concurrency: {group: nigrani, cancel-in-progress: false}
+jobs:
+  dekho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github/nigrani}
+      - name: पिछली सूची लाओ
+        run: |
+          mkdir -p /tmp/s && cd /tmp/s && git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code origin nigrani >/dev/null; then git fetch -q --depth 1 origin nigrani && git checkout -q -B nigrani FETCH_HEAD; else git checkout -q --orphan nigrani; fi
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - run: node .github/nigrani/nigrani.mjs /tmp/s
+      - name: issue बनाओ
+        run: |
+          if [ -s /tmp/s-issue.md ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$(head -1 /tmp/s-title.txt)" --body-file /tmp/s-issue.md --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - name: सूची रखो
+        run: |
+          cd /tmp/s && git add -A && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q --amend -m "सूची" 2>/dev/null || git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "सूची" || true
+          git push -q -f origin nigrani
