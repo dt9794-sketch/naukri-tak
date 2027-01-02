@@ -1,0 +1,29 @@
+// एडमिन पेज का फ़ॉर्म (issue का पाठ) जाँचकर src/turant.json में लगाता है। पाठ केवल डेटा है, कहीं चलाया नहीं जाता
+import fs from 'node:fs';import zlib from 'node:zlib';
+const F='src/turant.json',ev=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),no=m=>{fs.writeFileSync('/tmp/nt-msg',m);console.log('रुका: '+m);process.exit(2)};
+const m=/\bNT([01])\.([\w-]+)/.exec(ev.issue.body||'');if(!m)no('फ़ॉर्म का कोड नहीं मिला। एडमिन पेज से दोबारा भेजें और खुले हुए पाठ में कुछ न बदलें।');
+let d;try{let b=Buffer.from(m[2],'base64url');if(m[1]==='1')b=zlib.inflateRawSync(b,{maxOutputLength:60000});d=JSON.parse(b.toString('utf8'))}catch{no('फ़ॉर्म अधूरा पहुँचा। एडमिन पेज से दोबारा भेजें।')}
+const S=(v,n=300)=>String(v??'').replace(/[<>\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n),today=new Date(Date.now()+198e5).toISOString().slice(0,10);
+const need=(v,n,l)=>S(v,l)||no(n+' खाली है।'),isD=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,D=(v,n,req)=>{v=S(v,10);if(!v)return req?no(n+' खाली है।'):'';return isD(v)?v:no(n+' गलत है।')};
+const BAD=/(^|\.)(sarkari[\w-]*|freejobalert|resultbharat|freshersdunia|rojgarresult|jagranjosh|testbook|adda247|careerpower|youtube|youtu|t|telegram|whatsapp|wa|facebook|instagram|naukritak|bit|tinyurl)\.[a-z.]+$/i;
+const U=(v,n,req)=>{v=S(v,900);if(!v)return req?no(n+' खाली है।'):'';let u;try{u=new URL(v)}catch{no(n+' सही नहीं है।')}if(u.protocol!=='https:')no(n+' https:// से शुरू होना चाहिए।');if(BAD.test(u.hostname))no(n+' आधिकारिक वेबसाइट का होना चाहिए, '+u.hostname+' का नहीं।');return u.href};
+const M='जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर'.split(','),dt=s=>{const[y,a,b]=s.split('-');return +b+' '+M[a-1]+' '+y};
+const t=JSON.parse(fs.readFileSync(F,'utf8')),N={result:'रिजल्ट',admit:'एडमिट कार्ड',key:'उत्तर कुंजी'},say=(a,l)=>fs.writeFileSync('/tmp/nt-msg',a+'\n'+(l||''));
+global.window={};await import('node:module').then(({createRequire})=>{const r=createRequire(process.cwd()+'/src/x.js');r('./jobs.js');r('./turant.js')(window)});
+const job=i=>window.JOBS.find(j=>j.id===i)||no('यह भर्ती साइट पर नहीं मिली।'),seen=()=>d.seen===true||no('"मैंने आधिकारिक सूचना खुद खोलकर देखी है" पर निशान नहीं है।');
+const S0='https://naukritak.online/';
+if(N[d.k]){seen();const k=d.k,name=need(d.title,'नाम',140),date=D(d.date,'जारी होने की तारीख',1);if(date>today)no('जारी होने की तारीख आगे की है।');const x2=D(d.date2,k==='key'?'आपत्ति की अंतिम तारीख':'परीक्षा की तारीख'),b=[dt(date)+' को जारी',x2&&(k==='key'?'आपत्ति '+dt(x2)+' तक':k==='admit'?'परीक्षा '+dt(x2):''),S(d.more,200)].filter(Boolean).join(', ');
+ const row=[name,b,U(d.url,'सीधा लिंक',1),'',date,'','',U(d.site,'विभाग की वेबसाइट',k!=='result')];if(k==='result')row.length=5;t.up[k]=[row,...t.up[k].filter(x=>x[0]!==name)].slice(0,15);t.hide.up=t.hide.up.filter(x=>x.join('|')!==k+'|'+name);say(N[k]+(k==='key'?' लग गई: ':' लग गया: ')+name,S0+{result:'result',admit:'admit-card',key:'answer-key'}[k]+'.html')}
+else if(d.k==='job'){seen();const B={sarkari:['नियमित','अप्रेंटिस ट्रेनिंग','प्रतिनियुक्ति','शॉर्ट सर्विस कमीशन'],samvida:['संविदा','तय अवधि','मानदेय'],private:['प्राइवेट कंपनी']};
+ if(!B[d.type]?.includes(d.basis))no('नौकरी का प्रकार चुनें।');const edu=(Array.isArray(d.edu)?d.edu:[]).filter(e=>['10','12','iti','grad','pg'].includes(e));if(!edu.length)no('योग्यता का स्तर चुनें।');
+ const start=D(d.start,'शुरू होने की तारीख'),last=D(d.last,'अंतिम तारीख');if(last&&last<today)no('अंतिम तारीख निकल चुकी है।');if(start&&last&&start>last)no('अंतिम तारीख, शुरू होने की तारीख से पहले है।');const posts=d.posts?Math.round(+d.posts):null;if(posts!==null&&!(posts>0&&posts<1e6))no('कुल पद गलत हैं।');
+ const title=need(d.title,'भर्ती का नाम',140),en=S(d.en,80).replace(/[^\x20-\x7e]/g,''),id=(en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'bharti-'+ev.issue.number);if(window.JOBS.some(j=>j.id===id)&&!t.jobs.some(j=>j.id===id))no('इस अंग्रेज़ी नाम की भर्ती साइट पर पहले से है: '+S0+'job/'+id+'.html');
+ const j={type:d.type,state:need(d.state,'राज्य',40),basis:d.basis,id,josh:S(d.josh,160)||title+': जानकारी पूरी, तैयारी पक्की, अब फ़ॉर्म आपकी बारी।',title,org:need(d.org,'विभाग',140),posts,edu,qual:need(d.qual,'योग्यता का विवरण',400),url:U(d.site,'विभाग की वेबसाइट',1),pdf:U(d.url,'विज्ञापन का लिंक',1),mode:['online','offline','walkin','email'].includes(d.mode)?d.mode:'check'};
+ if(en)j.en=en;const ap=U(d.apply,'आवेदन का लिंक');if(ap)j.apply=ap;if(start)j.start=start;if(last)j.last=last;for(const[k,n]of[['short',40],['age',200],['fee',200],['pay',160],['sel',300],['note',500]])if(S(d[k]))j[k]=S(d[k],n);
+ t.jobs=[j,...t.jobs.filter(x=>x.id!==id)];say('भर्ती लग गई: '+title,S0+'job/'+id+'.html')}
+else if(d.k==='last'){seen();const j=job(d.id),l=D(d.last,'नई अंतिम तारीख',1);if(l<today)no('नई तारीख निकल चुकी है।');const o=t.jobs.find(x=>x.id===j.id);if(o)o.last=l;else t.last[j.id]=l;say('अंतिम तारीख बदली: '+j.title+', '+dt(l),S0+'job/'+j.id+'.html')}
+else if(d.k==='hide'){if(d.id){const j=job(d.id);if(t.jobs.some(x=>x.id===j.id))t.jobs=t.jobs.filter(x=>x.id!==j.id);else t.hide.jobs.push(j.id);delete t.last[j.id];say('भर्ती साइट से हटी: '+j.title,S0)}
+ else{const[k,n]=Array.isArray(d.up)?d.up:[];if(!N[k]||!window.UPDATES[k].some(x=>x[0]===n))no('यह चीज़ साइट पर नहीं मिली।');if(t.up[k].some(x=>x[0]===n))t.up[k]=t.up[k].filter(x=>x[0]!==n);else t.hide.up.push([k,n]);say(N[k]+' साइट से हटा दिया: '+n,S0)}}
+else if(d.k==='back'){const a=t.hide.jobs.length+t.hide.up.length;t.hide.jobs=t.hide.jobs.filter(i=>i!==d.id);t.hide.up=t.hide.up.filter(x=>x.join('|')!==(Array.isArray(d.up)?d.up.join('|'):''));if(a===t.hide.jobs.length+t.hide.up.length)no('यह हटाई हुई सूची में नहीं है।');say('वापस साइट पर आ गई।',S0)}
+else no('यह विकल्प समझ नहीं आया।');
+fs.writeFileSync(F,JSON.stringify(t,null,1)+'\n');

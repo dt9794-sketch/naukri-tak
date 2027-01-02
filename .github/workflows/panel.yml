@@ -1,0 +1,23 @@
+# एडमिन पेज (naukritak.online/admin.html) का फ़ॉर्म तुरंत साइट पर। केवल repository के मालिक का भेजा चलता है, दूसरों का नहीं
+name: panel
+on:
+  issues: {types: [opened]}
+  push: {branches: [main], paths: ['.github/panel/**', '.github/workflows/panel.yml']}
+permissions: {contents: write, issues: write, pages: write}
+concurrency: {group: 'panel-${{ github.event.issue.number || github.sha }}', cancel-in-progress: false}
+jobs:
+  lagao:
+    if: github.event_name == 'push' || (startsWith(github.event.issue.title, 'पोर्टल:') && github.event.issue.user.login == github.repository_owner && github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUM: ${{ github.event.issue.number }}
+      DRY: ${{ github.event_name == 'push' && '1' || '' }}
+      GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 50}
+      - run: npm i -g playwright@1.63.0 --no-audit --no-fund --loglevel=error
+        env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
+      - run: bash .github/panel/chalao.sh

@@ -4,7 +4,7 @@
 //   node src/notify.js --test <subscription id>  जाँच सूचना केवल उसी फ़ोन पर
 //   --result <पेज id> --send --pdf  वही रिजल्ट दोबारा, जब उपयोगकर्ता कहें (PDF अपनी साइट पर आने पर)
 // API key यहाँ कभी न लिखें: network proxy खुद लगाता है। केवल केंद्र, UP, MP, दिल्ली, बिहार की सरकारी भर्तियाँ जाती हैं
-const fs=require('fs'),{execFileSync}=require('child_process');global.window={};eval(fs.readFileSync(__dirname+'/jobs.js','utf8'));
+const fs=require('fs'),{execFileSync}=require('child_process');global.window={};eval(fs.readFileSync(__dirname+'/jobs.js','utf8'));require('./turant.js')(window);
 const F=__dirname+'/notified.json',done=fs.existsSync(F)?JSON.parse(fs.readFileSync(F)):[],arg=process.argv[2];
 const T='nt'+Date.now().toString(36); // हर सूचना का अलग topic, वरना नई सूचना पुरानी को हटाकर उसकी जगह बैठ जाती है
 const today=new Date(Date.now()+198e5).toISOString().slice(0,10),S=['पूरे भारत में','उत्तर प्रदेश','मध्य प्रदेश','दिल्ली','बिहार'];
