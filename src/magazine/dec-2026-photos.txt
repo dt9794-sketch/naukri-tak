@@ -14,3 +14,5 @@
 48740_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261212133632_0d9fa6.jpg
 48833_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image003_20261212182832_525d2a.jpg
 49045_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261213145013_feaece.jpg
+57236_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image001_20261230181231_e3ef6d.jpg
+57799_0.jpg https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/ASS_2930_20261231180640_af1981.JPG

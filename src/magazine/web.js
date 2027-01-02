@@ -10,7 +10,7 @@ const sets=ids=>{const p=[],s=[];for(const n of ids){for(const x of S[n].i)for(c
 if(!p.length||!s.length)throw Error('सवाल नहीं: '+ids);return`<section class="qs"><h2>इस भाग के सवाल</h2><p class="hp">विकल्प दबाइए, उत्तर तुरंत दिखेगा।</p><h3>PCS स्तर</h3>${p.map(q=>mq(...q)).join('')}<h3>UPSSSC / SSC स्तर</h3>${s.map(q=>mq(...q)).join('')}</section>`};
 const tb=(h,r)=>`<div class="tw"><table>${h?`<tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>`:''}${r.map(x=>`<tr>${x.map((y,i)=>i?`<td>${e(y)}</td>`:`<th scope="row"${/^[\d-]+ [^ ]+$/.test(y)?' class="d"':''}>${e(y)}</th>`).join('')}</tr>`).join('')}</table></div>`;
 const v=(v)=>`<article class="it"><h3>${e(v.t)}</h3>${v.r?tb(0,v.r):`<dl>${v.i.map(([a,b])=>`<div><dt>${e(a)}</dt><dd>${e(b)}</dd></div>`).join('')}</dl>`}</article>`;
-const G=[['राष्ट्रीय घटनाक्रम',[0,2]],['सरकारी योजनाएँ',[3]],['अंतरराष्ट्रीय घटनाक्रम',[1]],['रक्षा और सुरक्षा',[4]],['विज्ञान और पर्यावरण',[5]],['पुरस्कार और संस्कृति',[6]],['खेल',[7]],['नियुक्तियाँ',[8]],['UP और राज्य समाचार',[9]]];
+const G=D.groups;
 const col={2:'#0a3f9c'},used=new Set(G.flatMap(g=>g[1]));if(used.size!==S.length)throw Error('कोई खंड छूट गया');
 const T=[];G.forEach(([t,ids],g)=>{const L=ids.flatMap(n=>S[n].i),big=L.filter(x=>F.out.get(x[0]).big),sm=L.filter(x=>!F.out.get(x[0]).big);let n=0;
 const extra=g===2?`<article class="it"><h3>व्यापार समझौते: आज की स्थिति</h3>${tb(['देश','स्थिति','तारीख या बात'],D.fta)}</article>`:g===1?`<article class="it"><h3>अर्थव्यवस्था के आँकड़े</h3>${tb(['आँकड़ा','सूचक','ब्योरा'],D.eco.map(x=>x.slice(0,3)))}</article>`:'';
