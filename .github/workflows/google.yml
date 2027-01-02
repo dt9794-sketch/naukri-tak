@@ -1,0 +1,21 @@
+# नई या बदली भर्ती का पता Google को तुरंत (Indexing API)। चाबी: Settings > Secrets > Actions > GOOGLE_INDEXING_KEY
+name: google
+on:
+  push: {branches: [main], paths: ['job/**', '.github/google/**', '.github/workflows/google.yml']}
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: google, cancel-in-progress: false}
+jobs:
+  bhejo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 50}
+      - name: पेज लाइव होने तक रुको
+        run: sleep 100
+      - run: node .github/google/suchna.mjs
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
