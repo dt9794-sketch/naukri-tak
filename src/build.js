@@ -31,6 +31,7 @@ if(!(B[j.type]||[]).includes(j.basis)||(j.type==='sarkari'&&/संविदा|
 for(const f of fs.readdirSync(out))if(/-naukri\.html$/.test(f))fs.rmSync(out+'/'+f); // सूची वाले पुराने पेज, नीचे फिर बनते हैं
 // एडमिट कार्ड और उत्तर कुंजी का अपना ब्योरे वाला पेज (उपयोगकर्ता, 29-12-2026)। पाठ UPDATES के दूसरे मान से, कोई नई जानकारी नहीं गढ़ी जाती। रिजल्ट सीधे खुलता है (उनका नियम, 28-12-2026)
 const DET=[];for(const k of['admit','key'])for(const x of UPDATES[k]||[]){if(/^#job-/.test(x[2]))continue;while(x.length<6)x.push('');const id=k+'-'+require('crypto').createHash('sha1').update(x[0]).digest('hex').slice(0,8);x[6]=`info/${id}.html`;DET.push([k,id,x])}
+{const r={result:UPDATES.result};window.UPSORT(r);UPDATES.result=r.result} // रिजल्ट पेज पर भी होम वाला क्रम: हॉट परीक्षा ऊपर
 const seo=require('./seo.js')({JOBS,UPDATES,CHECKED,SITE,esc,num,dt,T,today});
 let h=fs.readFileSync(__dirname+'/index.html','utf8');
 const swap=(a,b)=>{if(!h.includes(a))throw Error('index.html में नहीं मिला: '+a);h=h.split(a).join(b)};
@@ -135,4 +136,4 @@ fs.writeFileSync(out+'/index.html',s)}
 const FN=['fonts/anek-dev.woff2','fonts/anek-lat.woff2','fonts/anek-ext.woff2'],AS=['style.css','jobs.js','view.js','bell.js','form.js','lang.js'];FN.forEach(f=>V[f]=H(rd(f)));fs.writeFileSync(out+'/style.css',put(rd('style.css')+'',FN));AS.forEach(f=>V[f]=H(rd(f)));
 for(const d of['','job/','info/','exam/','yojana/'])for(const f of fs.readdirSync(out+'/'+d))if(f.endsWith('.html')){const s=rd(d+f)+'',n=put(s,[...FN,...AS]);if(n!==s)fs.writeFileSync(out+'/'+d+f,n)}
 const core=[...FN.slice(0,2),...AS.slice(0,4)].map(f=>`/${f}?v=${V[f]}`).concat('/logo.svg','/offline.html'),t=fs.readFileSync(__dirname+'/app/sw.js','utf8'),s=t.replace("CORE=['/offline.html']",'CORE='+JSON.stringify(core));if(s===t)throw Error('sw.js में CORE नहीं मिला');fs.writeFileSync(out+'/sw.js',s.replace("'nt-dev'",`'nt-${H(s+rd('offline.html')+rd('logo.svg'))}'`))}
-console.log('वेबसाइट तैयार:',JOBS.length,'भर्ती पेज');
+console.log('वेबसाइट तैयार:',JOBS.length,'भर्ती पेज');console.log('लाइव होने के बाद हर अपडेट में सूचना भेजें: node src/notify.js, फिर --send; हॉट रिजल्ट: --result <id> --send');
