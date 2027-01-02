@@ -245,6 +245,7 @@ window.PROMO = [];
 // एडमिशन की पंक्ति में छठा मान = होम पर दिखने वाली तारीखें [["शुरू",तारीख],["अंतिम",तारीख]]; लंबा पाठ (दूसरा मान) होम पर नहीं दिखता। चरण बदले (जैसे RTE का दूसरा) तो ये तारीखें भी बदलें
 window.UPDATES = {
 admit:[
+["UPSSSC ज्येष्ठ अनुदेशक मुख्य परीक्षा (21-परीक्षा/2026): परीक्षा शहर की सूचना","1 जनवरी को जारी, परीक्षा 10 जनवरी 2027 (प्रस्तावित), दोपहर 3 से शाम 5 बजे, मुख्य परीक्षा का शुल्क जमा करने के बाद ही दिखेगी","https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=P&L=ac","","2027-01-01",[["परीक्षा का जिला देखें (लॉगिन)","https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=P&L=ac"],["आयोग की सूचना","https://upsssc.gov.in/ViewPdf.aspx?fqzFouj%2FZhcdgOL5s6o4dlb%2Fyva+CA5SIphfUoPRw50="]]],
 ["UPSC भू-वैज्ञानिक (Geo-Scientist) प्रारंभिक परीक्षा 2027: एडमिट कार्ड","1 जनवरी 2027 को जारी, परीक्षा की तारीख एडमिट कार्ड पर देखें","https://upsconline.nic.in/","","2027-01-01"],
 ["JEE Main 2027 सत्र 1: परीक्षा शहर की सूचना","30 दिसंबर को जारी, परीक्षा 20 से 24 और 28 जनवरी 2027","https://examinationservices.nic.in/ExamCityServicex27/AuthForCityJEE27/LogIn","","2026-12-30"],
 ["हरियाणा पुलिस कांस्टेबल: बचे हुए PMT की सूचना","30 दिसंबर को जारी, PMT 2 से 7 जनवरी 2027","https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c6c316cd003e/publicNotice","","2026-12-30"],
