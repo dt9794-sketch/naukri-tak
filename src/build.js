@@ -117,6 +117,8 @@ const root=new URL(SITE+'/').pathname;page(root,'404.html','पेज नही�
 // अपना डोमेन हो तो GitHub Pages के लिए CNAME फ़ाइल
 const host=new URL(SITE).hostname;if(!host.endsWith('.github.io'))fs.writeFileSync(out+'/CNAME',host+'\n');
 {const m=require('./patrika.js');page('../',m.u,m.t,m.d,m.body,m.css)}
+// पत्रिका का ऑनलाइन अंक। उपयोगकर्ता पढ़कर हाँ कहें तब noindex हटाएँ और होम के बॉक्स से जोड़ें (02-01-2027)
+{const m=require('./magazine/web.js');fs.rmSync(out+'/patrika',{recursive:true,force:true});fs.mkdirSync(out+'/patrika/img',{recursive:true});for(const f of m.pics){const n=f.replace(/\.\w+$/,'.webp');fs.copyFileSync(__dirname+'/magazine/img/'+n,out+'/patrika/img/'+n)}page('../',m.u,m.t,m.d,m.body,m.css+'<meta name="robots" content="noindex">')}
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\n'+(SITE?`Sitemap: ${SITE}/sitemap.xml\n`:''));
 if(SITE)fs.writeFileSync(out+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...seo.pages.map(p=>p.u),'app.html','about.html','disclaimer.html','privacy.html','contact.html','feedback.html','terms.html','editorial-policy.html',...(window.SCHEMES||[]).map(s=>`yojana/${s.id}.html`),...(window.EXAMS||[]).map(s=>`exam/${s.id}.html`),...GD.map(g=>`info/${g.id}.html`),...JOBS.map(j=>`job/${j.id}.html`)].map(u=>`<url><loc>${SITE}/${u}</loc>${!u||seo.pages.some(p=>p.u===u)?`<lastmod>${CHECKED}</lastmod>`:''}</url>`).join('')+'</urlset>\n');
 // रफ़्तार: फ़ॉन्ट, CSS और JS के लिंक में सामग्री का निशान (?v=)। फ़ाइल न बदले तो फ़ोन दोबारा नहीं मँगाता; बदले तो तुरंत नई आती है। sw.js का कैश नाम भी इसी से बनता है
