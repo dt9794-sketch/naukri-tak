@@ -22,3 +22,4 @@ if(!j.access_token){console.log('::error::Google ने चाबी नही�
 let good=0,bad=0;for(const[f,type]of Q){const a=await fetch('https://indexing.googleapis.com/v3/urlNotifications:publish',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+j.access_token},body:JSON.stringify({url:S+f,type})});
  if(a.ok)good++;else{bad++;const m=((await a.json().catch(()=>({}))).error||{});console.log(`नहीं गया ${a.status} ${f}: ${String(m.message||'').slice(0,160)}`);if([401,403,429].includes(a.status)){console.log(a.status===403?'::error::API चालू नहीं है, या Search Console में service account को Owner नहीं बनाया':'::error::Google ने रोका '+a.status);break}}await new Promise(r=>setTimeout(r,250))}
 console.log(`भेजे ${good}, नहीं गए ${bad}`);if(bad)process.exit(1);
+// पहली बार चाबी के साथ चलाया: 02-01-2027
