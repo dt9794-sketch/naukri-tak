@@ -1,5 +1,5 @@
 // C और CORE build.js भरता है (फ़ाइलों के हिसाब से अपने आप बदलता है), हाथ से न बदलें
-const C='nt-fdf69d24',CORE=["/fonts/anek-dev.woff2?v=1d9d18f1","/fonts/anek-lat.woff2?v=f20ec373","/style.css?v=ed576fe3","/jobs.js?v=7eae788d","/view.js?v=6d67e7fd","/bell.js?v=25cac7fe","/logo.svg","/offline.html"],P='nt-pages';
+const C='nt-084ae053',CORE=["/fonts/anek-dev.woff2?v=1d9d18f1","/fonts/anek-lat.woff2?v=f20ec373","/style.css?v=ed576fe3","/jobs.js?v=7eae788d","/view.js?v=6d67e7fd","/bell.js?v=25cac7fe","/logo.svg","/offline.html"],P='nt-pages';
 // पेज P में रहते हैं और नए अपडेट पर नहीं मिटते, इसलिए नेटवर्क रुके तो आखिरी कॉपी खुलती है
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C&&k!==P&&k.startsWith('nt-'))await caches.delete(k);await self.clients.claim();const p=await caches.open(P);if(!await p.match('/'))await get('/').catch(()=>{})})()));
@@ -12,11 +12,12 @@ const load=async k=>{for(const[i,ms]of[300,800,1500,0].entries()){const a=new Ab
 const get=u=>{const k=key(u);if(live[k]&&Date.now()-live[k].t<20000)return live[k].p;const p=load(k),o=live[k]={t:Date.now(),p},z=()=>{if(live[k]===o)delete live[k]};p.catch(z);setTimeout(z,20000);return p};
 // कुछ भी बिगड़े तो भी ब्राउज़र का ERR_FAILED पेज न आए
 const last=()=>caches.match('/offline.html').catch(()=>{}).then(x=>x||new Response('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="3"><h2>पेज खुल रहा है...</h2>',{headers:{'content-type':'text/html; charset=utf-8'}}));
+const same=(a,b)=>{if(a.byteLength!==b.byteLength)return false;a=new Uint8Array(a);b=new Uint8Array(b);return a.every((v,i)=>v===b[i])};
 const page=async e=>{const k=key(e.request.url),net=get(e.request.url);net.catch(()=>{});let old;try{const h=await(await caches.open(P)).match(k);if(h)old=await full(h)}catch(x){}
  if(!old)return mk(await Promise.race([net,wait(15000).then(()=>{throw Error('dheema')})]));
- const x=await Promise.race([net.catch(()=>old),wait(1500)]);if(x)return mk(x);
+ const x=await Promise.race([net.catch(()=>old),wait(500)]);if(x)return mk(x);
  // नेटवर्क धीमा: सहेजी कॉपी तुरंत, ताज़ा पेज आते ही खुले पेज को ख़बर
- e.waitUntil(net.then(async n=>{if(n.ok&&n.h.etag!==old.h.etag)(await self.clients.get(e.resultingClientId))?.postMessage('nt-naya')}).catch(()=>{}));return mk(old)};
+ e.waitUntil(net.then(async n=>{if(n.ok&&!same(n.b,old.b))(await self.clients.get(e.resultingClientId))?.postMessage('nt-naya')}).catch(()=>{}));return mk(old)};
 const file=async(e,r,u)=>{let c,h;try{c=await caches.open(C);h=await c.match(r)}catch(x){return fetch(r)}if(h&&u.searchParams.has('v'))return h;
  const n=fetch(r).then(x=>{if(x.ok&&!x.redirected&&x.status===200)e.waitUntil(c.put(r,x.clone()).catch(()=>{}));return x});if(h){e.waitUntil(n.catch(()=>{}));return h}
  return n.catch(async()=>await caches.match(r,{ignoreSearch:true})||wait(500).then(()=>fetch(r)))};
