@@ -1,0 +1,51 @@
+# आखिरी जाँच 2027-01-02T18:39Z
+
+खुलीं (19):
+- UPSC: 31 नोटिस
+- UPPSC: 16 नोटिस
+- UP पुलिस भर्ती बोर्ड: 9 नोटिस
+- UP आंगनबाड़ी: 9 नोटिस
+- BPSC: 19 नोटिस
+- CSBC बिहार: 214 नोटिस
+- UKSSSC: 39 नोटिस
+- HSSC: 19 नोटिस
+- JPSC: 58 नोटिस
+- DSSSB: 80 नोटिस
+- IBPS: 20 नोटिस
+- SBI: 210 नोटिस
+- NTA: 1678 नोटिस
+- CSIR NET: 10 नोटिस
+- UGC NET: 20 नोटिस
+- ISRO: 32 नोटिस
+- NHM UP: 1 नोटिस
+- AIIMS दिल्ली: 3 नोटिस
+- BECIL: 17 नोटिस
+
+नहीं खुलीं (27):
+- SSC: curl: 28 Connection timed out after 20002 milliseconds
+- UPSSSC: curl: 28 Connection timed out after 20002 milliseconds
+- UPESSC: curl: 28 Connection timed out after 20002 milliseconds
+- BSSC: how to fix it, please visit the webpage mentioned above.
+- BPSSC बिहार: how to fix it, please visit the webpage mentioned above.
+- MPPSC: curl: 28 Connection timed out after 20002 milliseconds
+- MPESB: curl: 28 Connection timed out after 20002 milliseconds
+- MP Online चयन: खुली, पर नोटिस सूची नहीं मिली
+- RPSC: curl: 28 Connection timed out after 20002 milliseconds
+- RSSB: curl: 28 Connection timed out after 20002 milliseconds
+- UKPSC: curl: 28 Connection timed out after 20001 milliseconds
+- HPSC: curl: 28 Connection timed out after 20001 milliseconds
+- CGPSC: curl: 28 Connection timed out after 20002 milliseconds
+- CG कर्मचारी चयन: curl: 28 Connection timed out after 20000 milliseconds
+- JSSC: curl: 28 Connection timed out after 20001 milliseconds
+- HPPSC: curl: 28 Connection timed out after 20002 milliseconds
+- HPRCA: curl: 28 Connection timed out after 20002 milliseconds
+- RRB चंडीगढ़: curl: 28 Connection timed out after 20002 milliseconds
+- RRB प्रयागराज: curl: 28 Connection timed out after 20000 milliseconds
+- RBI: खुली, पर नोटिस सूची नहीं मिली
+- CRPF: curl: 35 Recv failure: Connection reset by peer
+- CISF: curl: 28 Connection timed out after 20002 milliseconds
+- BSF: HTTP 403
+- ITBP: curl: 28 Connection timed out after 20000 milliseconds
+- DRDO: curl: 7 Failed to connect to port 443 after 503 ms: Could not connect to server
+- ESIC: curl: 28 Connection timed out after 20000 milliseconds
+- NIELIT: खुली, पर नोटिस सूची नहीं मिली
