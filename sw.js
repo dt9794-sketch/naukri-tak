@@ -1,5 +1,5 @@
 // C और CORE build.js भरता है (फ़ाइलों के हिसाब से अपने आप बदलता है), हाथ से न बदलें
-const C='nt-6f3c03d8',CORE=["/fonts/anek-dev.woff2?v=1d9d18f1","/fonts/anek-lat.woff2?v=f20ec373","/style.css?v=ed576fe3","/jobs.js?v=628907c6","/view.js?v=6d67e7fd","/bell.js?v=25cac7fe","/logo.svg","/offline.html"],P='nt-pages';
+const C='nt-92819ec5',CORE=["/fonts/anek-dev.woff2?v=1d9d18f1","/fonts/anek-lat.woff2?v=f20ec373","/style.css?v=ed576fe3","/jobs.js?v=5480860d","/view.js?v=6d67e7fd","/bell.js?v=25cac7fe","/logo.svg","/offline.html"],P='nt-pages';
 // पेज P में रहते हैं और नए अपडेट पर नहीं मिटते, इसलिए नेटवर्क रुके तो आखिरी कॉपी खुलती है
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C&&k!==P&&k.startsWith('nt-'))await caches.delete(k);await self.clients.claim();const p=await caches.open(P);if(!await p.match('/'))await get('/').catch(()=>{})})()));
